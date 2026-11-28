@@ -33,6 +33,12 @@ import {
   beatTimelineIndex,
 } from "../lib/productionSpec.js";
 import { listRecipes, combineRecipeAddons } from "../lib/productionRecipes.js";
+import {
+  ANTI_SLOP_RECIPE_ID,
+  listDirectingRules,
+  buildAntiSlopGenerationClause,
+  buildAntiSlopCriticRubric,
+} from "../lib/directingRules.js";
 import { canLeaveStep, canGoToStep, gateIdForStep } from "../lib/productionGates.js";
 import {
   beatsToTimeline,
@@ -96,6 +102,17 @@ export default function ProductionStudio({ apiKey }) {
     () => combineRecipeAddons(project.recipeIds),
     [project.recipeIds],
   );
+
+  const antiSlopOn = project.recipeIds.includes(ANTI_SLOP_RECIPE_ID);
+  const directingRules = useMemo(() => listDirectingRules(), []);
+  const directingBySection = useMemo(() => {
+    const map = new Map();
+    for (const rule of directingRules) {
+      if (!map.has(rule.section)) map.set(rule.section, []);
+      map.get(rule.section).push(rule);
+    }
+    return [...map.entries()];
+  }, [directingRules]);
 
   const selectedBeat =
     project.beats.find((b) => b.id === selectedBeatId) || project.beats[0] || null;
@@ -192,6 +209,9 @@ export default function ProductionStudio({ apiKey }) {
       project.figures,
       gradeClause,
       project.brief,
+      {
+        antiSlopClause: antiSlopOn ? buildAntiSlopGenerationClause() : "",
+      },
     );
     const aspect = primaryFormat(project);
     const aspectParams = { aspect_ratio: aspect };
@@ -300,7 +320,11 @@ export default function ProductionStudio({ apiKey }) {
         useCase: "production_critic",
         systemPrompt:
           `${SYSTEM_BASE} Return at most 3 defects as a JSON array.`.trim(),
-        prompt: buildCriticPrompt({ beats: project.beats, defectsLimit: 3 }),
+        prompt: buildCriticPrompt({
+          beats: project.beats,
+          defectsLimit: 3,
+          rubric: antiSlopOn ? buildAntiSlopCriticRubric() : "",
+        }),
       });
       const defects = parseDefectsJson(raw, 3);
       patch({
@@ -555,6 +579,35 @@ export default function ProductionStudio({ apiKey }) {
               );
             })}
           </div>
+          {antiSlopOn && (
+            <details className="rounded border border-white/10 bg-white/[0.02] px-3 py-2 text-[11px] text-white/55">
+              <summary className="cursor-pointer text-white/70">
+                Anti-slop directing rules (24) — craft in planning, gen, and critic
+              </summary>
+              <div className="mt-2 flex flex-col gap-2">
+                {directingBySection.map(([section, items]) => (
+                  <div key={section}>
+                    <div className="font-semibold text-white/60 uppercase tracking-wider text-[10px]">
+                      {section}
+                    </div>
+                    <ul className="mt-1 list-disc pl-4 text-white/45">
+                      {items.map((rule) => (
+                        <li key={rule.id}>{rule.title}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <a
+                  href="https://sirlifehacker.github.io/rules-ai-video-breaks/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/40 underline hover:text-white/70"
+                >
+                  Source field guide
+                </a>
+              </div>
+            </details>
+          )}
         </div>
 
         {error && (
