@@ -212,6 +212,7 @@ export function parseBeatsJson(raw) {
  * @param {ProductionFigure[]} [figures]
  * @param {string | null} [gradeClause]
  * @param {ProductionBrief} [brief]
+ * @param {{ antiSlopClause?: string }} [options]
  * @returns {string}
  */
 export function beatToGenerationPrompt(
@@ -219,6 +220,7 @@ export function beatToGenerationPrompt(
   figures = [],
   gradeClause = null,
   brief = {},
+  options = {},
 ) {
   const figLines =
     Array.isArray(figures) && figures.length
@@ -240,6 +242,7 @@ export function beatToGenerationPrompt(
     brief.avoid ? `Avoid: ${brief.avoid}` : "",
     `Aspect ratio composition: ${format}`,
     gradeClause || "",
+    options.antiSlopClause || "",
     "Cinematic frame, clear subject, high detail",
   ];
   return parts.filter((p) => p && String(p).trim()).join(". ");
@@ -267,9 +270,13 @@ export function beatTimelineIndex(beats) {
 }
 
 /**
- * @param {{ beats: ProductionBeat[], defectsLimit?: number }} opts
+ * @param {{ beats: ProductionBeat[], defectsLimit?: number, rubric?: string }} opts
  */
-export function buildCriticPrompt({ beats = [], defectsLimit = 3 } = {}) {
+export function buildCriticPrompt({
+  beats = [],
+  defectsLimit = 3,
+  rubric = "",
+} = {}) {
   const index = beatTimelineIndex(beats);
   const sheet = index
     .map(
@@ -285,10 +292,13 @@ export function buildCriticPrompt({ beats = [], defectsLimit = 3 } = {}) {
     '{ "beatId", "timestampSec", "evidence", "fix" }',
     "evidence: what is wrong in the frame; fix: a local direction note for that beat.",
     "Prefer the highest-impact defects (hook, readability, continuity, wrong product).",
+    rubric ? `\n${rubric}` : "",
     "",
     "Contact sheet:",
     sheet || "(empty)",
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 /**

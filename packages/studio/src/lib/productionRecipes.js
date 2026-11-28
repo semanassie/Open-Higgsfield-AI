@@ -3,6 +3,11 @@
  * Not Remotion / Claude Motion skills.
  */
 
+import {
+  ANTI_SLOP_RECIPE_ID,
+  buildAntiSlopSystemAddon,
+} from "./directingRules.js";
+
 const RECIPES = [
   {
     id: "taste-easing",
@@ -36,6 +41,11 @@ const RECIPES = [
       "HEADLINES: highest weight — clear entrance, hold long enough to read, exit only after the idea lands.",
       "Prefer contrast of weight across layers over uniform float/fade on everything.",
     ].join(" "),
+  },
+  {
+    id: ANTI_SLOP_RECIPE_ID,
+    name: "Anti-slop directing",
+    systemAddon: buildAntiSlopSystemAddon(),
   },
 ];
 

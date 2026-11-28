@@ -10,12 +10,20 @@ import {
   parseBeatsJson,
   beatToGenerationPrompt,
   parseDefectsJson,
+  buildCriticPrompt,
 } from "../packages/studio/src/lib/productionSpec.js";
 import {
   listRecipes,
   getRecipeSystemAddon,
   combineRecipeAddons,
 } from "../packages/studio/src/lib/productionRecipes.js";
+import {
+  ANTI_SLOP_RECIPE_ID,
+  listDirectingRules,
+  buildAntiSlopSystemAddon,
+  buildAntiSlopCriticRubric,
+  buildAntiSlopGenerationClause,
+} from "../packages/studio/src/lib/directingRules.js";
 import {
   createEmptyProductionProject,
   normalizeProductionProject,
@@ -34,10 +42,10 @@ function assert(cond, msg) {
 }
 
 const recipes = listRecipes();
-assert(recipes.length === 3, "three recipes");
+assert(recipes.length === 4, "four recipes");
 assert(
   recipes.map((r) => r.id).join(",") ===
-    "taste-easing,pipeline-short,motion-weight",
+    `taste-easing,pipeline-short,motion-weight,${ANTI_SLOP_RECIPE_ID}`,
   "recipe ids",
 );
 assert(
@@ -52,10 +60,31 @@ assert(
   getRecipeSystemAddon("motion-weight").includes("HEADLINES"),
   "motion-weight headlines",
 );
+assert(
+  getRecipeSystemAddon(ANTI_SLOP_RECIPE_ID).includes("anti-slop"),
+  "anti-slop recipe addon",
+);
 assert(getRecipeSystemAddon("missing") === "", "missing recipe empty");
 assert(
   combineRecipeAddons(["taste-easing", "motion-weight"]).includes("MICRO UI"),
   "combine recipe addons",
+);
+
+const directing = listDirectingRules();
+assert(directing.length === 24, "24 directing rules");
+assert(
+  directing.some((r) => r.title === "Don't cross the line"),
+  "includes Don't cross the line",
+);
+assert(
+  new Set(directing.map((r) => r.title)).size === 24,
+  "unique directing titles",
+);
+assert(buildAntiSlopSystemAddon().includes("Camera:"), "addon has Camera section");
+assert(buildAntiSlopCriticRubric().includes("AI default"), "critic rubric");
+assert(
+  buildAntiSlopGenerationClause().includes("Anti-slop craft"),
+  "generation clause",
 );
 
 const brief = {
@@ -136,6 +165,25 @@ assert(genPrompt.includes("warm tungsten"), "grade clause in beat prompt");
 assert(genPrompt.includes("Keep: real metrics"), "brief keep in beat prompt");
 assert(genPrompt.includes("16:9"), "aspect from brief");
 assert(!genPrompt.includes("1.08"), "no CDL numbers in beat prompt");
+assert(!genPrompt.includes("Anti-slop craft"), "no anti-slop without option");
+
+const genAnti = beatToGenerationPrompt(
+  beats[0],
+  figures,
+  null,
+  brief,
+  { antiSlopClause: buildAntiSlopGenerationClause() },
+);
+assert(genAnti.includes("Anti-slop craft"), "anti-slop clause in beat prompt");
+
+const criticPlain = buildCriticPrompt({ beats, defectsLimit: 3 });
+assert(!criticPlain.includes("Anti-slop directing rubric"), "no rubric by default");
+const criticRubric = buildCriticPrompt({
+  beats,
+  defectsLimit: 3,
+  rubric: buildAntiSlopCriticRubric(),
+});
+assert(criticRubric.includes("Don't cross the line"), "rubric in critic prompt");
 
 const defects = parseDefectsJson(
   JSON.stringify([
@@ -174,6 +222,10 @@ const empty = createEmptyProductionProject();
 assert(typeof empty.llmModelId === "string" && empty.llmModelId, "default llm");
 assert(empty.brief && typeof empty.brief.film === "string", "default brief");
 assert(empty.recipeIds.includes("motion-weight"), "default includes motion-weight");
+assert(
+  !empty.recipeIds.includes(ANTI_SLOP_RECIPE_ID),
+  "anti-slop opt-in (not default on)",
+);
 
 const loaded = normalizeProductionProject({
   combinedVideoUrl: "blob:http://localhost/x",
