@@ -3,6 +3,7 @@ const path = require('path');
 const { register: registerLocalInference } = require('./lib/localInference');
 const { register: registerWan2gp } = require('./lib/wan2gpProvider');
 const { register: registerVork } = require('./lib/vorkProvider');
+const { register: registerV2 } = require('./lib/v2Provider');
 const { register: registerBlender } = require('./lib/blenderProvider');
 
 // Ubuntu 24.04+ sets kernel.apparmor_restrict_unprivileged_userns=1 which
@@ -67,6 +68,7 @@ app.whenReady().then(() => {
     registerLocalInference();
     registerWan2gp();
     registerVork();
+    registerV2();
     registerBlender();
 
     app.on('activate', () => {

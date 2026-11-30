@@ -8,7 +8,7 @@ let currentPage = null;
 
 const PAGES = new Set([
   'image', 'video', 'cinema', 'director', 'audio', 'lipsync',
-  'workflows', 'agents', 'mcp-cli', 'vfx',
+  'workflows', 'agents', 'mcp-cli', 'vfx', 'versions',
 ]);
 
 function pageFromLocation() {
@@ -73,6 +73,10 @@ function navigate(page) {
   } else if (page === 'vfx') {
     import('./components/VfxStudio.js').then(({ VfxStudio }) => {
       contentArea.appendChild(VfxStudio());
+    });
+  } else if (page === 'versions') {
+    import('./components/V2Studio.js').then(({ V2Studio }) => {
+      contentArea.appendChild(V2Studio());
     });
   }
 }

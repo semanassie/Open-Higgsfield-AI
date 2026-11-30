@@ -46,6 +46,23 @@ contextBridge.exposeInMainWorld('localAI', {
         openRunpodBilling: () => ipcRenderer.invoke('vork:runpod-open-billing'),
     },
 
+    // ── v2 (video project version control CLI) ──
+    v2: {
+        getStatus: () => ipcRenderer.invoke('v2:get-status'),
+        setBinaryPath: (binaryPath) => ipcRenderer.invoke('v2:set-binary-path', binaryPath),
+        setProjectPath: (projectPath) => ipcRenderer.invoke('v2:set-project-path', projectPath),
+        pickProject: () => ipcRenderer.invoke('v2:pick-project'),
+        probe: () => ipcRenderer.invoke('v2:probe'),
+        init: () => ipcRenderer.invoke('v2:init'),
+        log: () => ipcRenderer.invoke('v2:log'),
+        save: (params) => ipcRenderer.invoke('v2:save', params),
+        restore: (version) => ipcRenderer.invoke('v2:restore', version),
+        importFiles: (params) => ipcRenderer.invoke('v2:import', params),
+        diff: () => ipcRenderer.invoke('v2:diff'),
+        push: () => ipcRenderer.invoke('v2:push'),
+        cancel: () => ipcRenderer.invoke('v2:cancel'),
+    },
+
     // ── Blender (headless local build + RunPod Cycles still) ──
     blender: {
         getStatus: () => ipcRenderer.invoke('blender:get-status'),

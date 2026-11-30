@@ -13,7 +13,8 @@
   ],
   "scripts": {
     "dev": "next dev",
-    "vork:bridge": "node scripts/vork-bridge.js",
+    "studio:bridge": "node scripts/local-studio-bridge.js",
+    "vork:bridge": "node scripts/local-studio-bridge.js",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

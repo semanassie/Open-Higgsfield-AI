@@ -23,6 +23,7 @@ import {
   resolveMarketingPresetApplication,
   getMarketingPresetSeedPrompt,
 } from "../lib/marketingPresets.js";
+import { expandPrompterPrompt, hasPrompterTokens } from "../lib/prompterLists.js";
 import { modelSupportsSeed } from "./ModelBadges.jsx";
 import SeedControls, { resolveGenerationSeed } from "./SeedControls.jsx";
 import FamilyModePicker, {
@@ -33,6 +34,8 @@ import { IMAGE_FAMILY_PRIORITY } from "../modelFamilies.js";
 import { saveGeneration, listAssets } from "../lib/assetsStore.js";
 import { resolveImageModelQuery } from "../lib/resolveModelQuery.js";
 import PostGenActions from "./PostGenActions.jsx";
+import PromptAssistBar from "./PromptAssistBar.jsx";
+import JsonPromptPanel from "./JsonPromptPanel.jsx";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -693,6 +696,7 @@ export default function ImageStudio({
   const [uploadedImageUrls, setUploadedImageUrls] = useState([]);
   const [swapImageUrl, setSwapImageUrl] = useState(null);
   const [activeMarketingPresetId, setActiveMarketingPresetId] = useState(null);
+  const [jsonPanelOpen, setJsonPanelOpen] = useState(false);
 
   // ── UI state ────────────────────────────────────────────────────────────
   const [dropdownOpen, setDropdownOpen] = useState(null); // 'model' | 'ar' | 'quality' | null
@@ -1203,9 +1207,15 @@ export default function ImageStudio({
     if (generating) return;
 
     const marketingPreset = getMarketingPreset(activeMarketingPresetId);
+    let workingPrompt = prompt;
+    if (hasPrompterTokens(workingPrompt)) {
+      const expanded = expandPrompterPrompt(workingPrompt);
+      workingPrompt = expanded.text;
+      if (expanded.replaced > 0) setPrompt(workingPrompt);
+    }
     const finalPrompt = marketingPreset
-      ? expandMarketingPrompt(marketingPreset, prompt)
-      : prompt.trim();
+      ? expandMarketingPrompt(marketingPreset, workingPrompt)
+      : workingPrompt.trim();
 
     if (marketingPreset?.requiresImage && uploadedImageUrls.length === 0) {
       alert("This marketing preset needs a product image. Upload one first.");
@@ -1470,7 +1480,28 @@ export default function ImageStudio({
             />
           </div>
         )}
+        {jsonPanelOpen && (
+          <div className="mb-2 px-1">
+            <JsonPromptPanel
+              apiKey={apiKey}
+              prompt={prompt}
+              imageUrl={uploadedImageUrls[0] || currentImageUrl || ""}
+              onApplyPrompt={(next) => {
+                setPrompt(next);
+                setJsonPanelOpen(false);
+              }}
+              onClose={() => setJsonPanelOpen(false)}
+            />
+          </div>
+        )}
         <div className="w-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-md border border-white/10 p-4 flex flex-col gap-2 shadow-2xl">
+          <PromptAssistBar
+            prompt={prompt}
+            onPromptChange={setPrompt}
+            modelId={selectedModelId}
+            jsonOpen={jsonPanelOpen}
+            onToggleJson={() => setJsonPanelOpen((o) => !o)}
+          />
           {/* Top row: upload picker + textarea */}
           <div className="flex items-center gap-2">
             <UploadButton
