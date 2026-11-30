@@ -1,5 +1,5 @@
 /**
- * Localhost bridge so the Next studio can drive vork.exe.
+ * Localhost bridge for the Next studio: vork + Blender + v2 (WSL ok).
  * Binds 127.0.0.1 only. Does not replace Electron's encrypted RunPod store.
  */
 const http = require('http');
@@ -9,6 +9,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
 const { createHandlers, vorkPaths } = require('../electron/lib/vorkProvider');
+const { createHandlers: createV2Handlers } = require('../electron/lib/v2Provider');
 const { createHandlers: createBlenderHandlers } = require('../electron/lib/blenderProvider');
 
 const PORT = Number(process.env.VORK_BRIDGE_PORT || 3011);
@@ -90,6 +91,13 @@ const blenderHandlers = createBlenderHandlers({
         latestProgress = data && typeof data === 'object' ? data : { engine: 'blender', status: 'idle' };
     },
 });
+const v2Handlers = createV2Handlers({
+    userDataPath: dataRoot,
+    openExternal,
+    onProgress: (data) => {
+        latestProgress = data && typeof data === 'object' ? data : { engine: 'v2', status: 'idle' };
+    },
+});
 
 function isLoopback(req) {
     const addr = req.socket.remoteAddress || '';
@@ -138,7 +146,7 @@ const server = http.createServer(async (req, res) => {
         return;
     }
     if (!isLoopback(req)) {
-        send(res, 403, { error: 'vork bridge accepts localhost only' });
+        send(res, 403, { error: 'local studio bridge accepts localhost only' });
         return;
     }
 
@@ -290,6 +298,60 @@ const server = http.createServer(async (req, res) => {
         }
         if (req.method === 'POST' && url.pathname === '/v1/blender/cancel') {
             send(res, 200, await blenderHandlers.cancel());
+            return;
+        }
+
+        if (req.method === 'GET' && url.pathname === '/v1/v2/status') {
+            send(res, 200, await v2Handlers.getStatus());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/binary') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await v2Handlers.setBinaryPath(body.binaryPath));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/project') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await v2Handlers.setProjectPath(body.projectPath));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/probe') {
+            send(res, 200, await v2Handlers.probe());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/init') {
+            send(res, 200, await v2Handlers.init());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/log') {
+            send(res, 200, await v2Handlers.log());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/save') {
+            const body = JSON.parse((await readBody(req)).toString('utf8') || '{}');
+            send(res, 200, await v2Handlers.save(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/restore') {
+            const body = JSON.parse((await readBody(req, 1024 * 16)).toString('utf8') || '{}');
+            send(res, 200, await v2Handlers.restore(body.version));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/import') {
+            const body = JSON.parse((await readBody(req)).toString('utf8') || '{}');
+            send(res, 200, await v2Handlers.importFiles(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/diff') {
+            send(res, 200, await v2Handlers.diff());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/push') {
+            send(res, 200, await v2Handlers.push());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/v2/cancel') {
+            send(res, 200, await v2Handlers.cancel());
             return;
         }
 

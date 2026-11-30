@@ -39,7 +39,10 @@ export function Header(navigate, initialPage = 'workflows') {
         { label: t('nav.workflows'), page: 'workflows' },
         { label: t('nav.agents'),  page: 'agents' },
         { label: t('nav.mcpcli'),  page: 'mcp-cli' },
-        ...(isLocalAIAvailable() ? [{ label: t('nav.vfx'), page: 'vfx' }] : []),
+        ...(isLocalAIAvailable() ? [
+            { label: t('nav.vfx'), page: 'vfx' },
+            { label: t('nav.versions'), page: 'versions' },
+        ] : []),
     ];
 
     items.forEach(({ label, page }) => {

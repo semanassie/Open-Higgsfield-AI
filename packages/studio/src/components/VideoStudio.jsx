@@ -33,6 +33,8 @@ import { resolveVideoModelQuery } from "../lib/resolveModelQuery.js";
 import { modelSupportsSeed } from "./ModelBadges.jsx";
 import SeedControls, { resolveGenerationSeed } from "./SeedControls.jsx";
 import PostGenActions from "./PostGenActions.jsx";
+import PromptAssistBar from "./PromptAssistBar.jsx";
+import { expandPrompterPrompt, hasPrompterTokens } from "../lib/prompterLists.js";
 
 // ── tiny helpers ──────────────────────────────────────────────────────────────
 
@@ -1087,7 +1089,13 @@ export default function VideoStudio({
   const handleGenerate = useCallback(async () => {
     const currentModel = getCurrentModel();
     const isExtendMode = currentModel?.requiresRequestId;
-    const trimmedPrompt = prompt.trim();
+    let workingPrompt = prompt;
+    if (hasPrompterTokens(workingPrompt)) {
+      const expanded = expandPrompterPrompt(workingPrompt);
+      workingPrompt = expanded.text;
+      if (expanded.replaced > 0) setPrompt(workingPrompt);
+    }
+    const trimmedPrompt = workingPrompt.trim();
 
     if (v2vMode) {
       if (!uploadedVideoUrl) {
@@ -1535,6 +1543,12 @@ export default function VideoStudio({
       {/* ── BOTTOM PROMPT BAR ── */}
       <div className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
         <div className="w-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-md border border-white/10 p-4 flex flex-col gap-2 shadow-2xl">
+          <PromptAssistBar
+            prompt={prompt}
+            onPromptChange={setPrompt}
+            modelId={selectedModel}
+            showJson={false}
+          />
           <div className="flex items-center gap-2 px-1">
             {/* Image upload button / thumbnails */}
             {imageMode && getMaxImagesForI2VModel(selectedModel) > 2 ? (

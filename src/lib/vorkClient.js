@@ -3,34 +3,10 @@
 // The Next studio talks to the same actions on the localhost bridge.
 
 import { isLocalAIAvailable } from './localInferenceClient.js';
+import { bridgeFetch } from './localBridge.js';
 
-const BRIDGE = 'http://127.0.0.1:3011';
-
-async function bridge(path, { method = 'GET', json, file, filename } = {}) {
-    /** @type {RequestInit} */
-    const init = { method };
-    if (file) {
-        init.method = 'POST';
-        init.body = file;
-        init.headers = { 'X-Filename': filename || 'model.glb' };
-    } else if (json !== undefined) {
-        init.method = method === 'GET' ? 'POST' : method;
-        init.headers = { 'Content-Type': 'application/json' };
-        init.body = JSON.stringify(json);
-    }
-    let response;
-    try {
-        response = await fetch(`${BRIDGE}${path}`, init);
-    } catch {
-        const error = new Error('Vork bridge is not running. Start launch.bat.');
-        error.bridgeDown = true;
-        throw error;
-    }
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-        throw new Error(data.error || `Vork bridge failed (${response.status})`);
-    }
-    return data;
+function bridge(path, opts = {}) {
+    return bridgeFetch(path, { ...opts, label: 'Vork' });
 }
 
 function desktop() {

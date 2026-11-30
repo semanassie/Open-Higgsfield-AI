@@ -5,11 +5,12 @@ import { useEffect, useRef } from 'react';
 const LOADERS = {
   director: () => import('../src/components/DirectorStudio.js').then((mod) => mod.DirectorStudio()),
   vfx: () => import('../src/components/VfxStudio.js').then((mod) => mod.VfxStudio()),
+  versions: () => import('../src/components/V2Studio.js').then((mod) => mod.V2Studio()),
   workflows: () => import('../src/components/WorkflowStudio.js').then((mod) => mod.WorkflowStudio()),
 };
 
 /**
- * Mount a vanilla DOM studio (Director, VFX) inside the Next shell.
+ * Mount a vanilla DOM studio (Director, VFX, Versions) inside the Next shell.
  */
 export default function VanillaStudio({ studio }) {
   const host = useRef(null);

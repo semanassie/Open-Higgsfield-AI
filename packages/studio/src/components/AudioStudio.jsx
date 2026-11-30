@@ -4,6 +4,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { generateAudio, uploadFile } from "../muapi.js";
 import { audioModels, getAudioModelById } from "../models.js";
 import FamilyModePicker from "./FamilyModePicker.jsx";
+import DirectorTtsPanel from "./DirectorTtsPanel.jsx";
+import { isDirectorTtsModel } from "../lib/directorTts.js";
 
 // ---------------------------------------------------------------------------
 // Upload button states
@@ -501,6 +503,17 @@ export default function AudioStudio({
   const [activeHistoryIdx, setActiveHistoryIdx] = useState(0);
 
   const selectedModel = getAudioModelById(selectedModelId);
+  const directorTts = isDirectorTtsModel(selectedModel);
+
+  const handleDirectorTtsChange = useCallback((apiParams) => {
+    setParams((prev) => ({
+      ...prev,
+      speakers: apiParams.speakers,
+      dialogue_turns: apiParams.dialogue_turns,
+      scene: apiParams.scene ?? "",
+      sample_context: apiParams.sample_context ?? "",
+    }));
+  }, []);
 
   // ── Initialize params when model changes ──────────────────────────────
   useEffect(() => {
@@ -510,6 +523,8 @@ export default function AudioStudio({
       // Don't overwrite parameters like vocal upload, list etc. if they are already in state
       if (params[key] !== undefined) {
         initial[key] = params[key];
+      } else if (schema.type === "array") {
+        initial[key] = schema.default !== undefined ? schema.default : (schema.examples?.[0] || []);
       } else {
         initial[key] = schema.default !== undefined ? schema.default : "";
       }
@@ -723,11 +738,57 @@ export default function AudioStudio({
             </div>
           )}
 
+          {/* Director TTS (Gemini Flash TTS etc.) */}
+          {directorTts && (
+            <DirectorTtsPanel
+              apiKey={apiKey}
+              onChange={handleDirectorTtsChange}
+            />
+          )}
+
           {/* Dynamic Configuration Form */}
           <div className="space-y-5">
             {selectedModel && Object.entries(selectedModel.inputs || {}).map(([key, schema]) => {
               // Skip model switcher itself (if it's in schemas)
               if (key === 'model') return null;
+              // Director panel owns these fields for Gemini TTS
+              if (
+                directorTts &&
+                (key === "speakers" ||
+                  key === "dialogue_turns" ||
+                  key === "scene" ||
+                  key === "sample_context")
+              ) {
+                return null;
+              }
+              // Raw JSON editor fallback for other array schemas
+              if (schema.type === "array" && schema.field !== "audios_list") {
+                const raw =
+                  typeof params[key] === "string"
+                    ? params[key]
+                    : JSON.stringify(params[key] ?? [], null, 2);
+                return (
+                  <div key={key} className="space-y-2">
+                    <label className="block text-xs font-bold text-zinc-200 uppercase tracking-wider">
+                      {schema.title || key}
+                    </label>
+                    <textarea
+                      value={raw}
+                      onChange={(e) => {
+                        const text = e.target.value;
+                        try {
+                          const parsed = JSON.parse(text);
+                          setParams((prev) => ({ ...prev, [key]: parsed }));
+                        } catch {
+                          setParams((prev) => ({ ...prev, [key]: text }));
+                        }
+                      }}
+                      className="w-full bg-zinc-900 border border-zinc-700 focus:border-primary/85 rounded p-3 text-[11px] font-mono text-white placeholder:text-zinc-400 focus:outline-none transition-all min-h-[100px] resize-y leading-relaxed"
+                      placeholder={schema.description || "[]"}
+                    />
+                  </div>
+                );
+              }
               // Audio URL file upload (single)
               if (schema.type === "string" && schema.field === "audio") {
                 return (

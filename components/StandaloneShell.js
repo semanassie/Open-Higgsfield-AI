@@ -51,6 +51,7 @@ const TABS = [
   { id: 'apps', label: 'Explore Apps' },
   { id: 'director', label: 'Director' },
   { id: 'vfx', label: 'VFX' },
+  { id: 'versions', label: 'Versions' },
 ];
 
 const STORAGE_KEY = 'muapi_key';
@@ -453,6 +454,7 @@ function StandaloneShellInner() {
         {activeTab === 'apps' && <AppsStudio apiKey={apiKey} />}
         {activeTab === 'director' && <VanillaStudio studio="director" />}
         {activeTab === 'vfx' && <VanillaStudio studio="vfx" />}
+        {activeTab === 'versions' && <VanillaStudio studio="versions" />}
       </div>
 
       {/* Settings Modal */}
