@@ -54,6 +54,16 @@ export const blender = {
         return bridge('/v1/blender/render', { json: params });
     },
 
+    async newEpisode(params = {}) {
+        if (desktop()) return window.localAI.blender.newEpisode(params);
+        return bridge('/v1/blender/episode', { json: params });
+    },
+
+    async ecomBuild(params = {}) {
+        if (desktop()) return window.localAI.blender.ecomBuild(params);
+        return bridge('/v1/blender/ecom-build', { json: params });
+    },
+
     cancel() {
         if (desktop()) {
             window.localAI.blender.cancel();

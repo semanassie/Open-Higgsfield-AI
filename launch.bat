@@ -15,7 +15,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Kaynnistetaan paikallinen silta (vork/Blender/v2) osoitteessa http://127.0.0.1:3011
+echo Kaynnistetaan paikallinen silta (vork/Blender/v2/map) osoitteessa http://127.0.0.1:3011
 start "Local studio bridge" /MIN node scripts\local-studio-bridge.js
 
 echo Kaynnistetaan web-studio osoitteessa http://localhost:3010/studio

@@ -37,11 +37,16 @@ export function Header(navigate, initialPage = 'workflows') {
         { label: t('nav.cinema'),  page: 'cinema' },
         { label: t('nav.director'), page: 'director' },
         { label: t('nav.workflows'), page: 'workflows' },
+        { label: t('nav.gym'), page: 'gym' },
+        { label: t('nav.vr360'), page: 'vr360' },
+        { label: t('nav.shotref'), page: 'shotref' },
         { label: t('nav.agents'),  page: 'agents' },
         { label: t('nav.mcpcli'),  page: 'mcp-cli' },
         ...(isLocalAIAvailable() ? [
             { label: t('nav.vfx'), page: 'vfx' },
             { label: t('nav.versions'), page: 'versions' },
+            { label: t('nav.maps'), page: 'maps' },
+            { label: t('nav.finn'), page: 'finn' },
         ] : []),
     ];
 

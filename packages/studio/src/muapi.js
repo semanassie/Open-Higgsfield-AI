@@ -182,6 +182,35 @@ export async function generateMarketingStudioAd(apiKey, params) {
     return submitAndPoll(endpoint, payload, apiKey, params.onRequestId, 900);
 }
 
+/**
+ * Reference-to-video with images_list + videos_list (Wan 3.0 Prime R2V, etc.).
+ */
+export async function generateR2V(apiKey, params) {
+    const model = params.model || 'wan3.0-prime-reference-to-video';
+    const modelInfo = getI2VModelById(model) || getVideoModelById(model);
+    const endpoint = modelInfo?.endpoint || model;
+    const prompt = typeof params.prompt === 'string' ? params.prompt.trim() : '';
+    if (!prompt) throw new Error('R2V prompt is required');
+    const images_list = Array.isArray(params.images_list) ? params.images_list.filter(Boolean) : [];
+    const videos_list = Array.isArray(params.videos_list) ? params.videos_list.filter(Boolean) : [];
+    if (!images_list.length) throw new Error('R2V needs at least one images_list URL');
+    if (!videos_list.length) throw new Error('R2V needs at least one videos_list URL');
+    const payload = {
+        prompt,
+        images_list,
+        videos_list,
+        aspect_ratio: params.aspect_ratio || '9:16',
+        duration: params.duration ?? 11,
+        resolution: params.resolution || '720p',
+    };
+    if (params.thinking_mode != null) payload.thinking_mode = Boolean(params.thinking_mode);
+    if (params.enable_audio != null) payload.enable_audio = Boolean(params.enable_audio);
+    if (params.seed != null && params.seed !== '' && params.seed !== -1) payload.seed = params.seed;
+    const result = await submitAndPoll(endpoint, payload, apiKey, params.onRequestId, 900);
+    const videoUrl = result.outputs?.[0] || result.url || result.output?.url;
+    return { ...result, url: videoUrl };
+}
+
 export async function processV2V(apiKey, params) {
     const modelInfo = getV2VModelById(params.model);
     const endpoint = modelInfo?.endpoint || params.model;

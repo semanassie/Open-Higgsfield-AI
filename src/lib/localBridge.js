@@ -1,4 +1,4 @@
-// Shared localhost bridge for vork / Blender / v2 (launch.bat → :3011).
+// Shared localhost bridge for vork / Blender / v2 / map (launch.bat → :3011).
 
 export const BRIDGE_URL = 'http://127.0.0.1:3011';
 

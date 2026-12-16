@@ -8,7 +8,7 @@ let currentPage = null;
 
 const PAGES = new Set([
   'image', 'video', 'cinema', 'director', 'audio', 'lipsync',
-  'workflows', 'agents', 'mcp-cli', 'vfx', 'versions',
+  'workflows', 'agents', 'mcp-cli', 'vfx', 'versions', 'maps', 'finn', 'gym', 'vr360', 'shotref',
 ]);
 
 function pageFromLocation() {
@@ -77,6 +77,26 @@ function navigate(page) {
   } else if (page === 'versions') {
     import('./components/V2Studio.js').then(({ V2Studio }) => {
       contentArea.appendChild(V2Studio());
+    });
+  } else if (page === 'maps') {
+    import('./components/MapStudio.js').then(({ MapStudio }) => {
+      contentArea.appendChild(MapStudio());
+    });
+  } else if (page === 'finn') {
+    import('./components/FinnStudio.js').then(({ FinnStudio }) => {
+      contentArea.appendChild(FinnStudio());
+    });
+  } else if (page === 'gym') {
+    import('./components/GymProgressStudio.js').then(({ GymProgressStudio }) => {
+      contentArea.appendChild(GymProgressStudio());
+    });
+  } else if (page === 'vr360') {
+    import('./components/Vr360Studio.js').then(({ Vr360Studio }) => {
+      contentArea.appendChild(Vr360Studio());
+    });
+  } else if (page === 'shotref') {
+    import('./components/ShotRefStudio.js').then(({ ShotRefStudio }) => {
+      contentArea.appendChild(ShotRefStudio());
     });
   }
 }

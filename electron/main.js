@@ -4,7 +4,12 @@ const { register: registerLocalInference } = require('./lib/localInference');
 const { register: registerWan2gp } = require('./lib/wan2gpProvider');
 const { register: registerVork } = require('./lib/vorkProvider');
 const { register: registerV2 } = require('./lib/v2Provider');
+const { register: registerMap } = require('./lib/mapProvider');
+const { register: registerFinn } = require('./lib/finnProvider');
 const { register: registerBlender } = require('./lib/blenderProvider');
+const { register: registerRemotion } = require('./lib/remotionProvider');
+const { register: registerManim } = require('./lib/manimProvider');
+const { register: registerThreeExport } = require('./lib/threeProvider');
 
 // Ubuntu 24.04+ sets kernel.apparmor_restrict_unprivileged_userns=1 which
 // blocks Chromium's user namespace sandbox. The .deb package ships an AppArmor
@@ -69,7 +74,12 @@ app.whenReady().then(() => {
     registerWan2gp();
     registerVork();
     registerV2();
+    registerMap();
+    registerFinn();
     registerBlender();
+    registerRemotion();
+    registerManim();
+    registerThreeExport();
 
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) {

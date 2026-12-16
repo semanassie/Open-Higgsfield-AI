@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "type": "ecom",
+  "title": "Placeholder skit",
+  "brand": {
+    "name": "YOUR_BRAND",
+    "url": "",
+    "cta": "Shop now"
+  },
+  "product": {
+    "label": "YOUR_PRODUCT",
+    "artworkPath": "assets/product.png",
+    "logoPath": "assets/logo.png"
+  },
+  "frame": [720, 1280],
+  "fps": 30,
+  "totalFrames": 524,
+  "shots": [
+    {
+      "id": "intro",
+      "start": 1,
+      "end": 135,
+      "caption": "POV: already packing",
+      "captionColor": "#f5e6a8",
+      "dialogue": []
+    },
+    {
+      "id": "habit",
+      "start": 136,
+      "end": 270,
+      "caption": "",
+      "dialogue": []
+    },
+    {
+      "id": "line",
+      "start": 271,
+      "end": 419,
+      "hud": { "label": "social battery", "value": "12%" },
+      "dialogue": [
+        { "speaker": "friend", "text": "You leaving already?", "color": "#a8d4ff" },
+        { "speaker": "lead", "text": "Store opens at seven.", "color": "#f5e6a8" }
+      ]
+    },
+    {
+      "id": "reveal",
+      "start": 420,
+      "end": 524,
+      "showBrand": true,
+      "showUrl": true
+    }
+  ],
+  "notes": "Replace artwork paths and dialogue. Keep product readable in intro and reveal."
+}

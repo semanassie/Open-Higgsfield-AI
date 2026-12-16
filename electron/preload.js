@@ -63,6 +63,35 @@ contextBridge.exposeInMainWorld('localAI', {
         cancel: () => ipcRenderer.invoke('v2:cancel'),
     },
 
+    // ── map-explainer (Playwright + ffmpeg vertical map shorts) ──
+    map: {
+        getStatus: () => ipcRenderer.invoke('map:get-status'),
+        newProject: (params) => ipcRenderer.invoke('map:new-project', params || {}),
+        setProject: (params) => ipcRenderer.invoke('map:set-project', params || {}),
+        getFilm: () => ipcRenderer.invoke('map:get-film'),
+        writeFilm: (params) => ipcRenderer.invoke('map:write-film', params || {}),
+        ensurePlaywright: (params) => ipcRenderer.invoke('map:ensure-playwright', params || {}),
+        stills: (params) => ipcRenderer.invoke('map:stills', params || {}),
+        render: () => ipcRenderer.invoke('map:render'),
+        openOutput: (outPath) => ipcRenderer.invoke('map:open-output', outPath),
+        cancel: () => ipcRenderer.invoke('map:cancel'),
+    },
+
+    // ── Finn / kutzergast (puppeteer-core + Chrome + ffmpeg) ──
+    finn: {
+        getStatus: () => ipcRenderer.invoke('finn:get-status'),
+        newProject: (params) => ipcRenderer.invoke('finn:new-project', params || {}),
+        setProject: (params) => ipcRenderer.invoke('finn:set-project', params || {}),
+        getEpisode: () => ipcRenderer.invoke('finn:get-episode'),
+        writeEpisode: (params) => ipcRenderer.invoke('finn:write-episode', params || {}),
+        ensureDeps: (params) => ipcRenderer.invoke('finn:ensure-deps', params || {}),
+        frames: (params) => ipcRenderer.invoke('finn:frames', params || {}),
+        proof: (params) => ipcRenderer.invoke('finn:proof', params || {}),
+        render: (params) => ipcRenderer.invoke('finn:render', params || {}),
+        openOutput: (outPath) => ipcRenderer.invoke('finn:open-output', outPath),
+        cancel: () => ipcRenderer.invoke('finn:cancel'),
+    },
+
     // ── Blender (headless local build + RunPod Cycles still) ──
     blender: {
         getStatus: () => ipcRenderer.invoke('blender:get-status'),
@@ -72,11 +101,40 @@ contextBridge.exposeInMainWorld('localAI', {
         probe: () => ipcRenderer.invoke('blender:probe'),
         build: (params) => ipcRenderer.invoke('blender:build', params || {}),
         render: (params) => ipcRenderer.invoke('blender:render', params || {}),
+        newEpisode: (params) => ipcRenderer.invoke('blender:new-episode', params || {}),
+        ecomBuild: (params) => ipcRenderer.invoke('blender:ecom-build', params || {}),
         cancel: () => ipcRenderer.invoke('blender:cancel'),
         runpodStatus: () => ipcRenderer.invoke('blender:runpod-status'),
         setRunpodKey: (apiKey) => ipcRenderer.invoke('blender:runpod-set-key', apiKey),
         runpodQuote: () => ipcRenderer.invoke('blender:runpod-quote'),
         openRunpodBilling: () => ipcRenderer.invoke('blender:runpod-open-billing'),
+    },
+
+    // ── Remotion (local Node explainer mp4) ──
+    remotion: {
+        getStatus: () => ipcRenderer.invoke('remotion:get-status'),
+        probe: () => ipcRenderer.invoke('remotion:probe'),
+        ensureDeps: (params) => ipcRenderer.invoke('remotion:ensure-deps', params || {}),
+        render: (params) => ipcRenderer.invoke('remotion:render', params || {}),
+        openOutput: (outPath) => ipcRenderer.invoke('remotion:open-output', outPath),
+        cancel: () => ipcRenderer.invoke('remotion:cancel'),
+    },
+
+    // ── Manim (local Python animation if binary exists) ──
+    manim: {
+        getStatus: () => ipcRenderer.invoke('manim:get-status'),
+        setBinaryPath: (binaryPath) => ipcRenderer.invoke('manim:set-binary-path', binaryPath),
+        probe: () => ipcRenderer.invoke('manim:probe'),
+        render: (params) => ipcRenderer.invoke('manim:render', params || {}),
+        openOutput: (outPath) => ipcRenderer.invoke('manim:open-output', outPath),
+        cancel: () => ipcRenderer.invoke('manim:cancel'),
+    },
+
+    // ── Three.js recording export (webm → optional mp4 via ffmpeg) ──
+    three: {
+        getStatus: () => ipcRenderer.invoke('three:get-status'),
+        saveRecording: (params) => ipcRenderer.invoke('three:save-recording', params || {}),
+        openOutput: (outPath) => ipcRenderer.invoke('three:open-output', outPath),
     },
 
     // Progress events — both engines emit on local-ai:progress

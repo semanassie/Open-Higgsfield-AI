@@ -24,8 +24,20 @@ const {
 } = require('./blenderScene');
 const runpod = require('./blenderRunpod');
 const { validateScene } = require('./vorkScene');
+const {
+    copyEcomTemplate,
+    copyStorySeed,
+    defaultEcomAssetsRoot,
+    normalizeEpisodeType,
+    planEcomBuildArgs,
+    sanitizeEpisodeId,
+} = require('./ecomEpisode');
 
 let activeChild = null;
+
+function resolveRepoRoot() {
+    return path.resolve(__dirname, '..', '..');
+}
 
 function blenderPaths(userDataPath, env = process.env) {
     const { dataDir } = resolveLocalAiPaths({ userDataPath, env });
@@ -35,6 +47,7 @@ function blenderPaths(userDataPath, env = process.env) {
         root,
         configPath: path.join(dataDir, 'blender.json'),
         shotsRoot: path.join(root, 'shots'),
+        projectsRoot: path.join(root, 'projects'),
     };
 }
 
@@ -271,10 +284,107 @@ function createHandlers(options) {
             const store = paths();
             const binaryPath = resolveBinary(store);
             const settings = readSettings(store);
+            const cfg = readConfig(store.configPath);
+            const episodeType = normalizeEpisodeType(cfg.episodeType || 'generic');
+            const episodeId = typeof cfg.episodeId === 'string' ? cfg.episodeId : '';
+            const episodePath = episodeId
+                ? path.join(store.projectsRoot, sanitizeEpisodeId(episodeId, episodeType))
+                : '';
             return {
                 found: Boolean(binaryPath),
                 binaryPath: binaryPath || '',
                 settings,
+                episodeType,
+                episodeId,
+                episodePath: episodePath && fs.existsSync(episodePath) ? episodePath : '',
+            };
+        },
+
+        newEpisode(params = {}) {
+            const store = paths();
+            const type = normalizeEpisodeType(params.type || params.episodeType || 'generic');
+            if (type === 'generic') {
+                throw new Error('Pick episode type story or ecom');
+            }
+            const id = sanitizeEpisodeId(params.projectId || params.id || `${type}-${Date.now()}`, type);
+            const projectPath = path.join(store.projectsRoot, id);
+            if (fs.existsSync(projectPath)) {
+                fs.rmSync(projectPath, { recursive: true, force: true });
+            }
+            let created;
+            if (type === 'ecom') {
+                created = copyEcomTemplate({
+                    assetsRoot: options.ecomAssetsRoot || defaultEcomAssetsRoot(resolveRepoRoot()),
+                    projectPath,
+                });
+            } else {
+                created = copyStorySeed({ projectPath });
+            }
+            writeConfig(store.configPath, {
+                ...readConfig(store.configPath),
+                episodeType: type,
+                episodeId: id,
+                episodePath: created.projectPath,
+            });
+            return { ok: true, ...created, projectId: id, episodeType: type };
+        },
+
+        async ecomBuild(params = {}) {
+            if (activeChild) throw new Error('A Blender task is already running');
+            const store = paths();
+            const binaryPath = resolveBinary(store);
+            if (!binaryPath) {
+                throw new Error(missingBinaryMessage({ platform: process.platform }));
+            }
+            const cfg = readConfig(store.configPath);
+            const episodeId = sanitizeEpisodeId(params.projectId || cfg.episodeId || '', 'ecom');
+            const projectPath = path.join(store.projectsRoot, episodeId);
+            const episodeFile = path.join(projectPath, 'episode.json');
+            const buildScript = path.join(projectPath, 'build.py');
+            const blendOut = path.join(projectPath, 'scene.blend');
+            if (!fs.existsSync(episodeFile) || !fs.existsSync(buildScript)) {
+                throw new Error('Create an ecom episode first (episode.json + build.py)');
+            }
+            const blenderArgs = planEcomBuildArgs({
+                blenderBin: binaryPath,
+                buildScript,
+                episodePath: episodeFile,
+                blendOut,
+            });
+            sendProgress({ engine: 'blender', task: 'ecom-build', status: 'ecom-build', progress: 0 });
+            await new Promise((resolve, reject) => {
+                let settled = false;
+                const child = spawn(binaryPath, blenderArgs, {
+                    shell: false,
+                    cwd: projectPath,
+                    windowsHide: true,
+                });
+                activeChild = child;
+                let errText = '';
+                child.stderr?.on('data', (d) => { errText += d.toString(); });
+                child.on('error', (err) => {
+                    if (settled) return;
+                    settled = true;
+                    activeChild = null;
+                    reject(err);
+                });
+                child.on('close', (code) => {
+                    if (settled) return;
+                    settled = true;
+                    activeChild = null;
+                    if (code !== 0) {
+                        reject(new Error(errText.trim() || `ecom build exited ${code}`));
+                        return;
+                    }
+                    resolve();
+                });
+            });
+            sendProgress({ engine: 'blender', task: 'ecom-build', status: 'done', progress: 1 });
+            return {
+                ok: true,
+                projectPath,
+                blendPath: blendOut,
+                episodePath: episodeFile,
             };
         },
 
@@ -421,6 +531,8 @@ function register() {
     ipcMain.handle('blender:probe', () => handlers.probe());
     ipcMain.handle('blender:build', (_event, params) => handlers.build(params));
     ipcMain.handle('blender:render', (_event, params) => handlers.render(params));
+    ipcMain.handle('blender:new-episode', (_event, params) => handlers.newEpisode(params || {}));
+    ipcMain.handle('blender:ecom-build', (_event, params) => handlers.ecomBuild(params || {}));
     ipcMain.handle('blender:runpod-status', () => handlers.runpodStatus());
     ipcMain.handle('blender:runpod-set-key', (_event, apiKey) => handlers.setRunpodKey(apiKey));
     ipcMain.handle('blender:runpod-quote', () => handlers.runpodQuote());

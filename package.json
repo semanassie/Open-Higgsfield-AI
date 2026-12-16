@@ -128,6 +128,7 @@
     "react-hot-toast": "^2.4.1",
     "ssh2": "^1.17.0",
     "studio": "*",
+    "three": "^0.170.0",
     "workflow-builder": "file:./packages/Vibe-Workflow/packages/workflow-builder"
   },
   "devDependencies": {

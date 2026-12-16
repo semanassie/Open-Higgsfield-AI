@@ -38,14 +38,25 @@ export class MuapiClient {
             prompt: params.prompt,
         };
 
-        // Aspect ratio (send as string, the API handles it)
-        if (params.aspect_ratio) {
-            finalPayload.aspect_ratio = params.aspect_ratio;
+        // Aspect ratio / size (Nano Banana 3 uses `size`)
+        const aspectValue = params.size || params.aspect_ratio;
+        if (aspectValue) {
+            if (modelInfo?.inputs?.size && !modelInfo?.inputs?.aspect_ratio) {
+                finalPayload.size = aspectValue;
+            } else {
+                finalPayload.aspect_ratio = aspectValue;
+            }
         }
 
         // Resolution
         if (params.resolution) {
             finalPayload.resolution = params.resolution;
+        }
+        if (params.output_format) {
+            finalPayload.output_format = params.output_format;
+        }
+        if (params.background != null) {
+            finalPayload.background = params.background;
         }
 
         // Quality (used by seedream and similar models)
@@ -259,9 +270,18 @@ export class MuapiClient {
             }
         }
 
-        if (params.aspect_ratio) finalPayload.aspect_ratio = params.aspect_ratio;
+        const aspectValue = params.size || params.aspect_ratio;
+        if (aspectValue) {
+            if (modelInfo?.inputs?.size && !modelInfo?.inputs?.aspect_ratio) {
+                finalPayload.size = aspectValue;
+            } else {
+                finalPayload.aspect_ratio = aspectValue;
+            }
+        }
         if (params.resolution) finalPayload.resolution = params.resolution;
         if (params.quality) finalPayload.quality = params.quality;
+        if (params.output_format) finalPayload.output_format = params.output_format;
+        if (params.background != null) finalPayload.background = params.background;
 
         console.log('[Muapi] I2I Request:', url);
         console.log('[Muapi] I2I Payload:', finalPayload);
@@ -383,6 +403,113 @@ export class MuapiClient {
             return { ...result, url: videoUrl };
         } catch (error) {
             console.error('Muapi I2V Error:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Reference-to-video (image + video refs), e.g. Wan 3.0 Prime R2V.
+     * @param {Object} params
+     * @param {string} params.model
+     * @param {string} params.prompt
+     * @param {string[]} params.images_list
+     * @param {string[]} params.videos_list
+     * @param {string} [params.aspect_ratio]
+     * @param {number} [params.duration]
+     * @param {string} [params.resolution]
+     */
+    async generateR2V(params) {
+        const key = this.getKey();
+        const { buildR2VPayload } = await import('./gymProgressCore.js');
+        const built = buildR2VPayload(params);
+        const modelInfo = getI2VModelById(built.model) || getVideoModelById(built.model);
+        const endpoint = modelInfo?.endpoint || built.endpoint;
+        const url = `${this.baseUrl}/api/v1/${endpoint}`;
+        const payload = built.payload;
+
+        console.log('[Muapi] R2V Request:', url);
+        console.log('[Muapi] R2V Payload:', payload);
+
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-api-key': key },
+                body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(`API Request Failed: ${response.status} ${response.statusText} - ${errText.slice(0, 100)}`);
+            }
+
+            const submitData = await response.json();
+            console.log('[Muapi] R2V Submit Response:', submitData);
+
+            const requestId = submitData.request_id || submitData.id;
+            if (!requestId) return submitData;
+
+            if (params.onRequestId) params.onRequestId(requestId);
+
+            const result = await this.pollForResult(requestId, key, 900, 2000);
+            const videoUrl = result.outputs?.[0] || result.url || result.output?.url;
+            console.log('[Muapi] R2V Result URL:', videoUrl);
+            return { ...result, url: videoUrl };
+        } catch (error) {
+            console.error('Muapi R2V Error:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Seedance 2.5 Omni Reference (ordered stills + reference video).
+     * Payload from shotRefCore.buildShotRefPayload — separate from Gym R2V.
+     * @param {Object} params
+     * @param {string} params.prompt
+     * @param {string[]} params.images_list
+     * @param {string[]} params.videos_list
+     * @param {string} [params.model]
+     * @param {string} [params.aspect_ratio]
+     * @param {number} [params.duration]
+     * @param {string} [params.resolution]
+     */
+    async generateShotRef(params) {
+        const key = this.getKey();
+        const { buildShotRefPayload } = await import('./shotRefCore.js');
+        const built = buildShotRefPayload(params);
+        const modelInfo = getI2VModelById(built.model) || getVideoModelById(built.model);
+        const endpoint = modelInfo?.endpoint || built.endpoint;
+        const url = `${this.baseUrl}/api/v1/${endpoint}`;
+        const payload = built.payload;
+
+        console.log('[Muapi] ShotRef Request:', url);
+        console.log('[Muapi] ShotRef Payload:', payload);
+
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-api-key': key },
+                body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(`API Request Failed: ${response.status} ${response.statusText} - ${errText.slice(0, 100)}`);
+            }
+
+            const submitData = await response.json();
+            console.log('[Muapi] ShotRef Submit Response:', submitData);
+
+            const requestId = submitData.request_id || submitData.id;
+            if (!requestId) return submitData;
+
+            if (params.onRequestId) params.onRequestId(requestId);
+
+            const result = await this.pollForResult(requestId, key, 900, 2000);
+            const videoUrl = result.outputs?.[0] || result.url || result.output?.url;
+            console.log('[Muapi] ShotRef Result URL:', videoUrl);
+            return { ...result, url: videoUrl };
+        } catch (error) {
+            console.error('Muapi ShotRef Error:', error);
             throw error;
         }
     }

@@ -2,6 +2,13 @@ import { isLocalAIAvailable, localAI } from '../lib/localInferenceClient.js';
 import { vork } from '../lib/vorkClient.js';
 import { blender } from '../lib/blenderClient.js';
 import { planBlenderScene } from '../lib/blenderPlanClient.js';
+import { remotion } from '../lib/remotionClient.js';
+import { planRemotionProps } from '../lib/remotionPlanClient.js';
+import { manim } from '../lib/manimClient.js';
+import { planManimProps } from '../lib/manimPlanClient.js';
+import { threeExport } from '../lib/threeClient.js';
+import { planThreeScene } from '../lib/threePlanClient.js';
+import { createThreePreview } from '../lib/threeScene.js';
 import { t, tf } from '../lib/i18n.js';
 
 export function VfxStudio() {
@@ -47,6 +54,19 @@ export function VfxStudio() {
         <div id="vfx-blender" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
             <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.blenderTitle')}</div>
             <p class="text-xs text-white/70 m-0">${t('vfx.blenderHint')}</p>
+            <label class="text-[11px] text-white/60">${t('vfx.episodeType')}
+                <select id="vfx-episode-type"
+                    class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white outline-none">
+                    <option value="generic">${t('vfx.episodeGeneric')}</option>
+                    <option value="story">${t('vfx.episodeStory')}</option>
+                    <option value="ecom">${t('vfx.episodeEcom')}</option>
+                </select>
+            </label>
+            <div id="vfx-episode-path" class="text-xs text-white/50 break-all"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="vfx-episode-new" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.episodeNew')}</button>
+                <button id="vfx-ecom-build" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-primary/30 text-primary">${t('vfx.ecomBuild')}</button>
+            </div>
             <textarea id="vfx-blender-prompt" rows="2" placeholder="${t('vfx.blenderPromptPlaceholder')}"
                 class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none resize-y min-h-[2.5rem]"></textarea>
             <div id="vfx-blender-status" class="text-sm text-white/80"></div>
@@ -77,6 +97,42 @@ export function VfxStudio() {
                 </div>
             </details>
         </div>
+        <div id="vfx-remotion" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.remotionTitle')}</div>
+            <p class="text-xs text-white/70 m-0">${t('vfx.remotionHint')}</p>
+            <textarea id="vfx-remotion-prompt" rows="2" placeholder="${t('vfx.remotionPromptPlaceholder')}"
+                class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none resize-y min-h-[2.5rem]"></textarea>
+            <div id="vfx-remotion-status" class="text-sm text-white/80"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="vfx-remotion-render" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.remotionRender')}</button>
+                <button id="vfx-remotion-cancel" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-white/70">${t('common.cancel')}</button>
+            </div>
+        </div>
+        <div id="vfx-three" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.threeTitle')}</div>
+            <p class="text-xs text-white/70 m-0">${t('vfx.threeHint')}</p>
+            <textarea id="vfx-three-prompt" rows="2" placeholder="${t('vfx.threePromptPlaceholder')}"
+                class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none resize-y min-h-[2.5rem]"></textarea>
+            <div id="vfx-three-status" class="text-sm text-white/80"></div>
+            <div id="vfx-three-canvas" class="w-full"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="vfx-three-plan" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.threePlan')}</button>
+                <button id="vfx-three-play" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.threePlay')}</button>
+                <button id="vfx-three-record" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.threeRecord')}</button>
+            </div>
+        </div>
+        <div id="vfx-manim" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.manimTitle')}</div>
+            <p class="text-xs text-white/70 m-0">${t('vfx.manimHint')}</p>
+            <textarea id="vfx-manim-prompt" rows="2" placeholder="${t('vfx.manimPromptPlaceholder')}"
+                class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none resize-y min-h-[2.5rem]"></textarea>
+            <div id="vfx-manim-status" class="text-sm text-white/80"></div>
+            <div id="vfx-manim-path" class="hidden flex gap-2"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="vfx-manim-render" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.manimRender')}</button>
+                <button id="vfx-manim-cancel" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-white/70">${t('common.cancel')}</button>
+            </div>
+        </div>
     `;
 
     const statusEl = inner.querySelector('#vfx-status');
@@ -96,6 +152,10 @@ export function VfxStudio() {
     const runpodFinal = inner.querySelector('#vfx-runpod-final');
     const runpodClip = inner.querySelector('#vfx-runpod-clip');
     const runpodBilling = inner.querySelector('#vfx-runpod-billing');
+    const episodeTypeEl = inner.querySelector('#vfx-episode-type');
+    const episodePathEl = inner.querySelector('#vfx-episode-path');
+    const episodeNewBtn = inner.querySelector('#vfx-episode-new');
+    const ecomBuildBtn = inner.querySelector('#vfx-ecom-build');
     const blenderPromptEl = inner.querySelector('#vfx-blender-prompt');
     const blenderStatusEl = inner.querySelector('#vfx-blender-status');
     const blenderPathRow = inner.querySelector('#vfx-blender-path');
@@ -108,16 +168,36 @@ export function VfxStudio() {
     const blenderSamples = inner.querySelector('#vfx-blender-samples');
     const blenderSaveSettings = inner.querySelector('#vfx-blender-save-settings');
     const blenderKeyRow = inner.querySelector('#vfx-blender-keyrow');
+    const remotionPromptEl = inner.querySelector('#vfx-remotion-prompt');
+    const remotionStatusEl = inner.querySelector('#vfx-remotion-status');
+    const remotionRenderBtn = inner.querySelector('#vfx-remotion-render');
+    const remotionCancelBtn = inner.querySelector('#vfx-remotion-cancel');
+    const threePromptEl = inner.querySelector('#vfx-three-prompt');
+    const threeStatusEl = inner.querySelector('#vfx-three-status');
+    const threeCanvasHost = inner.querySelector('#vfx-three-canvas');
+    const threePlanBtn = inner.querySelector('#vfx-three-plan');
+    const threePlayBtn = inner.querySelector('#vfx-three-play');
+    const threeRecordBtn = inner.querySelector('#vfx-three-record');
+    const manimPromptEl = inner.querySelector('#vfx-manim-prompt');
+    const manimStatusEl = inner.querySelector('#vfx-manim-status');
+    const manimPathRow = inner.querySelector('#vfx-manim-path');
+    const manimRenderBtn = inner.querySelector('#vfx-manim-render');
+    const manimCancelBtn = inner.querySelector('#vfx-manim-cancel');
     const actionBtns = [
         setupBtn, importBtn, previsBtn, finalBtn, clipBtn,
         runpodPrevis, runpodFinal, runpodClip,
         blenderRenderBtn, blenderBuildBtn, blenderSaveSettings,
+        episodeNewBtn, ecomBuildBtn,
+        remotionRenderBtn, threePlanBtn, threePlayBtn, threeRecordBtn, manimRenderBtn,
     ];
 
     const bridgeMode = !isLocalAIAvailable();
 
     let rendering = false;
     let plannedScene = null;
+    let plannedRemotionProps = null;
+    let plannedManimProps = null;
+    let threePreview = null;
 
     const resolveBlenderScene = async () => {
         blenderStatusEl.textContent = t('vfx.blenderPlanning');
@@ -224,7 +304,14 @@ export function VfxStudio() {
             const open = document.createElement('button');
             open.className = 'mt-2 px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80';
             open.textContent = t('vfx.openClip');
-            open.onclick = () => vork.openOutput(result.outPath);
+            open.onclick = () => {
+                if (!result.outPath) return;
+                if (isLocalAIAvailable() && window.localAI?.remotion) {
+                    remotion.openOutput(result.outPath);
+                    return;
+                }
+                vork.openOutput(result.outPath);
+            };
             resultEl.appendChild(open);
             statusEl.textContent = t('vfx.clipDone');
         } else {
@@ -636,8 +723,46 @@ export function VfxStudio() {
         }
     };
 
-    blenderRenderBtn.onclick = () => askBlenderRender();
+    blenderRenderBtn.onclick = () => {
+        const kind = episodeTypeEl.value;
+        if (kind === 'story' || kind === 'ecom') {
+            if (!window.confirm(t('vfx.confirmEpisodeRender'))) return;
+        }
+        askBlenderRender();
+    };
     blenderBuildBtn.onclick = () => blenderBuildOnly();
+    episodeNewBtn.onclick = async () => {
+        const type = episodeTypeEl.value;
+        if (type === 'generic') {
+            blenderStatusEl.textContent = t('vfx.episodePickType');
+            return;
+        }
+        if (!window.confirm(tf('vfx.confirmEpisodeNew', type))) return;
+        blenderStatusEl.textContent = t('vfx.episodeNewRunning');
+        try {
+            const created = await blender.newEpisode({ type });
+            episodePathEl.textContent = created.projectPath || '';
+            blenderStatusEl.textContent = tf('vfx.episodeReady', type, created.projectPath || '');
+        } catch (err) {
+            blenderStatusEl.textContent = err.message || String(err);
+        }
+    };
+    ecomBuildBtn.onclick = async () => {
+        if (episodeTypeEl.value !== 'ecom') {
+            blenderStatusEl.textContent = t('vfx.ecomBuildNeedsEcom');
+            return;
+        }
+        if (!window.confirm(t('vfx.confirmEcomBuild'))) return;
+        blenderStatusEl.textContent = t('vfx.ecomBuildRunning');
+        try {
+            const result = await blender.ecomBuild({});
+            blenderStatusEl.textContent = result.blendPath
+                ? tf('vfx.ecomBuildDone', result.blendPath)
+                : JSON.stringify(result);
+        } catch (err) {
+            blenderStatusEl.textContent = err.message || String(err);
+        }
+    };
     blenderCancelBtn.onclick = () => {
         blender.cancel();
         vork.cancel();
@@ -646,10 +771,224 @@ export function VfxStudio() {
         statusEl.textContent = t('vfx.cancelled');
     };
 
+    const showRemotionStatus = async () => {
+        const status = await remotion.getStatus();
+        if (status.desktopOnly) {
+            remotionStatusEl.textContent = t('vfx.remotionDesktopOnly');
+            remotionRenderBtn.disabled = true;
+            return;
+        }
+        if (!status.nodeOk) {
+            remotionStatusEl.textContent = t('vfx.remotionNodeMissing');
+            remotionRenderBtn.disabled = true;
+            return;
+        }
+        remotionStatusEl.textContent = status.depsReady
+            ? tf('vfx.remotionReady', status.nodeVersion || 'Node')
+            : tf('vfx.remotionNeedsDeps', status.nodeVersion || 'Node');
+    };
+
+    remotionRenderBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        remotionStatusEl.textContent = t('vfx.remotionPlanning');
+        resultEl.classList.add('hidden');
+        try {
+            const planned = await planRemotionProps(remotionPromptEl.value);
+            plannedRemotionProps = planned.props;
+            sceneEl.textContent = JSON.stringify(planned.props, null, 2);
+            if (planned.source === 'llm') {
+                remotionStatusEl.textContent = t('vfx.remotionPlanReady');
+            } else if (planned.source === 'prompt-empty') {
+                remotionStatusEl.textContent = t('vfx.remotionPlanSkipped');
+            } else {
+                remotionStatusEl.textContent = tf(
+                    'vfx.remotionPlanFallback',
+                    planned.error || t('vfx.remotionPlanFallbackGeneric'),
+                );
+            }
+            remotionStatusEl.textContent = t('vfx.remotionRendering');
+            const result = await remotion.render({ props: plannedRemotionProps });
+            showResult(result);
+            remotionStatusEl.textContent = result?.ok ? t('vfx.remotionDone') : (result?.message || t('vfx.outputMissing'));
+        } catch (err) {
+            remotionStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+    remotionCancelBtn.onclick = () => {
+        remotion.cancel();
+        setBusy(false);
+        remotionStatusEl.textContent = t('vfx.cancelled');
+    };
+
+    try {
+        threePreview = createThreePreview(threeCanvasHost);
+        threeStatusEl.textContent = t('vfx.threeReady');
+    } catch (err) {
+        threeStatusEl.textContent = err.message || String(err);
+        threePlanBtn.disabled = true;
+        threePlayBtn.disabled = true;
+        threeRecordBtn.disabled = true;
+    }
+
+    threePlanBtn.onclick = async () => {
+        if (rendering || !threePreview) return;
+        threeStatusEl.textContent = t('vfx.threePlanning');
+        try {
+            const planned = await planThreeScene(threePromptEl.value);
+            threePreview.setScene(planned.scene);
+            sceneEl.textContent = JSON.stringify(planned.scene, null, 2);
+            if (planned.source === 'llm') {
+                threeStatusEl.textContent = t('vfx.threePlanReady');
+            } else if (planned.source === 'prompt-empty') {
+                threeStatusEl.textContent = t('vfx.threePlanSkipped');
+            } else {
+                threeStatusEl.textContent = tf(
+                    'vfx.threePlanFallback',
+                    planned.error || t('vfx.threePlanFallbackGeneric'),
+                );
+            }
+        } catch (err) {
+            threeStatusEl.textContent = err.message || String(err);
+        }
+    };
+    threePlayBtn.onclick = () => {
+        if (!threePreview) return;
+        threePreview.play();
+        threeStatusEl.textContent = t('vfx.threePlaying');
+    };
+    threeRecordBtn.onclick = async () => {
+        if (rendering || !threePreview) return;
+        setBusy(true);
+        threeStatusEl.textContent = t('vfx.threeRecording');
+        resultEl.classList.add('hidden');
+        try {
+            const blob = await threePreview.startRecording();
+            const buffer = new Uint8Array(await blob.arrayBuffer());
+            let binary = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < buffer.length; i += chunk) {
+                binary += String.fromCharCode(...buffer.subarray(i, i + chunk));
+            }
+            const base64 = btoa(binary);
+            const exportStatus = await threeExport.getStatus();
+            if (exportStatus.desktopOnly) {
+                const url = URL.createObjectURL(blob);
+                showResult({ kind: 'video', fileUrl: url, outPath: '' });
+                threeStatusEl.textContent = t('vfx.threeDesktopOnly');
+                return;
+            }
+            const result = await threeExport.saveRecording({ base64: `data:video/webm;base64,${base64}` });
+            showResult(result);
+            threeStatusEl.textContent = result.converted
+                ? t('vfx.threeSavedMp4')
+                : t('vfx.threeSavedWebm');
+        } catch (err) {
+            threeStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const showManimStatus = async () => {
+        const status = await manim.getStatus();
+        if (status.desktopOnly) {
+            manimStatusEl.textContent = t('vfx.manimDesktopOnly');
+            manimRenderBtn.disabled = true;
+            return;
+        }
+        if (!status.found) {
+            manimStatusEl.textContent = t('vfx.manimBinaryMissing');
+            manimPathRow.classList.remove('hidden');
+            manimRenderBtn.disabled = true;
+            return;
+        }
+        manimPathRow.classList.add('hidden');
+        const probe = await manim.probe();
+        if (!probe.ok) {
+            manimStatusEl.textContent = tf('vfx.manimBinaryUnusable', probe.error || status.binaryPath);
+            manimRenderBtn.disabled = true;
+            return;
+        }
+        manimRenderBtn.disabled = false;
+        manimStatusEl.textContent = tf('vfx.manimBinaryFound', probe.version || status.binaryPath);
+    };
+
+    manimPathRow.innerHTML = `
+        <input id="vfx-manim-binary" type="text" placeholder="${t('vfx.manimPathPlaceholder')}"
+            class="flex-1 rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white outline-none">
+        <button id="vfx-manim-save-path" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.savePath')}</button>
+    `;
+    manimPathRow.querySelector('#vfx-manim-save-path').onclick = async () => {
+        const value = manimPathRow.querySelector('#vfx-manim-binary').value;
+        try {
+            await manim.setBinaryPath(value);
+            await showManimStatus();
+        } catch (err) {
+            manimStatusEl.textContent = err.message || String(err);
+        }
+    };
+
+    manimRenderBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        manimStatusEl.textContent = t('vfx.manimPlanning');
+        resultEl.classList.add('hidden');
+        try {
+            const planned = await planManimProps(manimPromptEl.value);
+            plannedManimProps = planned.props;
+            sceneEl.textContent = JSON.stringify(planned.props, null, 2);
+            if (planned.source === 'llm') {
+                manimStatusEl.textContent = t('vfx.manimPlanReady');
+            } else if (planned.source === 'prompt-empty') {
+                manimStatusEl.textContent = t('vfx.manimPlanSkipped');
+            } else {
+                manimStatusEl.textContent = tf(
+                    'vfx.manimPlanFallback',
+                    planned.error || t('vfx.manimPlanFallbackGeneric'),
+                );
+            }
+            manimStatusEl.textContent = t('vfx.manimRendering');
+            const result = await manim.render({ props: plannedManimProps });
+            showResult(result);
+            manimStatusEl.textContent = result?.ok ? t('vfx.manimDone') : (result?.message || t('vfx.outputMissing'));
+        } catch (err) {
+            manimStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+    manimCancelBtn.onclick = () => {
+        manim.cancel();
+        setBusy(false);
+        manimStatusEl.textContent = t('vfx.cancelled');
+    };
+
+    const codeVideoProgressText = (data) => {
+        const seconds = Math.round((data.elapsedMs || 0) / 1000);
+        if (data.task === 'deps') return tf('vfx.remotionInstalling', seconds);
+        return tf('vfx.renderingFor', seconds);
+    };
+
     const onVorkProgress = (data) => {
         if (data?.engine === 'blender') {
             if (data.status === 'done' || data.status === 'idle') return;
             blenderStatusEl.textContent = blenderProgressText(data);
+            return;
+        }
+        if (data?.engine === 'remotion') {
+            if (data.status === 'done' || data.status === 'idle') return;
+            remotionStatusEl.textContent = codeVideoProgressText(data);
+            return;
+        }
+        if (data?.engine === 'manim') {
+            if (data.status === 'done' || data.status === 'idle') return;
+            manimStatusEl.textContent = codeVideoProgressText(data);
             return;
         }
         if (data?.engine !== 'vork') return;
@@ -667,6 +1006,8 @@ export function VfxStudio() {
     const detach = new MutationObserver(() => {
         if (container.isConnected) return;
         offProgress();
+        threePreview?.dispose();
+        threePreview = null;
         detach.disconnect();
     });
     queueMicrotask(() => {
@@ -678,6 +1019,8 @@ export function VfxStudio() {
     showScene().catch(() => { sceneEl.textContent = ''; });
     refreshRunpod().catch((err) => { runpodBalance.textContent = err.message || String(err); });
     showBlenderStatus().catch((err) => { blenderStatusEl.textContent = err.message || String(err); });
+    showRemotionStatus().catch((err) => { remotionStatusEl.textContent = err.message || String(err); });
+    showManimStatus().catch((err) => { manimStatusEl.textContent = err.message || String(err); });
 
     return container;
 }

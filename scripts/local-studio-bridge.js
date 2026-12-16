@@ -1,5 +1,5 @@
 /**
- * Localhost bridge for the Next studio: vork + Blender + v2 (WSL ok).
+ * Localhost bridge for the Next studio: vork + Blender + v2 + map-explainer + Finn.
  * Binds 127.0.0.1 only. Does not replace Electron's encrypted RunPod store.
  */
 const http = require('http');
@@ -10,6 +10,8 @@ const crypto = require('crypto');
 const { spawn } = require('child_process');
 const { createHandlers, vorkPaths } = require('../electron/lib/vorkProvider');
 const { createHandlers: createV2Handlers } = require('../electron/lib/v2Provider');
+const { createHandlers: createMapHandlers } = require('../electron/lib/mapProvider');
+const { createHandlers: createFinnHandlers } = require('../electron/lib/finnProvider');
 const { createHandlers: createBlenderHandlers } = require('../electron/lib/blenderProvider');
 
 const PORT = Number(process.env.VORK_BRIDGE_PORT || 3011);
@@ -96,6 +98,20 @@ const v2Handlers = createV2Handlers({
     openExternal,
     onProgress: (data) => {
         latestProgress = data && typeof data === 'object' ? data : { engine: 'v2', status: 'idle' };
+    },
+});
+const mapHandlers = createMapHandlers({
+    userDataPath: dataRoot,
+    openPath,
+    onProgress: (data) => {
+        latestProgress = data && typeof data === 'object' ? data : { engine: 'map', status: 'idle' };
+    },
+});
+const finnHandlers = createFinnHandlers({
+    userDataPath: dataRoot,
+    openPath,
+    onProgress: (data) => {
+        latestProgress = data && typeof data === 'object' ? data : { engine: 'finn', status: 'idle' };
     },
 });
 
@@ -278,6 +294,16 @@ const server = http.createServer(async (req, res) => {
             send(res, 200, await blenderHandlers.render(body));
             return;
         }
+        if (req.method === 'POST' && url.pathname === '/v1/blender/episode') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await blenderHandlers.newEpisode(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/blender/ecom-build') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await blenderHandlers.ecomBuild(body));
+            return;
+        }
         if (req.method === 'GET' && url.pathname === '/v1/blender/runpod/status') {
             send(res, 200, await blenderHandlers.runpodStatus());
             return;
@@ -352,6 +378,106 @@ const server = http.createServer(async (req, res) => {
         }
         if (req.method === 'POST' && url.pathname === '/v1/v2/cancel') {
             send(res, 200, await v2Handlers.cancel());
+            return;
+        }
+
+        if (req.method === 'GET' && url.pathname === '/v1/map/status') {
+            send(res, 200, await mapHandlers.getStatus());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/project') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await mapHandlers.newProject(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/set-project') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await mapHandlers.setProject(body));
+            return;
+        }
+        if (req.method === 'GET' && url.pathname === '/v1/map/film') {
+            send(res, 200, await mapHandlers.getFilm());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/film') {
+            const body = JSON.parse((await readBody(req, 2 * 1024 * 1024)).toString('utf8') || '{}');
+            send(res, 200, await mapHandlers.writeFilm(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/playwright') {
+            const body = JSON.parse((await readBody(req, 1024 * 16)).toString('utf8') || '{}');
+            send(res, 200, await mapHandlers.ensurePlaywright(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/stills') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await mapHandlers.stills(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/render') {
+            send(res, 200, await mapHandlers.render());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/open-output') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, { ok: true, result: await mapHandlers.openOutput(body.outPath) });
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/map/cancel') {
+            send(res, 200, await mapHandlers.cancel());
+            return;
+        }
+
+        if (req.method === 'GET' && url.pathname === '/v1/finn/status') {
+            send(res, 200, await finnHandlers.getStatus());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/project') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await finnHandlers.newProject(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/set-project') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await finnHandlers.setProject(body));
+            return;
+        }
+        if (req.method === 'GET' && url.pathname === '/v1/finn/episode') {
+            send(res, 200, await finnHandlers.getEpisode());
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/episode') {
+            const body = JSON.parse((await readBody(req, 2 * 1024 * 1024)).toString('utf8') || '{}');
+            send(res, 200, await finnHandlers.writeEpisode(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/deps') {
+            const body = JSON.parse((await readBody(req, 1024 * 16)).toString('utf8') || '{}');
+            send(res, 200, await finnHandlers.ensureDeps(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/frames') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await finnHandlers.frames(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/proof') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await finnHandlers.proof(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/render') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, await finnHandlers.render(body));
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/open-output') {
+            const body = JSON.parse((await readBody(req, 1024 * 64)).toString('utf8') || '{}');
+            send(res, 200, { ok: true, result: await finnHandlers.openOutput(body.outPath) });
+            return;
+        }
+        if (req.method === 'POST' && url.pathname === '/v1/finn/cancel') {
+            send(res, 200, await finnHandlers.cancel());
             return;
         }
 

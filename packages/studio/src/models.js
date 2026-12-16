@@ -1,4 +1,4 @@
-// Media catalog synced from GET https://api.muapi.ai/api/v1/models on 2026-11-18.
+// Media catalog synced from GET https://api.muapi.ai/api/v1/models on 2026-12-12 (nano-banana-3 family).
 // Existing rows stay when that category still lists the endpoint. New rows use live input_schema.
 export const t2iModels = [
   {
@@ -3007,6 +3007,198 @@ export const t2iModels = [
           "21:9"
         ],
         "default": "1:1"
+      }
+    },
+    "family": "nano",
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },,
+  {
+    "id": "nano-banana-3",
+    "name": "Nano Banana 3",
+    "endpoint": "nano-banana-3",
+    "description": "Generate 1K, 2K, 4K or 8K images with Google Nano Banana 3: 15 aspect ratios, native transparent PNG/WebP, video reference and optional real-time web search grounding.",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt describing the image or the edit (3-20,000 characters).",
+        "examples": [
+          "A quiet Kyoto ceramic workshop table bathed in morning sunlight, hand-thrown stoneware bowls drying on cedar planks, soft natural shadows, documentary photography"
+        ]
+      },
+      "size": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "size",
+        "description": "Output aspect ratio. auto follows the first reference image when editing.",
+        "enum": [
+          "auto",
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "default": "auto"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution tier (1K-8K).",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "transparent returns an RGBA image (PNG or WebP). Cannot be combined with mask_url.",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "default": "auto"
+      },
+      "enable_web_search": {
+        "type": "boolean",
+        "title": "Web Search",
+        "name": "enable_web_search",
+        "description": "Ground the image in real-time web search results.",
+        "default": false
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "png by default. Use png or webp with a transparent background. Leave empty for the default.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Video Reference URL",
+        "name": "video_url",
+        "description": "Optional public YouTube link or MP4, MOV or WebM URL (max 100 MB, up to 10 minutes) to guide the image. Cannot be combined with mask_url."
+      }
+    },
+    "family": "nano",
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "nano-banana-3-cheap",
+    "name": "Nano Banana 3 Cheap",
+    "endpoint": "nano-banana-3-cheap",
+    "description": "Generate 1K, 2K, 4K or 8K images with Google Nano Banana 3: 15 aspect ratios, native transparent PNG/WebP, video reference and optional real-time web search grounding.",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt describing the image or the edit (3-20,000 characters).",
+        "examples": [
+          "A quiet Kyoto ceramic workshop table bathed in morning sunlight, hand-thrown stoneware bowls drying on cedar planks, soft natural shadows, documentary photography"
+        ]
+      },
+      "size": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "size",
+        "description": "Output aspect ratio. auto follows the first reference image when editing.",
+        "enum": [
+          "auto",
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "default": "auto"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution tier (1K-8K).",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "transparent returns an RGBA image (PNG or WebP). Cannot be combined with mask_url.",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "default": "auto"
+      },
+      "enable_web_search": {
+        "type": "boolean",
+        "title": "Web Search",
+        "name": "enable_web_search",
+        "description": "Ground the image in real-time web search results.",
+        "default": false
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "png by default. Use png or webp with a transparent background. Leave empty for the default.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Video Reference URL",
+        "name": "video_url",
+        "description": "Optional public YouTube link or MP4, MOV or WebM URL (max 100 MB, up to 10 minutes) to guide the image. Cannot be combined with mask_url."
       }
     },
     "family": "nano",
@@ -14304,6 +14496,448 @@ export const i2iModels = [
     "imageField": "images_list",
     "hasPrompt": true,
     "promptRequired": true
+  },,
+  {
+    "id": "nano-banana-3-edit",
+    "name": "Nano Banana 3 Edit",
+    "endpoint": "nano-banana-3-edit",
+    "description": "Edit or combine up to 14 reference images with Google Nano Banana 3, with optional black-and-white mask regional edits, video reference, 1K-8K output and PNG, JPEG or WebP export.",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt describing the image or the edit (3-20,000 characters).",
+        "examples": [
+          "Keep the wooden workshop table and ceramic bowls, change the glaze of the largest bowl to deep cobalt blue and place a folded linen tea cloth beside it"
+        ]
+      },
+      "size": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "size",
+        "description": "Output aspect ratio. auto follows the first reference image when editing.",
+        "enum": [
+          "auto",
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "default": "auto"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution tier (1K-8K).",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "transparent returns an RGBA image (PNG or WebP). Cannot be combined with mask_url.",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "default": "auto"
+      },
+      "enable_web_search": {
+        "type": "boolean",
+        "title": "Web Search",
+        "name": "enable_web_search",
+        "description": "Ground the image in real-time web search results.",
+        "default": false
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "png by default. Use png or webp with a transparent background. Leave empty for the default.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Image URLs",
+        "name": "images_list",
+        "description": "1-14 public image URLs to edit or combine (up to 13 with a mask). With a mask, the first image is the base image.",
+        "examples": [
+          "https://d3adwkbyhxyrtq.cloudfront.net/webassets/videomodels/nano-banana-2-edit-in.jpg"
+        ],
+        "maxItems": 14,
+        "field": "images_list"
+      },
+      "mask_url": {
+        "type": "string",
+        "title": "Mask URL",
+        "name": "mask_url",
+        "description": "Optional URL of a black-and-white PNG mask (max 50 MB) with the same width and height as the first image: white = editable, black = preserved. Requires size auto and background auto; cannot be combined with video_url."
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Video Reference URL",
+        "name": "video_url",
+        "description": "Optional public YouTube link or MP4, MOV or WebM URL (max 100 MB, up to 10 minutes) to guide the image. Cannot be combined with mask_url."
+      }
+    },
+    "family": "nano",
+    "required": [
+      "prompt",
+      "images_list"
+    ],
+    "imageField": "images_list",
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "nano-banana-3-edit-cheap",
+    "name": "Nano Banana 3 Edit Cheap",
+    "endpoint": "nano-banana-3-edit-cheap",
+    "description": "Edit or combine up to 14 reference images with Google Nano Banana 3, with optional black-and-white mask regional edits, video reference, 1K-8K output and PNG, JPEG or WebP export.",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt describing the image or the edit (3-20,000 characters).",
+        "examples": [
+          "Keep the wooden workshop table and ceramic bowls, change the glaze of the largest bowl to deep cobalt blue and place a folded linen tea cloth beside it"
+        ]
+      },
+      "size": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "size",
+        "description": "Output aspect ratio. auto follows the first reference image when editing.",
+        "enum": [
+          "auto",
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "default": "auto"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution tier (1K-8K).",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "transparent returns an RGBA image (PNG or WebP). Cannot be combined with mask_url.",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "default": "auto"
+      },
+      "enable_web_search": {
+        "type": "boolean",
+        "title": "Web Search",
+        "name": "enable_web_search",
+        "description": "Ground the image in real-time web search results.",
+        "default": false
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "png by default. Use png or webp with a transparent background. Leave empty for the default.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Image URLs",
+        "name": "images_list",
+        "description": "1-14 public image URLs to edit or combine (up to 13 with a mask). With a mask, the first image is the base image.",
+        "examples": [
+          "https://storage.poyo.ai/models/nano-banana-3/examples/nb3-workshop-base-a0896d958437.png"
+        ],
+        "maxItems": 14,
+        "field": "images_list"
+      },
+      "mask_url": {
+        "type": "string",
+        "title": "Mask URL",
+        "name": "mask_url",
+        "description": "Optional URL of a black-and-white PNG mask (max 50 MB) with the same width and height as the first image: white = editable, black = preserved. Requires size auto and background auto; cannot be combined with video_url."
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Video Reference URL",
+        "name": "video_url",
+        "description": "Optional public YouTube link or MP4, MOV or WebM URL (max 100 MB, up to 10 minutes) to guide the image. Cannot be combined with mask_url."
+      }
+    },
+    "family": "nano",
+    "required": [
+      "prompt",
+      "images_list"
+    ],
+    "imageField": "images_list",
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "nano-banana-3-layer-decomposition",
+    "name": "Nano Banana 3 Layer Decomposition",
+    "endpoint": "nano-banana-3-layer-decomposition",
+    "description": "Split one image into a clean background plus separate transparent PNG layers (3-6, auto or described one by one), each kept at its original position.",
+    "inputs": {
+      "image_url": {
+        "type": "string",
+        "title": "Image URL",
+        "name": "image_url",
+        "description": "Public URL of the source image (PNG or JPEG, max 50 MB).",
+        "examples": [
+          "https://example.com/poster.png"
+        ],
+        "field": "image_url"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Optional (max 2,000 characters). Name the elements to separate, e.g. the main character, the products, the title text. Leave empty to put every visual element on its own layer.",
+        "examples": [
+          "Separate the main character, the product bottle and the title text"
+        ]
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution tier.",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "default": "1K"
+      },
+      "num_layers": {
+        "type": "string",
+        "title": "Number of Layers",
+        "name": "num_layers",
+        "description": "Total layers including the background (3-6), or auto to let the model decide. Billed per layer returned; auto is reserved at 4 layers.",
+        "enum": [
+          "auto",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "default": "auto"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio of each layer. For best results set it to the source image's ratio.",
+        "enum": [
+          "auto",
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "default": "auto"
+      },
+      "layer_prompts": {
+        "type": "array",
+        "title": "Layer Descriptions",
+        "name": "layer_prompts",
+        "description": "Optional 3-6 descriptions, one per layer in order (first = background), each 1-500 characters.",
+        "maxItems": 6
+      }
+    },
+    "family": "nano",
+    "required": [
+      "image_url"
+    ],
+    "imageField": "image_url",
+    "hasPrompt": true,
+    "promptRequired": false
+  },
+  {
+    "id": "nano-banana-3-segment",
+    "name": "Nano Banana 3 Segment",
+    "endpoint": "nano-banana-3-segment",
+    "description": "Cut objects out of an image with Google Nano Banana 3: name up to 6 objects or circle the target, and get one transparent PNG per object, in place or centered.",
+    "inputs": {
+      "image_url": {
+        "type": "string",
+        "title": "Image URL",
+        "name": "image_url",
+        "description": "Public URL of the source image (PNG or JPEG, max 50 MB).",
+        "examples": [
+          "https://example.com/photo.jpg"
+        ],
+        "field": "image_url"
+      },
+      "objects": {
+        "type": "array",
+        "title": "Objects",
+        "name": "objects",
+        "description": "Objects to cut out, one item per object (1-200 characters each, up to 6). One transparent PNG is returned per item, in order. Required unless marked_image_url is set.",
+        "examples": [
+          [
+            "the mint green bicycle",
+            "the glass greenhouse"
+          ]
+        ],
+        "maxItems": 6
+      },
+      "marked_image_url": {
+        "type": "string",
+        "title": "Marked Image URL",
+        "name": "marked_image_url",
+        "description": "Optional copy of the source image (same width and height) with the target circled or boxed in red. Use it when an object is hard to describe. The marks do not appear in the result."
+      },
+      "placement": {
+        "type": "string",
+        "title": "Placement",
+        "name": "placement",
+        "description": "original keeps each object at its position on a transparent canvas the size of the source (best for recompositing); centered crops each object tightly and redraws a cleaner version.",
+        "enum": [
+          "original",
+          "centered"
+        ],
+        "default": "original"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Resolution of each output image. Billed per output image.",
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "default": "1K"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Optional extra instructions (max 500 characters), e.g. exclude the reflection in the water."
+      }
+    },
+    "family": "nano",
+    "required": [
+      "image_url"
+    ],
+    "imageField": "image_url",
+    "hasPrompt": true,
+    "promptRequired": false
+  },
+  {
+    "id": "nano-banana-3-upscale",
+    "name": "Nano Banana 3 Upscale",
+    "endpoint": "nano-banana-3-upscale",
+    "description": "Upscale one image to 2K, 4K or 8K with Google Nano Banana 3 while keeping the same composition and aspect ratio. No prompt needed.",
+    "inputs": {
+      "image_url": {
+        "type": "string",
+        "title": "Image URL",
+        "name": "image_url",
+        "description": "Public URL of the image to upscale (PNG or JPEG, max 50 MB; each side 16-16,384 px, up to 8192x8192 total pixels, aspect ratio between 1:8 and 8:1).",
+        "examples": [
+          "https://example.com/photo.jpg"
+        ],
+        "field": "image_url"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Target resolution. 8K works best from a 2K or larger source; smaller images can go straight to 8K with a longer wait.",
+        "enum": [
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "default": "2K"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "File format of the result. Leave empty for the default (JPEG).",
+        "enum": [
+          "jpeg",
+          "png",
+          "webp"
+        ]
+      }
+    },
+    "family": "nano",
+    "required": [
+      "image_url"
+    ],
+    "imageField": "image_url"
   },
   {
     "id": "nano-banana-2-lite-edit",
