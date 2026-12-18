@@ -1,0 +1,55 @@
+{
+  "duration": 12,
+  "sentences": [
+    {
+      "index": 0,
+      "text": "This bare tank looks fine at first glance.",
+      "start": 0,
+      "end": 2,
+      "words": [
+        { "text": "This", "start": 0, "end": 0.25 },
+        { "text": "bare", "start": 0.25, "end": 0.5 },
+        { "text": "tank", "start": 0.5, "end": 0.75 },
+        { "text": "looks", "start": 0.75, "end": 1 },
+        { "text": "fine", "start": 1, "end": 1.25 },
+        { "text": "at", "start": 1.25, "end": 1.4 },
+        { "text": "first", "start": 1.4, "end": 1.7 },
+        { "text": "glance", "start": 1.7, "end": 2 }
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Then the snake glass-surfs, looking for cover.",
+      "start": 2.2,
+      "end": 4.4,
+      "words": [
+        { "text": "Then", "start": 2.2, "end": 2.4 },
+        { "text": "the", "start": 2.4, "end": 2.55 },
+        { "text": "snake", "start": 2.55, "end": 2.9 },
+        { "text": "glass-surfs", "start": 2.9, "end": 3.5 },
+        { "text": "looking", "start": 3.5, "end": 3.9 },
+        { "text": "for", "start": 3.9, "end": 4.05 },
+        { "text": "cover", "start": 4.05, "end": 4.4 }
+      ]
+    },
+    {
+      "index": 2,
+      "text": "So you add a mesh lid that snaps shut.",
+      "start": 4.6,
+      "end": 6.8,
+      "words": [
+        { "text": "So", "start": 4.6, "end": 4.75 },
+        { "text": "you", "start": 4.75, "end": 4.95 },
+        { "text": "add", "start": 4.95, "end": 5.2 },
+        { "text": "a", "start": 5.2, "end": 5.3 },
+        { "text": "mesh", "start": 5.3, "end": 5.55 },
+        { "text": "lid", "start": 5.55, "end": 5.85 },
+        { "text": "that", "start": 5.85, "end": 6.1 },
+        { "text": "snaps", "start": 6.1, "end": 6.45 },
+        { "text": "shut", "start": 6.45, "end": 6.8 }
+      ]
+    }
+  ],
+  "voice": "stub",
+  "rate": "+0%"
+}

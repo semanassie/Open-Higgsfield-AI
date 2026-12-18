@@ -7,6 +7,14 @@ import { createUploadPicker } from './UploadPicker.js';
 import { savePendingJob, removePendingJob, getPendingJobs } from '../lib/pendingJobs.js';
 import { localAI, isLocalAIAvailable } from '../lib/localInferenceClient.js';
 import { isWan2gpModelId, getLocalModelById, localT2VModels, localI2VModels } from '../lib/localModels.js';
+import {
+    DEFAULT_SEEDANCE_MODEL,
+    getPromptById,
+    isSeedanceModelId,
+    listCategories,
+    nearestDurationOption,
+    searchPrompts,
+} from '../lib/seedancePrompts.js';
 
 // Promotes a wan2gp catalog entry (lib/localModels.js shape) into the
 // `inputs`-shaped descriptor the Video Studio dropdowns/controls expect.
@@ -354,6 +362,80 @@ export function VideoStudio() {
 
     topRow.appendChild(textarea);
     bar.appendChild(topRow);
+
+    // Seedance 2.5 prompt catalog (fills textarea; no auto-generate)
+    const seedanceRow = document.createElement('div');
+    seedanceRow.className = 'flex flex-col gap-2 px-2 pt-1';
+    seedanceRow.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-300/80 m-0">${t('video.seedancePrompts')}</p>
+            <p class="text-[10px] text-white/35 m-0">${t('video.seedancePromptsHint')}</p>
+        </div>
+    `;
+    const seedanceControls = document.createElement('div');
+    seedanceControls.className = 'flex flex-col sm:flex-row gap-2';
+    const seedanceCat = document.createElement('select');
+    seedanceCat.className = 'rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none sm:w-44';
+    seedanceCat.innerHTML = `<option value="">${t('video.seedanceAllCategories')}</option>`
+        + listCategories().map((c) => `<option value="${c}">${c}</option>`).join('');
+    const seedanceSelect = document.createElement('select');
+    seedanceSelect.className = 'flex-1 rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none min-w-0';
+    const seedanceUse = document.createElement('button');
+    seedanceUse.type = 'button';
+    seedanceUse.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-400/30 hover:bg-cyan-400/30 whitespace-nowrap';
+    seedanceUse.textContent = t('video.seedanceUsePrompt');
+
+    const refreshSeedanceOptions = () => {
+        const list = searchPrompts({ category: seedanceCat.value || '' });
+        seedanceSelect.innerHTML = list
+            .map((p) => `<option value="${p.id}">${p.title} (${p.durationLabel || '—'})</option>`)
+            .join('');
+    };
+    refreshSeedanceOptions();
+    seedanceCat.onchange = refreshSeedanceOptions;
+
+    seedanceUse.onclick = () => {
+        const entry = getPromptById(seedanceSelect.value);
+        if (!entry?.prompt) return;
+        textarea.value = entry.prompt;
+        textarea.dispatchEvent(new Event('input'));
+
+        if (!isSeedanceModelId(selectedModel) || v2vMode) {
+            const target = allT2V.find((m) => m.id === DEFAULT_SEEDANCE_MODEL)
+                || allT2V.find((m) => isSeedanceModelId(m.id));
+            if (target) {
+                if (v2vMode) {
+                    uploadedVideoUrl = null;
+                    v2vMode = false;
+                    showVideoIcon();
+                }
+                if (imageMode) {
+                    picker.reset();
+                    uploadedImageUrl = null;
+                    imageMode = false;
+                }
+                selectedModel = target.id;
+                selectedModelName = target.name;
+                const label = document.getElementById('v-model-btn-label');
+                if (label) label.textContent = selectedModelName;
+                updateControlsForModel(selectedModel);
+            }
+        }
+
+        const model = getCurrentModel();
+        const durationEnum = model?.inputs?.duration?.enum || [];
+        const nearest = nearestDurationOption(entry.durationSec, durationEnum);
+        if (nearest != null) {
+            selectedDuration = nearest;
+            const durLabel = document.getElementById('v-duration-btn-label');
+            if (durLabel) durLabel.textContent = `${nearest}s`;
+        }
+        textarea.focus();
+    };
+
+    seedanceControls.append(seedanceCat, seedanceSelect, seedanceUse);
+    seedanceRow.appendChild(seedanceControls);
+    bar.appendChild(seedanceRow);
 
     // Extend mode banner (shown when extend model is active, not editable by user)
     const extendBanner = document.createElement('div');

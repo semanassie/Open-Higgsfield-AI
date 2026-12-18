@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Coded 3D Shorts</title>
+  <style>
+    html, body { margin: 0; background: #0a0a0a; overflow: hidden; }
+    #stage { display: block; width: 1080px; height: 1920px; }
+    #overlay {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="1080" height="1920"></canvas>
+  <canvas id="overlay" width="1080" height="1920"></canvas>
+  <script src="./vendor/three.min.js"></script>
+  <script src="./src/core.js"></script>
+  <script src="./src/room.js"></script>
+  <script src="./src/animal.js"></script>
+  <script src="./src/fx.js"></script>
+  <script src="./src/timeline.js"></script>
+  <script src="./src/boot.js"></script>
+</body>
+</html>

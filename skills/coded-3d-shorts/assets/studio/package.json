@@ -1,0 +1,15 @@
+{
+  "name": "coded-3d-shorts-studio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "voice": "node voice.cjs",
+    "render": "node render.cjs",
+    "stills": "node tools/snap.cjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.19.0",
+    "three": "0.160.0"
+  }
+}

@@ -92,6 +92,20 @@ contextBridge.exposeInMainWorld('localAI', {
         cancel: () => ipcRenderer.invoke('finn:cancel'),
     },
 
+    // ── Coded 3D Shorts (three.js renderOut + edge-tts + ffmpeg) ──
+    shorts: {
+        getStatus: () => ipcRenderer.invoke('shorts:get-status'),
+        newProject: (params) => ipcRenderer.invoke('shorts:new-project', params || {}),
+        saveBrief: (params) => ipcRenderer.invoke('shorts:save-brief', params || {}),
+        getBrief: () => ipcRenderer.invoke('shorts:get-brief'),
+        ensureDeps: (params) => ipcRenderer.invoke('shorts:ensure-deps', params || {}),
+        voice: (params) => ipcRenderer.invoke('shorts:voice', params || {}),
+        stills: (params) => ipcRenderer.invoke('shorts:stills', params || {}),
+        render: (params) => ipcRenderer.invoke('shorts:render', params || {}),
+        openOutput: (outPath) => ipcRenderer.invoke('shorts:open-output', outPath),
+        cancel: () => ipcRenderer.invoke('shorts:cancel'),
+    },
+
     // ── Blender (headless local build + RunPod Cycles still) ──
     blender: {
         getStatus: () => ipcRenderer.invoke('blender:get-status'),

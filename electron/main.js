@@ -6,6 +6,7 @@ const { register: registerVork } = require('./lib/vorkProvider');
 const { register: registerV2 } = require('./lib/v2Provider');
 const { register: registerMap } = require('./lib/mapProvider');
 const { register: registerFinn } = require('./lib/finnProvider');
+const { register: registerShorts } = require('./lib/shortsProvider');
 const { register: registerBlender } = require('./lib/blenderProvider');
 const { register: registerRemotion } = require('./lib/remotionProvider');
 const { register: registerManim } = require('./lib/manimProvider');
@@ -76,6 +77,7 @@ app.whenReady().then(() => {
     registerV2();
     registerMap();
     registerFinn();
+    registerShorts();
     registerBlender();
     registerRemotion();
     registerManim();
