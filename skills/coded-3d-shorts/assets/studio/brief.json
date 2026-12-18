@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "animal": "snake",
+  "topic": "the perfect home for a corn snake",
+  "promise": "An empty tank becomes a complete, looping home.",
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "props": ["lid", "heat_mat", "hide_a", "bowl", "bedding", "branch"],
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "sentences": [
+        "This bare tank looks fine at first glance.",
+        "Then the snake glass-surfs, looking for cover.",
+        "So you add a mesh lid that snaps shut."
+      ]
+    },
+    {
+      "id": "loop1",
+      "kind": "loop",
+      "sentences": [
+        "When nights cool, the snake seeks warm glass.",
+        "Snakes need a heat gradient, not room air.",
+        "So you add a heat mat under one end.",
+        "Warmth rises through the floor on a thermostat.",
+        "That's the heat mat."
+      ]
+    },
+    {
+      "id": "loop2",
+      "kind": "loop",
+      "sentences": [
+        "When startled, it freezes in the open.",
+        "A hide gives a dark, tight retreat.",
+        "So you add a cork hide on the warm side.",
+        "The snake coils inside and settles.",
+        "That's the warm hide."
+      ]
+    },
+    {
+      "id": "falseEnding",
+      "kind": "falseEnding",
+      "sentences": [
+        "Now it has everything — except fresh water.",
+        "So you add a shallow water bowl."
+      ]
+    },
+    {
+      "id": "twist",
+      "kind": "twist",
+      "sentences": [
+        "It strikes the glass and looks fierce.",
+        "That is normal exploring, not an attack on you.",
+        "Rewind: give space, then check the hide."
+      ]
+    },
+    {
+      "id": "rule",
+      "kind": "rule",
+      "sentences": [
+        "If your snake glass-surfs, add cover and heat first.",
+        "Smoke clears — empty tank again, ready to loop."
+      ]
+    }
+  ],
+  "cues": [
+    { "id": "lid", "sentenceIndex": 2, "word": "lid" },
+    { "id": "heat_mat", "sentenceIndex": 5, "word": "mat" },
+    { "id": "hide_a", "sentenceIndex": 10, "word": "hide" },
+    { "id": "bowl", "sentenceIndex": 15, "word": "bowl" },
+    { "id": "bedding", "sentenceIndex": 8, "word": "gradient" },
+    { "id": "branch", "sentenceIndex": 12, "word": "cork" }
+  ]
+}

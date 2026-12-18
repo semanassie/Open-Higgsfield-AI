@@ -34,7 +34,13 @@ import { modelSupportsSeed } from "./ModelBadges.jsx";
 import SeedControls, { resolveGenerationSeed } from "./SeedControls.jsx";
 import PostGenActions from "./PostGenActions.jsx";
 import PromptAssistBar from "./PromptAssistBar.jsx";
+import SeedancePromptPanel from "./SeedancePromptPanel.jsx";
 import { expandPrompterPrompt, hasPrompterTokens } from "../lib/prompterLists.js";
+import {
+  DEFAULT_SEEDANCE_MODEL,
+  isSeedanceModelId,
+  nearestDurationOption,
+} from "../lib/seedancePrompts.js";
 
 // ── tiny helpers ──────────────────────────────────────────────────────────────
 
@@ -295,6 +301,7 @@ export default function VideoStudio({
   // ── prompt ──
   const [prompt, setPrompt] = useState("");
   const [promptDisabled, setPromptDisabled] = useState(false);
+  const [seedancePresetId, setSeedancePresetId] = useState(null);
 
   // ── refs ──
   const containerRef = useRef(null);
@@ -1085,6 +1092,45 @@ export default function VideoStudio({
     setShowCanvas(true);
   }, []);
 
+  const applySeedancePrompt = useCallback(
+    (entry) => {
+      if (!entry?.prompt) return;
+      setSeedancePresetId(entry.id);
+      setPrompt(entry.prompt);
+
+      let modelId = selectedModel;
+      let forImageMode = imageMode;
+      if (!isSeedanceModelId(selectedModel) || v2vMode) {
+        const target =
+          t2vModels.find((m) => m.id === DEFAULT_SEEDANCE_MODEL) ||
+          t2vModels.find((m) => isSeedanceModelId(m.id));
+        if (target) {
+          modelId = target.id;
+          forImageMode = false;
+          setImageMode(false);
+          setV2vMode(false);
+          setSelectedModel(target.id);
+          setSelectedModelName(target.name);
+          applyControlsForModel(target.id, false, false);
+        }
+      }
+
+      const durations = forImageMode
+        ? getDurationsForI2VModel(modelId)
+        : getDurationsForModel(modelId);
+      const nearest = nearestDurationOption(entry.durationSec, durations);
+      if (nearest != null) setSelectedDuration(nearest);
+
+      setTimeout(() => textareaRef.current?.focus(), 50);
+    },
+    [
+      selectedModel,
+      imageMode,
+      v2vMode,
+      applyControlsForModel,
+    ],
+  );
+
   // ── generate ──────────────────────────────────────────────────────────────
   const handleGenerate = useCallback(async () => {
     const currentModel = getCurrentModel();
@@ -1543,6 +1589,12 @@ export default function VideoStudio({
       {/* ── BOTTOM PROMPT BAR ── */}
       <div className="absolute bottom-4 w-full max-w-[95%] lg:max-w-4xl z-40 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
         <div className="w-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-md border border-white/10 p-4 flex flex-col gap-2 shadow-2xl">
+          <SeedancePromptPanel
+            activePresetId={seedancePresetId}
+            onApply={applySeedancePrompt}
+            onClear={() => setSeedancePresetId(null)}
+            compact
+          />
           <PromptAssistBar
             prompt={prompt}
             onPromptChange={setPrompt}

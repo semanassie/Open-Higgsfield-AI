@@ -14,6 +14,9 @@ import { planShaderScene } from '../lib/shaderPlanClient.js';
 import { createShaderPreview } from '../lib/shaderScene.js';
 import { listShaderPresetMeta } from '../lib/shaderPresets.js';
 import { stubShaderPlan } from '../lib/shaderPlanParse.js';
+import { shorts } from '../lib/shortsClient.js';
+import { planShortsBrief } from '../lib/shortsPlanClient.js';
+import { ANIMALS, stubShortsBrief } from '../lib/shortsBrief.js';
 import { t, tf } from '../lib/i18n.js';
 
 export function VfxStudio() {
@@ -132,6 +135,28 @@ export function VfxStudio() {
                 <button id="vfx-kinetic-cancel" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-white/70">${t('common.cancel')}</button>
             </div>
         </div>
+        <div id="vfx-shorts" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.shortsTitle')}</div>
+            <p class="text-xs text-white/70 m-0">${t('vfx.shortsHint')}</p>
+            <label class="text-[11px] text-white/60">${t('vfx.shortsAnimal')}
+                <select id="vfx-shorts-animal"
+                    class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white outline-none">
+                    ${ANIMALS.map((id) => `<option value="${id}">${t(`vfx.shortsAnimal.${id}`)}</option>`).join('')}
+                </select>
+            </label>
+            <textarea id="vfx-shorts-prompt" rows="2" placeholder="${t('vfx.shortsPromptPlaceholder')}"
+                class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none resize-y min-h-[2.5rem]"></textarea>
+            <div id="vfx-shorts-summary" class="text-[11px] text-white/50 whitespace-pre-wrap"></div>
+            <div id="vfx-shorts-status" class="text-sm text-white/80"></div>
+            <div id="vfx-shorts-sheet" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="vfx-shorts-plan" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.shortsPlan')}</button>
+                <button id="vfx-shorts-voice" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.shortsVoice')}</button>
+                <button id="vfx-shorts-stills" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.shortsStills')}</button>
+                <button id="vfx-shorts-render" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.shortsRender')}</button>
+                <button id="vfx-shorts-cancel" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-white/70">${t('common.cancel')}</button>
+            </div>
+        </div>
         <div id="vfx-three" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
             <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.threeTitle')}</div>
             <p class="text-xs text-white/70 m-0">${t('vfx.threeHint')}</p>
@@ -222,6 +247,16 @@ export function VfxStudio() {
     const kineticStillsBtn = inner.querySelector('#vfx-kinetic-stills');
     const kineticRenderBtn = inner.querySelector('#vfx-kinetic-render');
     const kineticCancelBtn = inner.querySelector('#vfx-kinetic-cancel');
+    const shortsPromptEl = inner.querySelector('#vfx-shorts-prompt');
+    const shortsAnimalEl = inner.querySelector('#vfx-shorts-animal');
+    const shortsSummaryEl = inner.querySelector('#vfx-shorts-summary');
+    const shortsStatusEl = inner.querySelector('#vfx-shorts-status');
+    const shortsSheetEl = inner.querySelector('#vfx-shorts-sheet');
+    const shortsPlanBtn = inner.querySelector('#vfx-shorts-plan');
+    const shortsVoiceBtn = inner.querySelector('#vfx-shorts-voice');
+    const shortsStillsBtn = inner.querySelector('#vfx-shorts-stills');
+    const shortsRenderBtn = inner.querySelector('#vfx-shorts-render');
+    const shortsCancelBtn = inner.querySelector('#vfx-shorts-cancel');
     const threePromptEl = inner.querySelector('#vfx-three-prompt');
     const threeStatusEl = inner.querySelector('#vfx-three-status');
     const threeCanvasHost = inner.querySelector('#vfx-three-canvas');
@@ -246,6 +281,7 @@ export function VfxStudio() {
         blenderRenderBtn, blenderBuildBtn, blenderSaveSettings,
         episodeNewBtn, ecomBuildBtn,
         remotionRenderBtn, kineticStillsBtn, kineticRenderBtn,
+        shortsPlanBtn, shortsVoiceBtn, shortsStillsBtn, shortsRenderBtn,
         threePlanBtn, threePlayBtn, threeRecordBtn,
         shaderPlanBtn, shaderPlayBtn, shaderRecordBtn, manimRenderBtn,
     ];
@@ -256,6 +292,7 @@ export function VfxStudio() {
     let plannedScene = null;
     let plannedRemotionProps = null;
     let plannedKineticBrief = null;
+    let plannedShortsBrief = stubShortsBrief();
     let plannedManimProps = null;
     let threePreview = null;
     let shaderPreview = null;
@@ -858,6 +895,71 @@ export function VfxStudio() {
         kineticStatusEl.textContent = readyText;
     };
 
+    const showShortsStatus = async () => {
+        const status = await shorts.getStatus();
+        if (status.desktopOnly) {
+            shortsStatusEl.textContent = t('vfx.shortsDesktopOnly');
+            [shortsPlanBtn, shortsVoiceBtn, shortsStillsBtn, shortsRenderBtn].forEach((b) => { b.disabled = true; });
+            return;
+        }
+        if (!status.studioFound) {
+            shortsStatusEl.textContent = t('vfx.shortsStudioMissing');
+            return;
+        }
+        if (!status.nodeOk) {
+            shortsStatusEl.textContent = t('vfx.shortsNodeMissing');
+            return;
+        }
+        const bits = [];
+        if (!status.chromeOk) bits.push(t('vfx.shortsChromeMissing'));
+        if (!status.ffmpegOk) bits.push(t('vfx.shortsFfmpegMissing'));
+        if (status.projectId) bits.push(tf('vfx.shortsProject', status.projectId));
+        else bits.push(t('vfx.shortsNoProject'));
+        shortsStatusEl.textContent = bits.join(' · ');
+    };
+
+    const summarizeShortsBrief = (brief) => {
+        if (!brief) {
+            shortsSummaryEl.textContent = '';
+            return;
+        }
+        const sentenceCount = (brief.beats || []).reduce((n, b) => n + (b.sentences?.length || 0), 0);
+        shortsSummaryEl.textContent = [
+            `${brief.animal} · ${brief.topic}`,
+            `${(brief.props || []).length} props · ${sentenceCount} sentences · ${(brief.beats || []).length} beats`,
+            (brief.props || []).join(', '),
+        ].join('\n');
+    };
+
+    const ensureShortsProject = async () => {
+        const status = await shorts.getStatus();
+        if (status.projectId && status.projectPath) return status;
+        shortsStatusEl.textContent = t('vfx.shortsNewProject');
+        await shorts.newProject({});
+        return shorts.getStatus();
+    };
+
+    const planShorts = async () => {
+        shortsStatusEl.textContent = t('vfx.shortsPlanning');
+        const planned = await planShortsBrief(shortsPromptEl.value, {
+            animal: shortsAnimalEl.value,
+        });
+        plannedShortsBrief = planned.brief;
+        summarizeShortsBrief(plannedShortsBrief);
+        sceneEl.textContent = JSON.stringify(plannedShortsBrief, null, 2);
+        if (planned.source === 'llm') {
+            shortsStatusEl.textContent = t('vfx.shortsPlanReady');
+        } else if (planned.source === 'prompt-empty') {
+            shortsStatusEl.textContent = t('vfx.shortsPlanSkipped');
+        } else {
+            shortsStatusEl.textContent = tf(
+                'vfx.shortsPlanFallback',
+                planned.error || t('vfx.shortsPlanFallbackGeneric'),
+            );
+        }
+        return planned;
+    };
+
     const showKineticSheet = (frames) => {
         if (!Array.isArray(frames) || !frames.length) {
             kineticSheetEl.classList.add('hidden');
@@ -981,6 +1083,109 @@ export function VfxStudio() {
         setBusy(false);
         kineticStatusEl.textContent = t('vfx.cancelled');
     };
+
+    const showShortsSheet = (urls) => {
+        if (!Array.isArray(urls) || !urls.length) {
+            shortsSheetEl.classList.add('hidden');
+            shortsSheetEl.innerHTML = '';
+            return;
+        }
+        shortsSheetEl.classList.remove('hidden');
+        shortsSheetEl.innerHTML = urls.map((src) => (
+            `<img src="${src}" alt="still" class="w-full rounded-lg border border-white/10 object-cover aspect-[9/16]" />`
+        )).join('');
+    };
+
+    shortsPlanBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        try {
+            await planShorts();
+        } catch (err) {
+            shortsStatusEl.textContent = err.message || String(err);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    shortsVoiceBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        resultEl.classList.add('hidden');
+        try {
+            await ensureShortsProject();
+            if (!plannedShortsBrief) await planShorts();
+            shortsStatusEl.textContent = t('vfx.shortsVoiceRunning');
+            await shorts.saveBrief({ brief: plannedShortsBrief });
+            await shorts.ensureDeps({});
+            await shorts.voice({ brief: plannedShortsBrief });
+            shortsStatusEl.textContent = t('vfx.shortsVoiceDone');
+        } catch (err) {
+            shortsStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    shortsStillsBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        resultEl.classList.add('hidden');
+        try {
+            await ensureShortsProject();
+            if (!plannedShortsBrief) await planShorts();
+            shortsStatusEl.textContent = t('vfx.shortsStillsRunning');
+            await shorts.saveBrief({ brief: plannedShortsBrief });
+            const result = await shorts.stills({ brief: plannedShortsBrief });
+            showShortsSheet(result?.sheetUrls || []);
+            shortsStatusEl.textContent = result?.ok
+                ? tf('vfx.shortsStillsDone', (result.frames || []).length)
+                : (result?.message || t('vfx.outputMissing'));
+        } catch (err) {
+            shortsStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    shortsRenderBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        resultEl.classList.add('hidden');
+        try {
+            await ensureShortsProject();
+            if (!plannedShortsBrief) await planShorts();
+            shortsStatusEl.textContent = t('vfx.shortsVoiceRunning');
+            await shorts.saveBrief({ brief: plannedShortsBrief });
+            await shorts.voice({ brief: plannedShortsBrief });
+            shortsStatusEl.textContent = t('vfx.shortsRendering');
+            const result = await shorts.render({ brief: plannedShortsBrief });
+            if (result?.fileUrl) {
+                showResult({ ok: true, fileUrl: result.fileUrl, outPath: result.videoPath });
+            } else {
+                showPlaceholder(result?.message || t('vfx.outputMissing'));
+            }
+            shortsStatusEl.textContent = result?.ok
+                ? t('vfx.shortsDone')
+                : (result?.message || t('vfx.outputMissing'));
+            if (result?.videoPath) shorts.openOutput(result.videoPath);
+        } catch (err) {
+            shortsStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    shortsCancelBtn.onclick = () => {
+        shorts.cancel();
+        setBusy(false);
+        shortsStatusEl.textContent = t('vfx.cancelled');
+    };
+
+    summarizeShortsBrief(plannedShortsBrief);
 
     try {
         threePreview = createThreePreview(threeCanvasHost);
@@ -1274,6 +1479,7 @@ export function VfxStudio() {
     refreshRunpod().catch((err) => { runpodBalance.textContent = err.message || String(err); });
     showBlenderStatus().catch((err) => { blenderStatusEl.textContent = err.message || String(err); });
     showRemotionStatus().catch((err) => { remotionStatusEl.textContent = err.message || String(err); });
+    showShortsStatus().catch((err) => { shortsStatusEl.textContent = err.message || String(err); });
     showManimStatus().catch((err) => { manimStatusEl.textContent = err.message || String(err); });
 
     return container;
