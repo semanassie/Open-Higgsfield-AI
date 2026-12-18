@@ -12,8 +12,14 @@ const {
     validateProps,
     planRenderArgs,
 } = require('./remotionScene');
+const {
+    stubBrief,
+    briefToKineticProps,
+    planStillArgs,
+} = require('./filmBrief');
 
 const COMPOSITION_ID = 'Explainer';
+const KINETIC_COMPOSITION_ID = 'Kinetic';
 const ENTRY_REL = path.join('src', 'index.js');
 const TEMPLATE_FILES = [
     'package.json',
@@ -21,6 +27,7 @@ const TEMPLATE_FILES = [
     path.join('src', 'index.js'),
     path.join('src', 'Root.js'),
     path.join('src', 'Explainer.js'),
+    path.join('src', 'Kinetic.js'),
 ];
 
 let activeChild = null;
@@ -236,11 +243,49 @@ async function ensureProject({
     return { ok: true, skipped: false, depsReady: true, projectDir: paths.projectDir };
 }
 
-function writePropsFile(propsPath, props) {
-    const normalized = validateProps(props);
+function resolveCompositionId(value) {
+    const id = typeof value === 'string' ? value.trim() : '';
+    if (id === KINETIC_COMPOSITION_ID || id.toLowerCase() === 'kinetic') {
+        return KINETIC_COMPOSITION_ID;
+    }
+    return COMPOSITION_ID;
+}
+
+function writePropsFile(propsPath, props, compositionId = COMPOSITION_ID) {
+    const normalized = compositionId === KINETIC_COMPOSITION_ID
+        ? briefToKineticProps(props || stubBrief())
+        : validateProps(props);
     fs.mkdirSync(path.dirname(propsPath), { recursive: true });
     fs.writeFileSync(propsPath, JSON.stringify(normalized, null, 2));
     return normalized;
+}
+
+function defaultStillFrames(props, compositionId) {
+    if (compositionId === KINETIC_COMPOSITION_ID) {
+        const fps = Number(props.fps) || 30;
+        const beats = Array.isArray(props.beats) ? props.beats : [];
+        const frames = beats.map((beat) => {
+            const at = Number(beat.at) || 0;
+            const hold = Number(beat.hold) || 1.5;
+            return Math.max(0, Math.round((at + hold * 0.45) * fps));
+        });
+        if (frames.length) return frames.slice(0, 8);
+    }
+    const duration = Number(props.durationInFrames) || 150;
+    return [0, Math.floor(duration * 0.25), Math.floor(duration * 0.5), Math.floor(duration * 0.75)]
+        .map((n) => Math.max(0, Math.min(duration - 1, n)));
+}
+
+function writeContactSheetHtml(sheetPath, framePaths) {
+    const cells = framePaths.map((item) => {
+        const fileUrl = pathToFileURL(item.path).href;
+        return `<figure style="margin:0"><img src="${fileUrl}" alt="frame ${item.frame}" style="width:100%;height:auto;display:block;border-radius:8px"/><figcaption style="font:12px/1.4 system-ui;color:#94a3b8;padding:6px 2px">f${item.frame}</figcaption></figure>`;
+    }).join('\n');
+    const html = `<!doctype html><html><head><meta charset="utf-8"/><title>Remotion contact sheet</title>
+<style>body{margin:0;background:#0b1220;color:#e2e8f0;font-family:system-ui,sans-serif}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:16px}</style></head>
+<body><main>${cells}</main></body></html>`;
+    fs.writeFileSync(sheetPath, html);
 }
 
 /**
@@ -274,6 +319,8 @@ function createHandlers(options) {
                 depsReady: depsReady(paths.projectDir),
                 templateFound: fs.existsSync(path.join(templateRoot(), 'package.json')),
                 props: normalizeProps(readConfig(paths.configPath).lastProps || stubProps()),
+                lastKinetic: readConfig(paths.configPath).lastKinetic || null,
+                compositions: [COMPOSITION_ID, KINETIC_COMPOSITION_ID],
                 desktopOnly: false,
             };
         },
@@ -293,13 +340,110 @@ function createHandlers(options) {
             });
         },
 
+        async still(params = {}) {
+            if (activeChild) throw new Error('A Remotion task is already running');
+            const paths = store();
+            const compositionId = resolveCompositionId(params.compositionId);
+            const rawProps = params.props
+                || (compositionId === KINETIC_COMPOSITION_ID ? stubBrief() : stubProps());
+            const props = writePropsFile(paths.propsPath, rawProps, compositionId);
+
+            await ensureProject({
+                paths,
+                templateRoot: templateRoot(),
+                spawnImpl,
+                onProgress: sendProgress,
+            });
+
+            const cli = remotionCliPath(paths.projectDir);
+            if (!fs.existsSync(cli)) {
+                throw new Error('Remotion CLI was not found after install');
+            }
+
+            const stamp = Date.now();
+            const stillDir = path.join(paths.outDir, `stills-${stamp}`);
+            fs.mkdirSync(stillDir, { recursive: true });
+
+            const requested = Array.isArray(params.frames) && params.frames.length
+                ? params.frames.map((n) => Math.max(0, Math.round(Number(n) || 0)))
+                : defaultStillFrames(props, compositionId);
+            const frames = [...new Set(requested)].slice(0, 12);
+            const framePaths = [];
+
+            sendProgress({ engine: 'remotion', task: 'still', status: 'still', progress: 0 });
+            for (let i = 0; i < frames.length; i++) {
+                const frame = frames[i];
+                const outPath = path.join(stillDir, `frame-${String(frame).padStart(5, '0')}.png`);
+                const args = [
+                    cli,
+                    ...planStillArgs({
+                        entryFile: ENTRY_REL,
+                        compositionId,
+                        outPath,
+                        propsPath: paths.propsPath,
+                        frame,
+                    }),
+                ];
+                await spawnTracked({
+                    bin: resolveNodeBinary(),
+                    args,
+                    cwd: paths.projectDir,
+                    spawnImpl,
+                    onProgress: sendProgress,
+                    task: 'still',
+                });
+                if (fs.existsSync(outPath)) {
+                    framePaths.push({
+                        frame,
+                        path: outPath,
+                        fileUrl: pathToFileURL(outPath).href,
+                    });
+                }
+                sendProgress({
+                    engine: 'remotion',
+                    task: 'still',
+                    status: 'still',
+                    progress: (i + 1) / frames.length,
+                });
+            }
+
+            if (!framePaths.length) {
+                return {
+                    missing: true,
+                    kind: 'stills',
+                    message: 'Remotion still finished but no frames were written',
+                    outDir: stillDir,
+                };
+            }
+
+            const sheetPath = path.join(stillDir, 'contact-sheet.html');
+            writeContactSheetHtml(sheetPath, framePaths);
+            sendProgress({ engine: 'remotion', task: 'still', status: 'done', progress: 1 });
+            return {
+                ok: true,
+                kind: 'stills',
+                compositionId,
+                outDir: stillDir,
+                sheetPath,
+                sheetUrl: pathToFileURL(sheetPath).href,
+                frames: framePaths,
+                props,
+            };
+        },
+
         async render(params = {}) {
             if (activeChild) throw new Error('A Remotion task is already running');
             const paths = store();
-            const props = writePropsFile(paths.propsPath, params.props || stubProps());
+            const compositionId = resolveCompositionId(params.compositionId);
+            const rawProps = params.props
+                || (compositionId === KINETIC_COMPOSITION_ID ? stubBrief() : stubProps());
+            const props = writePropsFile(paths.propsPath, rawProps, compositionId);
+            const configPatch = compositionId === KINETIC_COMPOSITION_ID
+                ? { lastKinetic: props }
+                : { lastProps: props };
             writeConfig(paths.configPath, {
                 ...readConfig(paths.configPath),
-                lastProps: props,
+                ...configPatch,
             });
 
             await ensureProject({
@@ -310,7 +454,8 @@ function createHandlers(options) {
             });
 
             fs.mkdirSync(paths.outDir, { recursive: true });
-            const outPath = path.join(paths.outDir, `explainer-${Date.now()}.mp4`);
+            const prefix = compositionId === KINETIC_COMPOSITION_ID ? 'kinetic' : 'explainer';
+            const outPath = path.join(paths.outDir, `${prefix}-${Date.now()}.mp4`);
             const cli = remotionCliPath(paths.projectDir);
             if (!fs.existsSync(cli)) {
                 throw new Error('Remotion CLI was not found after install');
@@ -319,7 +464,7 @@ function createHandlers(options) {
                 cli,
                 ...planRenderArgs({
                     entryFile: ENTRY_REL,
-                    compositionId: COMPOSITION_ID,
+                    compositionId,
                     outPath,
                     propsPath: paths.propsPath,
                 }),
@@ -346,6 +491,7 @@ function createHandlers(options) {
             return {
                 ok: true,
                 kind: 'video',
+                compositionId,
                 outPath,
                 fileUrl: pathToFileURL(outPath).href,
                 props,
@@ -382,6 +528,7 @@ function register() {
     ipcMain.handle('remotion:get-status', () => handlers.getStatus());
     ipcMain.handle('remotion:probe', () => handlers.probe());
     ipcMain.handle('remotion:ensure-deps', (_event, params) => handlers.ensureDeps(params || {}));
+    ipcMain.handle('remotion:still', (_event, params) => handlers.still(params || {}));
     ipcMain.handle('remotion:render', (_event, params) => handlers.render(params || {}));
     ipcMain.handle('remotion:open-output', (_event, outPath) => handlers.openOutput(outPath));
     ipcMain.handle('remotion:cancel', () => handlers.cancel());
@@ -396,4 +543,5 @@ module.exports = {
     probeNode,
     cancelTasks,
     COMPOSITION_ID,
+    KINETIC_COMPOSITION_ID,
 };

@@ -12,6 +12,7 @@ const {
     parsePropsResponse,
     planRenderArgs,
 } = require('../electron/lib/remotionScene');
+const { stubBrief, briefToKineticProps } = require('../electron/lib/filmBrief');
 const {
     createHandlers,
     remotionPaths,
@@ -71,13 +72,14 @@ test('planRenderArgs builds CLI argv without a shell', () => {
     ]);
 });
 
-test('copyTemplate writes the fixed explainer project', () => {
+test('copyTemplate writes the fixed explainer and kinetic project', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'remotion-copy-'));
     const templateRoot = path.join(__dirname, '..', 'electron', 'lib', 'remotion-template');
     const projectDir = path.join(tmp, 'project');
     copyTemplate({ templateRoot, projectDir });
     assert.equal(fs.existsSync(path.join(projectDir, 'package.json')), true);
     assert.equal(fs.existsSync(path.join(projectDir, 'src', 'Explainer.js')), true);
+    assert.equal(fs.existsSync(path.join(projectDir, 'src', 'Kinetic.js')), true);
     fs.rmSync(tmp, { recursive: true, force: true });
 });
 
@@ -129,5 +131,58 @@ test('render with injected spawn writes an mp4 result', async () => {
     assert.equal(result.ok, true);
     assert.equal(result.kind, 'video');
     assert.equal(fs.existsSync(result.outPath), true);
+    fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('still writes contact sheet frames for Kinetic', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'remotion-still-'));
+    const templateRoot = path.join(__dirname, '..', 'electron', 'lib', 'remotion-template');
+    const paths = remotionPaths(tmp);
+    fs.mkdirSync(path.join(paths.projectDir, 'node_modules', '@remotion', 'cli'), { recursive: true });
+    fs.mkdirSync(path.join(paths.projectDir, 'node_modules', 'remotion'), { recursive: true });
+    fs.writeFileSync(path.join(paths.projectDir, 'node_modules', 'remotion', 'package.json'), '{}');
+    fs.writeFileSync(
+        path.join(paths.projectDir, 'node_modules', '@remotion', 'cli', 'remotion-cli.js'),
+        'console.log("ok")',
+    );
+
+    const handlers = createHandlers({
+        userDataPath: tmp,
+        templateRoot,
+        spawnImpl: (bin, args) => {
+            const outArg = args.find((a) => typeof a === 'string'
+                && (a.endsWith('.png') || a.endsWith('.mp4')));
+            return makeFakeChild({
+                writeFile: () => {
+                    if (outArg) {
+                        fs.mkdirSync(path.dirname(outArg), { recursive: true });
+                        fs.writeFileSync(outArg, outArg.endsWith('.mp4') ? 'fake-mp4' : 'fake-png');
+                    }
+                },
+            });
+        },
+        spawnSyncImpl: () => ({ status: 0, stdout: 'v20.0.0\n', stderr: '' }),
+    });
+
+    const props = briefToKineticProps(stubBrief('launch'));
+    const result = await handlers.still({
+        compositionId: 'Kinetic',
+        props,
+        frames: [0, 30],
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.kind, 'stills');
+    assert.equal(result.compositionId, 'Kinetic');
+    assert.equal(result.frames.length, 2);
+    assert.equal(fs.existsSync(result.sheetPath), true);
+
+    const video = await handlers.render({
+        compositionId: 'Kinetic',
+        props,
+    });
+    assert.equal(video.ok, true);
+    assert.equal(video.compositionId, 'Kinetic');
+    assert.match(video.outPath, /kinetic-/);
+
     fs.rmSync(tmp, { recursive: true, force: true });
 });

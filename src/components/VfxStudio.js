@@ -3,12 +3,17 @@ import { vork } from '../lib/vorkClient.js';
 import { blender } from '../lib/blenderClient.js';
 import { planBlenderScene } from '../lib/blenderPlanClient.js';
 import { remotion } from '../lib/remotionClient.js';
-import { planRemotionProps } from '../lib/remotionPlanClient.js';
+import { planKineticBrief, planRemotionProps } from '../lib/remotionPlanClient.js';
+import { TREATMENTS } from '../lib/filmBrief.js';
 import { manim } from '../lib/manimClient.js';
 import { planManimProps } from '../lib/manimPlanClient.js';
 import { threeExport } from '../lib/threeClient.js';
 import { planThreeScene } from '../lib/threePlanClient.js';
 import { createThreePreview } from '../lib/threeScene.js';
+import { planShaderScene } from '../lib/shaderPlanClient.js';
+import { createShaderPreview } from '../lib/shaderScene.js';
+import { listShaderPresetMeta } from '../lib/shaderPresets.js';
+import { stubShaderPlan } from '../lib/shaderPlanParse.js';
 import { t, tf } from '../lib/i18n.js';
 
 export function VfxStudio() {
@@ -108,6 +113,25 @@ export function VfxStudio() {
                 <button id="vfx-remotion-cancel" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-white/70">${t('common.cancel')}</button>
             </div>
         </div>
+        <div id="vfx-kinetic" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.kineticTitle')}</div>
+            <p class="text-xs text-white/70 m-0">${t('vfx.kineticHint')}</p>
+            <label class="text-[11px] text-white/60">${t('vfx.kineticTreatment')}
+                <select id="vfx-kinetic-treatment"
+                    class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white outline-none">
+                    ${TREATMENTS.map((id) => `<option value="${id}">${t(`vfx.kineticTreatment.${id}`)}</option>`).join('')}
+                </select>
+            </label>
+            <textarea id="vfx-kinetic-prompt" rows="2" placeholder="${t('vfx.kineticPromptPlaceholder')}"
+                class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none resize-y min-h-[2.5rem]"></textarea>
+            <div id="vfx-kinetic-status" class="text-sm text-white/80"></div>
+            <div id="vfx-kinetic-sheet" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="vfx-kinetic-stills" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.kineticStills')}</button>
+                <button id="vfx-kinetic-render" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.kineticRender')}</button>
+                <button id="vfx-kinetic-cancel" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 text-white/70">${t('common.cancel')}</button>
+            </div>
+        </div>
         <div id="vfx-three" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
             <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.threeTitle')}</div>
             <p class="text-xs text-white/70 m-0">${t('vfx.threeHint')}</p>
@@ -119,6 +143,25 @@ export function VfxStudio() {
                 <button id="vfx-three-plan" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.threePlan')}</button>
                 <button id="vfx-three-play" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.threePlay')}</button>
                 <button id="vfx-three-record" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.threeRecord')}</button>
+            </div>
+        </div>
+        <div id="vfx-shader" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-secondary">${t('vfx.shaderTitle')}</div>
+            <p class="text-xs text-white/70 m-0">${t('vfx.shaderHint')}</p>
+            <label class="text-[11px] text-white/60">${t('vfx.shaderPreset')}
+                <select id="vfx-shader-preset"
+                    class="mt-1 w-full rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-white outline-none">
+                    ${listShaderPresetMeta().map((p) => `<option value="${p.id}">${p.title}</option>`).join('')}
+                </select>
+            </label>
+            <textarea id="vfx-shader-prompt" rows="2" placeholder="${t('vfx.shaderPromptPlaceholder')}"
+                class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white outline-none resize-y min-h-[2.5rem]"></textarea>
+            <div id="vfx-shader-status" class="text-sm text-white/80"></div>
+            <div id="vfx-shader-canvas" class="w-full"></div>
+            <div class="flex flex-wrap gap-2">
+                <button id="vfx-shader-plan" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.shaderPlan')}</button>
+                <button id="vfx-shader-play" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-white/80">${t('vfx.shaderPlay')}</button>
+                <button id="vfx-shader-record" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-black">${t('vfx.shaderRecord')}</button>
             </div>
         </div>
         <div id="vfx-manim" class="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
@@ -172,12 +215,26 @@ export function VfxStudio() {
     const remotionStatusEl = inner.querySelector('#vfx-remotion-status');
     const remotionRenderBtn = inner.querySelector('#vfx-remotion-render');
     const remotionCancelBtn = inner.querySelector('#vfx-remotion-cancel');
+    const kineticPromptEl = inner.querySelector('#vfx-kinetic-prompt');
+    const kineticTreatmentEl = inner.querySelector('#vfx-kinetic-treatment');
+    const kineticStatusEl = inner.querySelector('#vfx-kinetic-status');
+    const kineticSheetEl = inner.querySelector('#vfx-kinetic-sheet');
+    const kineticStillsBtn = inner.querySelector('#vfx-kinetic-stills');
+    const kineticRenderBtn = inner.querySelector('#vfx-kinetic-render');
+    const kineticCancelBtn = inner.querySelector('#vfx-kinetic-cancel');
     const threePromptEl = inner.querySelector('#vfx-three-prompt');
     const threeStatusEl = inner.querySelector('#vfx-three-status');
     const threeCanvasHost = inner.querySelector('#vfx-three-canvas');
     const threePlanBtn = inner.querySelector('#vfx-three-plan');
     const threePlayBtn = inner.querySelector('#vfx-three-play');
     const threeRecordBtn = inner.querySelector('#vfx-three-record');
+    const shaderPresetEl = inner.querySelector('#vfx-shader-preset');
+    const shaderPromptEl = inner.querySelector('#vfx-shader-prompt');
+    const shaderStatusEl = inner.querySelector('#vfx-shader-status');
+    const shaderCanvasHost = inner.querySelector('#vfx-shader-canvas');
+    const shaderPlanBtn = inner.querySelector('#vfx-shader-plan');
+    const shaderPlayBtn = inner.querySelector('#vfx-shader-play');
+    const shaderRecordBtn = inner.querySelector('#vfx-shader-record');
     const manimPromptEl = inner.querySelector('#vfx-manim-prompt');
     const manimStatusEl = inner.querySelector('#vfx-manim-status');
     const manimPathRow = inner.querySelector('#vfx-manim-path');
@@ -188,7 +245,9 @@ export function VfxStudio() {
         runpodPrevis, runpodFinal, runpodClip,
         blenderRenderBtn, blenderBuildBtn, blenderSaveSettings,
         episodeNewBtn, ecomBuildBtn,
-        remotionRenderBtn, threePlanBtn, threePlayBtn, threeRecordBtn, manimRenderBtn,
+        remotionRenderBtn, kineticStillsBtn, kineticRenderBtn,
+        threePlanBtn, threePlayBtn, threeRecordBtn,
+        shaderPlanBtn, shaderPlayBtn, shaderRecordBtn, manimRenderBtn,
     ];
 
     const bridgeMode = !isLocalAIAvailable();
@@ -196,8 +255,11 @@ export function VfxStudio() {
     let rendering = false;
     let plannedScene = null;
     let plannedRemotionProps = null;
+    let plannedKineticBrief = null;
     let plannedManimProps = null;
     let threePreview = null;
+    let shaderPreview = null;
+    let plannedShaderPlan = stubShaderPlan();
 
     const resolveBlenderScene = async () => {
         blenderStatusEl.textContent = t('vfx.blenderPlanning');
@@ -776,16 +838,55 @@ export function VfxStudio() {
         if (status.desktopOnly) {
             remotionStatusEl.textContent = t('vfx.remotionDesktopOnly');
             remotionRenderBtn.disabled = true;
+            kineticStatusEl.textContent = t('vfx.remotionDesktopOnly');
+            kineticStillsBtn.disabled = true;
+            kineticRenderBtn.disabled = true;
             return;
         }
         if (!status.nodeOk) {
             remotionStatusEl.textContent = t('vfx.remotionNodeMissing');
             remotionRenderBtn.disabled = true;
+            kineticStatusEl.textContent = t('vfx.remotionNodeMissing');
+            kineticStillsBtn.disabled = true;
+            kineticRenderBtn.disabled = true;
             return;
         }
-        remotionStatusEl.textContent = status.depsReady
+        const readyText = status.depsReady
             ? tf('vfx.remotionReady', status.nodeVersion || 'Node')
             : tf('vfx.remotionNeedsDeps', status.nodeVersion || 'Node');
+        remotionStatusEl.textContent = readyText;
+        kineticStatusEl.textContent = readyText;
+    };
+
+    const showKineticSheet = (frames) => {
+        if (!Array.isArray(frames) || !frames.length) {
+            kineticSheetEl.classList.add('hidden');
+            kineticSheetEl.innerHTML = '';
+            return;
+        }
+        kineticSheetEl.classList.remove('hidden');
+        kineticSheetEl.innerHTML = frames.map((frame) => (
+            `<img src="${frame.fileUrl}" alt="f${frame.frame}" class="w-full rounded-lg border border-white/10 object-cover aspect-video" />`
+        )).join('');
+    };
+
+    const planKinetic = async () => {
+        const planned = await planKineticBrief(kineticPromptEl.value, {
+            treatment: kineticTreatmentEl.value,
+        });
+        plannedKineticBrief = planned.brief;
+        sceneEl.textContent = JSON.stringify(planned.brief, null, 2);
+        if (planned.source === 'llm') {
+            kineticStatusEl.textContent = t('vfx.kineticPlanReady');
+        } else if (planned.source === 'prompt-empty') {
+            kineticStatusEl.textContent = t('vfx.kineticPlanSkipped');
+        } else {
+            kineticStatusEl.textContent = tf(
+                'vfx.kineticPlanFallback',
+                planned.error || t('vfx.kineticPlanFallbackGeneric'),
+            );
+        }
+        return planned;
     };
 
     remotionRenderBtn.onclick = async () => {
@@ -824,6 +925,63 @@ export function VfxStudio() {
         remotionStatusEl.textContent = t('vfx.cancelled');
     };
 
+    kineticStillsBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        kineticStatusEl.textContent = t('vfx.kineticPlanning');
+        resultEl.classList.add('hidden');
+        try {
+            const planned = await planKinetic();
+            kineticStatusEl.textContent = t('vfx.kineticStillsRunning');
+            const result = await remotion.still({
+                compositionId: 'Kinetic',
+                props: planned.props,
+            });
+            showKineticSheet(result?.frames || []);
+            if (result?.sheetPath && isLocalAIAvailable() && window.localAI?.remotion) {
+                remotion.openOutput(result.sheetPath);
+            }
+            kineticStatusEl.textContent = result?.ok
+                ? tf('vfx.kineticStillsDone', (result.frames || []).length)
+                : (result?.message || t('vfx.outputMissing'));
+        } catch (err) {
+            kineticStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    kineticRenderBtn.onclick = async () => {
+        if (rendering) return;
+        setBusy(true);
+        kineticStatusEl.textContent = t('vfx.kineticPlanning');
+        resultEl.classList.add('hidden');
+        try {
+            const planned = await planKinetic();
+            kineticStatusEl.textContent = t('vfx.kineticRendering');
+            const result = await remotion.render({
+                compositionId: 'Kinetic',
+                props: planned.props,
+            });
+            showResult(result);
+            kineticStatusEl.textContent = result?.ok
+                ? t('vfx.kineticDone')
+                : (result?.message || t('vfx.outputMissing'));
+        } catch (err) {
+            kineticStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    kineticCancelBtn.onclick = () => {
+        remotion.cancel();
+        setBusy(false);
+        kineticStatusEl.textContent = t('vfx.cancelled');
+    };
+
     try {
         threePreview = createThreePreview(threeCanvasHost);
         threeStatusEl.textContent = t('vfx.threeReady');
@@ -833,6 +991,37 @@ export function VfxStudio() {
         threePlayBtn.disabled = true;
         threeRecordBtn.disabled = true;
     }
+
+    try {
+        shaderPreview = createShaderPreview(shaderCanvasHost, plannedShaderPlan);
+        shaderPresetEl.value = plannedShaderPlan.presetId;
+        shaderStatusEl.textContent = t('vfx.shaderReady');
+    } catch (err) {
+        shaderStatusEl.textContent = err.message || String(err);
+        shaderPlanBtn.disabled = true;
+        shaderPlayBtn.disabled = true;
+        shaderRecordBtn.disabled = true;
+        shaderPresetEl.disabled = true;
+    }
+
+    const applyShaderPlan = (plan) => {
+        plannedShaderPlan = plan;
+        shaderPresetEl.value = plan.presetId;
+        if (!shaderPreview) return;
+        try {
+            shaderPreview.setPlan(plan);
+            sceneEl.textContent = JSON.stringify(plan, null, 2);
+        } catch (err) {
+            shaderStatusEl.textContent = err.message || String(err);
+        }
+    };
+
+    shaderPresetEl.onchange = () => {
+        const plan = stubShaderPlan(shaderPresetEl.value);
+        plan.durationSec = plannedShaderPlan?.durationSec || plan.durationSec;
+        applyShaderPlan(plan);
+        shaderStatusEl.textContent = tf('vfx.shaderPresetLoaded', plan.presetId);
+    };
 
     threePlanBtn.onclick = async () => {
         if (rendering || !threePreview) return;
@@ -888,6 +1077,65 @@ export function VfxStudio() {
                 : t('vfx.threeSavedWebm');
         } catch (err) {
             threeStatusEl.textContent = err.message || String(err);
+            showPlaceholder(err.message || String(err));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    shaderPlanBtn.onclick = async () => {
+        if (rendering || !shaderPreview) return;
+        shaderStatusEl.textContent = t('vfx.shaderPlanning');
+        try {
+            const planned = await planShaderScene(shaderPromptEl.value);
+            applyShaderPlan(planned.plan);
+            if (planned.source === 'llm') {
+                shaderStatusEl.textContent = t('vfx.shaderPlanReady');
+            } else if (planned.source === 'prompt-empty') {
+                shaderStatusEl.textContent = t('vfx.shaderPlanSkipped');
+            } else {
+                shaderStatusEl.textContent = tf(
+                    'vfx.shaderPlanFallback',
+                    planned.error || t('vfx.shaderPlanFallbackGeneric'),
+                );
+            }
+        } catch (err) {
+            shaderStatusEl.textContent = err.message || String(err);
+        }
+    };
+    shaderPlayBtn.onclick = () => {
+        if (!shaderPreview) return;
+        shaderPreview.play();
+        shaderStatusEl.textContent = t('vfx.shaderPlaying');
+    };
+    shaderRecordBtn.onclick = async () => {
+        if (rendering || !shaderPreview) return;
+        setBusy(true);
+        shaderStatusEl.textContent = t('vfx.shaderRecording');
+        resultEl.classList.add('hidden');
+        try {
+            const blob = await shaderPreview.startRecording();
+            const buffer = new Uint8Array(await blob.arrayBuffer());
+            let binary = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < buffer.length; i += chunk) {
+                binary += String.fromCharCode(...buffer.subarray(i, i + chunk));
+            }
+            const base64 = btoa(binary);
+            const exportStatus = await threeExport.getStatus();
+            if (exportStatus.desktopOnly) {
+                const url = URL.createObjectURL(blob);
+                showResult({ kind: 'video', fileUrl: url, outPath: '' });
+                shaderStatusEl.textContent = t('vfx.shaderDesktopOnly');
+                return;
+            }
+            const result = await threeExport.saveRecording({ base64: `data:video/webm;base64,${base64}` });
+            showResult(result);
+            shaderStatusEl.textContent = result.converted
+                ? t('vfx.shaderSavedMp4')
+                : t('vfx.shaderSavedWebm');
+        } catch (err) {
+            shaderStatusEl.textContent = err.message || String(err);
             showPlaceholder(err.message || String(err));
         } finally {
             setBusy(false);
@@ -983,7 +1231,11 @@ export function VfxStudio() {
         }
         if (data?.engine === 'remotion') {
             if (data.status === 'done' || data.status === 'idle') return;
-            remotionStatusEl.textContent = codeVideoProgressText(data);
+            const text = data.task === 'still'
+                ? tf('vfx.kineticStillsProgress', Math.round((data.progress || 0) * 100))
+                : codeVideoProgressText(data);
+            remotionStatusEl.textContent = text;
+            kineticStatusEl.textContent = text;
             return;
         }
         if (data?.engine === 'manim') {
@@ -1008,6 +1260,8 @@ export function VfxStudio() {
         offProgress();
         threePreview?.dispose();
         threePreview = null;
+        shaderPreview?.dispose();
+        shaderPreview = null;
         detach.disconnect();
     });
     queueMicrotask(() => {

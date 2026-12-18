@@ -1,8 +1,18 @@
 /** Director Studio project — survives page refresh (CDN URLs only; no blob:). */
 
 import { validateTimeline } from './directorTimeline.js';
+import { validateBrief } from './filmBrief.js';
 
 const STORAGE_KEY = 'director_project';
+
+function sanitizeBrief(value) {
+    if (value == null) return null;
+    try {
+        return validateBrief(value);
+    } catch {
+        return null;
+    }
+}
 
 export function createEmptyDirectorProject() {
     return {
@@ -11,10 +21,12 @@ export function createEmptyDirectorProject() {
         aspectRatio: '16:9',
         qualityTier: 'budget',
         mode: 'manual',
+        treatment: 'walkthrough',
         screenplayText: '',
         characters: [],
         characterBindings: [],
         shots: [],
+        brief: null,
         stillUrls: [],
         videoUrls: [],
         timeline: null,
@@ -46,10 +58,12 @@ export function loadDirectorProject() {
             characters: Array.isArray(data.characters) ? data.characters : [],
             characterBindings: Array.isArray(data.characterBindings) ? data.characterBindings : [],
             shots: Array.isArray(data.shots) ? data.shots : [],
+            brief: sanitizeBrief(data.brief),
             stillUrls: Array.isArray(data.stillUrls) ? data.stillUrls : [],
             videoUrls: Array.isArray(data.videoUrls) ? data.videoUrls : [],
             timeline,
             combinedVideoUrl: combined,
+            treatment: typeof data.treatment === 'string' ? data.treatment : 'walkthrough',
         };
     } catch {
         return null;
