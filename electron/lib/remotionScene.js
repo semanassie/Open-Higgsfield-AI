@@ -32,6 +32,7 @@ Rules:
 - version must be 1
 - cards length 3..6
 - keep every string short (heading ≤ 40 chars, body ≤ 120 chars)
+- typography: one readable sans line per card; product-centered wording
 - durationInFrames between 90 and 300
 - fps must be 30; width 1080; height 1920`;
 

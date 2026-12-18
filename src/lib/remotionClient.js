@@ -28,6 +28,11 @@ export const remotion = {
         throw new Error('Remotion runs through the desktop app');
     },
 
+    async still(params = {}) {
+        if (desktop()) return window.localAI.remotion.still(params);
+        throw new Error('Remotion runs through the desktop app');
+    },
+
     async render(params = {}) {
         if (desktop()) return window.localAI.remotion.render(params);
         throw new Error('Remotion runs through the desktop app');

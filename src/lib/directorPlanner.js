@@ -7,10 +7,29 @@
 
 import { ensureCharacterFromDirector } from './characterLibrary.js';
 import { resolveDirectorModels } from './directorModels.js';
+import {
+    DIRECTOR_TREATMENT_RULES,
+    TREATMENTS,
+    beatsFromScreenplay,
+    validateBrief,
+} from './filmBrief.js';
 
 const SCREENPLAY_SYSTEM = `You are an award-winning short-film screenwriter and director.
 Write vivid, filmable scenes with clear character continuity.
-Keep dialogue sparse and cinematic. Prefer visual storytelling.`;
+Keep dialogue sparse and cinematic. Prefer visual storytelling.
+
+${DIRECTOR_TREATMENT_RULES}
+
+Also include a "brief" object in the same JSON when possible:
+{
+  "treatment": "launch" | "update" | "article" | "walkthrough",
+  "promise": "one mute-readable sentence",
+  "beats": [
+    { "id": "b1", "at": 0, "read": "short on-screen line", "change": "visible event", "hold": 1.5, "effect": "focus" | "seam" | "hold" }
+  ],
+  "credits": [{ "asset": "", "source": "", "license": "", "url": "", "credit": "" }]
+}
+Beats sit above shots: one beat may map to one or two shots. First two seconds must show a change.`;
 
 /**
  * Extract first JSON array from LLM text (tolerant of markdown fences).
@@ -54,7 +73,33 @@ export function extractJsonObject(text) {
  * Parse screenplay pass into structured fields.
  * Accepts free text or JSON object with title/logline/characters/scenes.
  */
-export function parseScreenplay(text) {
+function parseBriefFromScreenplayObject(obj, shotCount) {
+    if (!obj || typeof obj !== 'object') return null;
+    if (obj.brief && typeof obj.brief === 'object') {
+        try {
+            return validateBrief({
+                ...obj.brief,
+                promise: obj.brief.promise || obj.logline || obj.title,
+                treatment: obj.brief.treatment || obj.treatment,
+            });
+        } catch {
+            /* fall through */
+        }
+    }
+    try {
+        return beatsFromScreenplay({
+            title: obj.title,
+            logline: obj.logline || obj.promise,
+            scenes: obj.scenes,
+            scenesText: Array.isArray(obj.scenes) ? undefined : obj.screenplay || obj.body,
+            credits: obj.credits,
+        }, shotCount);
+    } catch {
+        return null;
+    }
+}
+
+export function parseScreenplay(text, { shotCount = 4 } = {}) {
     const obj = extractJsonObject(text);
     if (obj) {
         const characters = Array.isArray(obj.characters)
@@ -65,16 +110,25 @@ export function parseScreenplay(text) {
                 role: String(c.role || '').trim(),
             }))
             : [];
+        const scenes = Array.isArray(obj.scenes) ? obj.scenes : undefined;
+        const scenesText = Array.isArray(obj.scenes)
+            ? obj.scenes.map((s, i) => {
+                if (typeof s === 'string') return `${i + 1}. ${s}`;
+                return `${i + 1}. ${s.heading || s.title || 'Scene'}\n${s.action || s.description || ''}\n${s.dialogue || ''}`;
+            }).join('\n\n')
+            : String(obj.screenplay || obj.body || text).trim();
+        const brief = parseBriefFromScreenplayObject({ ...obj, scenes }, shotCount);
         return {
             title: String(obj.title || 'Untitled Short').trim(),
             logline: String(obj.logline || obj.synopsis || '').trim(),
             characters,
-            scenesText: Array.isArray(obj.scenes)
-                ? obj.scenes.map((s, i) => {
-                    if (typeof s === 'string') return `${i + 1}. ${s}`;
-                    return `${i + 1}. ${s.heading || s.title || 'Scene'}\n${s.action || s.description || ''}\n${s.dialogue || ''}`;
-                }).join('\n\n')
-                : String(obj.screenplay || obj.body || text).trim(),
+            scenes,
+            scenesText,
+            brief,
+            treatment: TREATMENTS.includes(String(obj.treatment || obj.brief?.treatment || '').toLowerCase())
+                ? String(obj.treatment || obj.brief?.treatment).toLowerCase()
+                : (brief?.treatment || 'walkthrough'),
+            credits: Array.isArray(obj.credits) ? obj.credits : (brief?.credits || []),
             raw: text,
         };
     }
@@ -108,11 +162,23 @@ export function parseScreenplay(text) {
         });
     }
 
+    const title = titleMatch?.[1]?.trim() || 'Untitled Short';
+    const logline = loglineMatch?.[1]?.trim() || '';
+    const scenesText = text.trim();
+    let brief = null;
+    try {
+        brief = beatsFromScreenplay({ title, logline, scenesText }, shotCount);
+    } catch {
+        brief = null;
+    }
     return {
-        title: titleMatch?.[1]?.trim() || 'Untitled Short',
-        logline: loglineMatch?.[1]?.trim() || '',
+        title,
+        logline,
         characters,
-        scenesText: text.trim(),
+        scenesText,
+        brief,
+        treatment: brief?.treatment || 'walkthrough',
+        credits: brief?.credits || [],
         raw: text,
     };
 }
@@ -192,15 +258,25 @@ Return a JSON object (and ONLY that JSON object) with this shape:
 {
   "title": "string",
   "logline": "one sentence",
+  "treatment": "walkthrough",
   "characters": [
     { "id": "c1", "name": "Name", "appearance": "visual description", "role": "protagonist|supporting" }
   ],
   "scenes": [
     { "heading": "INT. LOCATION - TIME", "action": "what we see", "dialogue": "optional spoken line" }
-  ]
+  ],
+  "brief": {
+    "treatment": "walkthrough",
+    "promise": "mute-readable one-liner",
+    "beats": [
+      { "id": "b1", "at": 0, "read": "short line", "change": "visible change", "hold": 1.5, "effect": "focus" }
+    ],
+    "credits": []
+  }
 }
 ${libraryHint}
-Keep 1–4 characters. Make it filmable with AI image-to-video (clear subjects, no complex crowd choreography).`;
+Keep 1–4 characters. Make it filmable with AI image-to-video (clear subjects, no complex crowd choreography).
+Include ${shotCount} beats aligned with the scenes when possible.`;
 }
 
 function buildShotBreakdownPrompt(screenplay, shotCount) {
@@ -283,7 +359,7 @@ export async function runPass1Screenplay(llm, { prompt, shotCount, libraryCharac
         buildScreenplayPrompt(prompt, shotCount, libraryCharacters),
         llmOptions(SCREENPLAY_SYSTEM, 'director_screenplay', modelId)
     );
-    const screenplay = parseScreenplay(raw);
+    const screenplay = parseScreenplay(raw, { shotCount });
     if (!screenplay.characters.length && libraryCharacters.length) {
         screenplay.characters = libraryCharacters.slice(0, 3).map((c, i) => ({
             id: `c${i + 1}`,
@@ -291,6 +367,13 @@ export async function runPass1Screenplay(llm, { prompt, shotCount, libraryCharac
             appearance: c.appearance || '',
             role: 'supporting',
         }));
+    }
+    if (!screenplay.brief) {
+        try {
+            screenplay.brief = beatsFromScreenplay(screenplay, shotCount);
+        } catch {
+            screenplay.brief = null;
+        }
     }
     return { raw, screenplay };
 }
@@ -381,11 +464,16 @@ export async function planShortFilm(llm, options) {
         qualityTier,
         modelId,
     });
+    const brief = pass1.screenplay.brief
+        || beatsFromScreenplay(pass1.screenplay, shotCount);
+
     return {
         screenplay: pass1.screenplay,
         screenplayRaw: pass1.raw,
         characterBindings: bindings,
         shots: pass3.shots,
+        brief,
+        treatment: pass1.screenplay.treatment || brief.treatment,
         models: pass3.models,
         pass2Fallback: pass2.usedFallback,
         pass3Fallback: pass3.usedFallback,

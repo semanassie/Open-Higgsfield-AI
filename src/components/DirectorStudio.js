@@ -572,6 +572,8 @@ export function DirectorStudio() {
             state.screenplayText = raw;
             screenplayArea.value = raw;
             screenplayBox.classList.remove('hidden');
+            state.brief = screenplay.brief || null;
+            state.treatment = screenplay.treatment || screenplay.brief?.treatment || state.treatment || 'walkthrough';
             state.pass = 1;
             status.textContent = tf('director.statusPass1Done', screenplay.title, screenplay.characters.length);
             persist();
@@ -723,6 +725,8 @@ export function DirectorStudio() {
             screenplayArea.value = planned.screenplayRaw;
             screenplayBox.classList.remove('hidden');
             state.shots = planned.shots;
+            state.brief = planned.brief || null;
+            state.treatment = planned.treatment || planned.brief?.treatment || state.treatment || 'walkthrough';
             state.modelIds = planned.models;
             state.stillUrls = [];
             state.videoUrls = [];

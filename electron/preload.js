@@ -115,6 +115,7 @@ contextBridge.exposeInMainWorld('localAI', {
         getStatus: () => ipcRenderer.invoke('remotion:get-status'),
         probe: () => ipcRenderer.invoke('remotion:probe'),
         ensureDeps: (params) => ipcRenderer.invoke('remotion:ensure-deps', params || {}),
+        still: (params) => ipcRenderer.invoke('remotion:still', params || {}),
         render: (params) => ipcRenderer.invoke('remotion:render', params || {}),
         openOutput: (outPath) => ipcRenderer.invoke('remotion:open-output', outPath),
         cancel: () => ipcRenderer.invoke('remotion:cancel'),
