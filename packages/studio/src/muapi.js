@@ -248,7 +248,11 @@ export async function processLipSync(apiKey, params) {
     const endpoint = modelInfo?.endpoint || params.model;
     const payload = {};
     if (params.audio_url) payload.audio_url = params.audio_url;
-    if (params.image_url) payload.image_url = params.image_url;
+    if (params.image_url) {
+        const imageField = modelInfo?.imageField || 'image_url';
+        if (imageField === 'images_list') payload.images_list = [params.image_url];
+        else payload[imageField] = params.image_url;
+    }
     if (params.video_url) payload.video_url = params.video_url;
     if (modelInfo?.hasPrompt) payload.prompt = params.prompt || '';
     if (params.resolution) payload.resolution = params.resolution;

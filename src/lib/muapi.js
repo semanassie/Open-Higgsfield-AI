@@ -628,7 +628,11 @@ export class MuapiClient {
         const finalPayload = {};
 
         if (params.audio_url) finalPayload.audio_url = params.audio_url;
-        if (params.image_url) finalPayload.image_url = params.image_url;
+        if (params.image_url) {
+            const imageField = modelInfo?.imageField || 'image_url';
+            if (imageField === 'images_list') finalPayload.images_list = [params.image_url];
+            else finalPayload[imageField] = params.image_url;
+        }
         if (params.video_url) finalPayload.video_url = params.video_url;
         if (modelInfo?.hasPrompt) finalPayload.prompt = params.prompt || '';
         if (params.resolution) finalPayload.resolution = params.resolution;

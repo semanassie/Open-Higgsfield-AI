@@ -685,6 +685,10 @@ export function LipSyncStudio() {
             alert(t('lipsync.noAudioAlert'));
             return;
         }
+        if (model?.promptRequired && !prompt) {
+            alert(t('lipsync.promptPlaceholder'));
+            return;
+        }
         if (inputMode === 'image' && !uploadedImageUrl) {
             alert(t('lipsync.noImageAlert'));
             return;
