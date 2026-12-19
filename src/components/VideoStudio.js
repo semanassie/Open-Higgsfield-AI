@@ -325,6 +325,11 @@ export function VideoStudio() {
                 textarea.placeholder = uploadedImageUrl
                     ? (getCurrentModel()?.promptRequired ? 'Describe the motion' : 'Describe the motion (optional)')
                     : 'Now upload a reference image using the 🖼 button';
+            } else if (v2vMode && getCurrentModel()?.hasPrompt) {
+                textarea.disabled = false;
+                textarea.placeholder = getCurrentModel()?.promptRequired
+                    ? 'Describe how the video should change'
+                    : 'Describe the change (optional)';
             } else {
                 // Default v2v flow (e.g. watermark remover) — auto-pick the first v2v model
                 if (imageMode) {
@@ -683,6 +688,11 @@ export function VideoStudio() {
                             textarea.placeholder = m.promptRequired
                                 ? 'Upload a reference video and image, then describe the motion'
                                 : 'Upload a reference video and image, then describe the motion (optional)';
+                            textarea.disabled = false;
+                        } else if (m.hasPrompt) {
+                            textarea.placeholder = m.promptRequired
+                                ? 'Describe how the video should change'
+                                : 'Describe the change (optional)';
                             textarea.disabled = false;
                         } else {
                             textarea.placeholder = 'Upload a video using the 🎥 button, then click Generate';

@@ -719,6 +719,10 @@ export default function LipSyncStudio({
       alert("Please upload an audio file first.");
       return;
     }
+    if (selectedModel?.promptRequired && !prompt?.trim()) {
+      alert("Please enter a prompt for this model.");
+      return;
+    }
     if (inputMode === "image" && !imageUrl) {
       alert("Please upload a portrait image first.");
       return;

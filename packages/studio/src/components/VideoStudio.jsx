@@ -967,8 +967,7 @@ export default function VideoStudio({
       setUploadedVideoUrl(url);
       setUploadedVideoName(file.name);
 
-      if (isMotionControlSelection(selectedModel, v2vMode)) {
-        // Already in motion-control mode — keep model and image, allow prompt
+      if (isMotionControlSelection(selectedModel, v2vMode) || (v2vMode && getCurrentModel()?.hasPrompt)) {
         setPromptDisabled(false);
       } else {
         // Default v2v flow (e.g. watermark remover) — auto-pick the first v2v model
@@ -1025,8 +1024,7 @@ export default function VideoStudio({
         setSelectedModel(m.id);
         setSelectedModelName(displayName);
         applyControlsForModel(m.id, false, true);
-        if (isMC) {
-          // Motion-control: prompt is editable, video+image are needed
+        if (isMC || m.hasPrompt) {
           setPromptDisabled(false);
         } else {
           setPrompt("");
@@ -1437,7 +1435,11 @@ export default function VideoStudio({
       ? currentModelObj?.promptRequired
         ? "Describe the motion"
         : "Describe the motion (optional)"
-      : "Video ready — click Generate to remove watermark"
+      : currentModelObj?.hasPrompt
+        ? currentModelObj?.promptRequired
+          ? "Describe how the video should change"
+          : "Describe the change (optional)"
+        : "Video ready — click Generate to remove watermark"
     : imageMode
       ? "Describe the motion or effect (optional)"
       : isExtendMode

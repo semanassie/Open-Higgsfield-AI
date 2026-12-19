@@ -1,4 +1,4 @@
-// Media catalog synced from GET https://api.muapi.ai/api/v1/models on 2026-12-12 (nano-banana-3 family).
+// Media catalog synced from GET https://api.muapi.ai/api/v1/models on 2026-12-19.
 // Existing rows stay when that category still lists the endpoint. New rows use live input_schema.
 export const t2iModels = [
   {
@@ -3015,7 +3015,7 @@ export const t2iModels = [
     ],
     "hasPrompt": true,
     "promptRequired": true
-  },,
+  },
   {
     "id": "nano-banana-3",
     "name": "Nano Banana 3",
@@ -4484,6 +4484,484 @@ export const t2iModels = [
     ],
     "hasPrompt": true,
     "promptRequired": true
+  },
+  {
+    "id": "mai-image-2.7-flash-text-to-image",
+    "name": "MAI Image 2.7 Flash Text To Image",
+    "endpoint": "mai-image-2.7-flash-text-to-image",
+    "description": "Generate images from text with Microsoft MAI Image 2.7 Flash, the faster and lower-cost MAI Image 2.7 tier with the same parameters.",
+    "family": "mai-image-2.7",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt (1-32,000 characters). Put text that must appear in the image in quotes.",
+        "examples": [
+          "A vibrant campus open-day poster, bold geometric shapes, a smiling student with a backpack, the headline \"OPEN DAY 2027\" in clean sans-serif lettering, warm natural light, crisp print-ready design"
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio (1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16) or a custom WIDTHxHEIGHT such as 2048x2048. Custom sizes need both sides divisible by 16, each at least 768, and at most 4,194,304 total pixels.",
+        "enum": [
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "16:9",
+          "9:16"
+        ],
+        "default": "1:1"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "1K is about 1 megapixel, 2K about 4 megapixels. Applies to aspect-ratio sizes only.",
+        "enum": [
+          "1K",
+          "2K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "Use transparent for cut-out assets (needs png or webp output).",
+        "enum": [
+          "opaque",
+          "transparent"
+        ],
+        "default": "opaque"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output image format.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "default": "png"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "mai-image-2.7-text-to-image",
+    "name": "MAI Image 2.7 Text To Image",
+    "endpoint": "mai-image-2.7-text-to-image",
+    "description": "Generate images from text with Microsoft MAI Image 2.7. Strong prompt following and accurate in-image text, 1K/2K or custom sizes up to about 4 megapixels, and transparent backgrounds.",
+    "family": "mai-image-2.7",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt (1-32,000 characters). Put text that must appear in the image in quotes.",
+        "examples": [
+          "A vibrant campus open-day poster, bold geometric shapes, a smiling student with a backpack, the headline \"OPEN DAY 2027\" in clean sans-serif lettering, warm natural light, crisp print-ready design"
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio (1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16) or a custom WIDTHxHEIGHT such as 2048x2048. Custom sizes need both sides divisible by 16, each at least 768, and at most 4,194,304 total pixels.",
+        "enum": [
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "16:9",
+          "9:16"
+        ],
+        "default": "1:1"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "1K is about 1 megapixel, 2K about 4 megapixels. Applies to aspect-ratio sizes only.",
+        "enum": [
+          "1K",
+          "2K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "Use transparent for cut-out assets (needs png or webp output).",
+        "enum": [
+          "opaque",
+          "transparent"
+        ],
+        "default": "opaque"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output image format.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "default": "png"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "midjourney-imagine",
+    "name": "Midjourney Imagine",
+    "endpoint": "midjourney-imagine",
+    "description": "Full-control Midjourney generation across V8.2, V8.1, V7, V6.1, V5.2, V5.1 and Niji 8/7/6. Native 2K HD, 24-image draft mode, relax/fast/turbo speeds, style and depth references, image prompts and seamless tiling. Returns 4 images plus a combined grid.",
+    "family": "midjourney",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text description of the image to generate (max 4,000 characters).",
+        "examples": [
+          "Sunlit botanical conservatory filled with towering ferns and wrought-iron arches, warm morning mist, 35mm film photography"
+        ]
+      },
+      "version": {
+        "type": "string",
+        "title": "Version",
+        "name": "version",
+        "description": "Midjourney model version.",
+        "enum": [
+          "8.2",
+          "8.1",
+          "7",
+          "6.1",
+          "5.2",
+          "5.1",
+          "niji 8",
+          "niji 7",
+          "niji 6"
+        ],
+        "default": "8.2"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio as w:h (1:14 to 14:1; 1:4 to 4:1 with hd).",
+        "default": "1:1",
+        "examples": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "3:2",
+          "2:3",
+          "21:9"
+        ]
+      },
+      "speed": {
+        "type": "string",
+        "title": "Speed",
+        "name": "speed",
+        "description": "Generation speed tier. turbo is not available for 8.2, 8.1 or niji 8.",
+        "enum": [
+          "relaxed",
+          "fast",
+          "turbo"
+        ],
+        "default": "fast"
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Image Prompts",
+        "name": "images_list",
+        "description": "Up to 4 reference images used as image prompts.",
+        "examples": [
+          "https://d3adwkbyhxyrtq.cloudfront.net/webassets/videomodels/midjourney-niji1.jpg"
+        ],
+        "maxItems": 4,
+        "field": "image"
+      },
+      "iw": {
+        "type": "number",
+        "title": "Image Weight",
+        "name": "iw",
+        "description": "Image prompt weight (0-3; 0-2 for niji).",
+        "minValue": 0,
+        "maxValue": 3
+      },
+      "stylize": {
+        "type": "int",
+        "title": "Stylize",
+        "name": "stylize",
+        "description": "Artistic stylization strength (0-1000).",
+        "minValue": 0,
+        "maxValue": 1000
+      },
+      "chaos": {
+        "type": "int",
+        "title": "Chaos",
+        "name": "chaos",
+        "description": "Variation between the generated images (0-100).",
+        "minValue": 0,
+        "maxValue": 100
+      },
+      "weird": {
+        "type": "int",
+        "title": "Weird",
+        "name": "weird",
+        "description": "Unconventional aesthetics (0-3000).",
+        "minValue": 0,
+        "maxValue": 3000
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Seed for reproducible composition (0-4294967295).",
+        "minValue": 0,
+        "maxValue": 4294967295
+      },
+      "negative_prompt": {
+        "type": "string",
+        "title": "Negative Prompt",
+        "name": "negative_prompt",
+        "description": "Elements to exclude (up to 1,000 characters).",
+        "examples": [
+          "text, watermark, blurry"
+        ]
+      },
+      "raw": {
+        "type": "boolean",
+        "title": "Raw",
+        "name": "raw",
+        "description": "Raw mode for closer prompt adherence and lighter stylization.",
+        "default": false
+      },
+      "tile": {
+        "type": "boolean",
+        "title": "Tile",
+        "name": "tile",
+        "description": "Generate a seamless repeating pattern.",
+        "default": false
+      },
+      "draft": {
+        "type": "boolean",
+        "title": "Draft",
+        "name": "draft",
+        "description": "Return 24 fast 512x512 previews plus a grid (8.2, 8.1, 7, niji 8).",
+        "default": false
+      },
+      "hd": {
+        "type": "boolean",
+        "title": "HD",
+        "name": "hd",
+        "description": "Native 2K output (8.2, 8.1, niji 8; ratios 1:4 to 4:1).",
+        "default": false
+      },
+      "quality": {
+        "type": "string",
+        "title": "Quality",
+        "name": "quality",
+        "description": "Rendering quality (V7, 6.1, 5.x, niji 7/6).",
+        "enum": [
+          "0.25",
+          "0.5",
+          "1",
+          "2"
+        ]
+      },
+      "sref": {
+        "type": "array",
+        "title": "Style References",
+        "name": "sref",
+        "description": "Up to 4 style reference image URLs or Midjourney style codes.",
+        "maxItems": 4
+      },
+      "sw": {
+        "type": "int",
+        "title": "Style Weight",
+        "name": "sw",
+        "description": "Style reference weight (0-1000).",
+        "minValue": 0,
+        "maxValue": 1000
+      },
+      "dref": {
+        "type": "array",
+        "title": "Depth References",
+        "name": "dref",
+        "description": "Up to 4 depth reference image URLs.",
+        "maxItems": 4
+      },
+      "dw": {
+        "type": "number",
+        "title": "Depth Weight",
+        "name": "dw",
+        "description": "Depth reference weight (0-100).",
+        "minValue": 0,
+        "maxValue": 100
+      },
+      "stop": {
+        "type": "int",
+        "title": "Stop",
+        "name": "stop",
+        "description": "Stop rendering early for softer detail (10-100; 6.1, 5.2, 5.1).",
+        "minValue": 10,
+        "maxValue": 100
+      },
+      "exp": {
+        "type": "int",
+        "title": "Experimental",
+        "name": "exp",
+        "description": "Experimental aesthetics intensity (0-100; 8.2 only).",
+        "minValue": 0,
+        "maxValue": 100
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true
+  },
+  {
+    "id": "midjourney-v8-niji",
+    "name": "Midjourney V8 Niji",
+    "endpoint": "midjourney-v8-niji",
+    "description": "Generate 4 anime and illustration-style images per run with Midjourney Niji V8. More variety per prompt and cleaner linework for character art, manga, and stylized illustrations. Supports a reference image and raw style.",
+    "family": "midjourney",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text description of the image to generate.",
+        "examples": [
+          "Anime key visual of a silver-haired swordswoman standing on a rain-soaked rooftop at dusk, neon signs reflecting in puddles, flowing coat, clean linework, vibrant cel shading, dramatic wide composition."
+        ]
+      },
+      "image_url": {
+        "type": "string",
+        "title": "Reference Image URL",
+        "name": "image_url",
+        "description": "Optional reference image URL, used as an image prompt (max 1).",
+        "examples": [],
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output image aspect ratio.",
+        "enum": [
+          "1:1",
+          "3:2",
+          "2:3",
+          "4:3",
+          "3:4",
+          "4:5",
+          "5:4",
+          "16:9",
+          "9:16",
+          "21:9"
+        ],
+        "default": "1:1"
+      },
+      "stylize": {
+        "type": "int",
+        "title": "Stylize",
+        "name": "stylize",
+        "description": "Controls how artistic the result is. Range: 0–1000. Lower = more literal, higher = more stylized.",
+        "default": 100,
+        "minValue": 0,
+        "maxValue": 1000
+      },
+      "chaos": {
+        "type": "int",
+        "title": "Chaos",
+        "name": "chaos",
+        "description": "Controls variation between the 4 images. Range: 0–100. Higher = more diverse.",
+        "default": 0,
+        "minValue": 0,
+        "maxValue": 100
+      },
+      "weird": {
+        "type": "int",
+        "title": "Weird",
+        "name": "weird",
+        "description": "Adds unconventional aesthetics. Range: 0–3000.",
+        "default": 0,
+        "minValue": 0,
+        "maxValue": 3000
+      },
+      "style": {
+        "type": "string",
+        "title": "Style",
+        "name": "style",
+        "description": "Set to \"raw\" for more literal, less stylized results. Leave empty for the default Niji look.",
+        "enum": [
+          "raw"
+        ]
+      },
+      "negative_prompt": {
+        "type": "string",
+        "title": "Negative Prompt",
+        "name": "negative_prompt",
+        "description": "Things to exclude from the image, e.g. \"text, watermark\".",
+        "examples": [
+          "text, watermark, blurry"
+        ]
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Reproducibility seed. Range: 0–4294967295. Same seed + same prompt ≈ similar result.",
+        "default": 0,
+        "minValue": 0,
+        "maxValue": 4294967295
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true
   }
 ];
 
@@ -11506,6 +11984,561 @@ export const t2vModels = [
     ],
     "hasPrompt": true,
     "promptRequired": true
+  },
+  {
+    "id": "happywan-prime-spicy-text-to-video",
+    "name": "HappyWan Prime Spicy Text To Video",
+    "endpoint": "happywan-prime-spicy-text-to-video",
+    "description": "HappyWan Prime Spicy text to video: cinematic clips up to 45 seconds with native audio, 480p to 1080p.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows. Cinematic, smooth tracking shot."
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16",
+          "UHD",
+          "DCI"
+        ],
+        "default": "16:9"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.08625/s at 480p, $0.1725/s at 720p, $0.345/s at 1080p, $0.6325/s at 4K (SDR) and $0.728/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "happywan-prime-text-to-video",
+    "name": "HappyWan Prime Text To Video",
+    "endpoint": "happywan-prime-text-to-video",
+    "description": "HappyWan Prime text to video: cinematic clips up to 45 seconds with native audio, 480p to 1080p.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows. Cinematic, smooth tracking shot."
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16",
+          "UHD",
+          "DCI"
+        ],
+        "default": "16:9"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.075/s at 480p, $0.15/s at 720p, $0.30/s at 1080p, $0.55/s at 4K (SDR) and $0.633/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "happywan-spicy-text-to-video",
+    "name": "HappyWan Spicy Text To Video",
+    "endpoint": "happywan-spicy-text-to-video",
+    "description": "HappyWan Spicy text to video: cinematic clips up to 45 seconds with native audio, 480p to 1080p.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows. Cinematic, smooth tracking shot."
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "16:9"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.0575/s at 480p, $0.115/s at 720p, $0.23/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "happywan-text-to-video",
+    "name": "HappyWan Text To Video",
+    "endpoint": "happywan-text-to-video",
+    "description": "HappyWan text to video: cinematic clips up to 45 seconds with native audio, 480p to 1080p.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows. Cinematic, smooth tracking shot."
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "16:9"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.05/s at 480p, $0.10/s at 720p, $0.20/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "ltx-2.5-fast-text-to-video",
+    "name": "LTX 2.5 Fast Text To Video",
+    "endpoint": "ltx-2.5-fast-text-to-video",
+    "description": "LTX 2.5 Fast Text-to-Video generates video with synchronized native audio (dialogue, sound effects and ambience) from a text prompt in a single pass, at 720p to 1440p, 24-50 fps and 6-20 seconds, with multi-shot prompting.",
+    "family": "ltx2.5",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt, up to 5000 characters. Describe the scene, action, camera and sound. Text inside quotes is spoken as dialogue. Write 'Shot 1 / Shot 2 ...' for multiple shots.",
+        "examples": [
+          "A cinematic ocean wave crashing onto golden sand at sunrise, seagulls calling, highly detailed photorealistic."
+        ]
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution (short side).",
+        "enum": [
+          "720p",
+          "1080p",
+          "1440p"
+        ],
+        "default": "1080p"
+      },
+      "fps": {
+        "type": "int",
+        "title": "FPS",
+        "name": "fps",
+        "description": "Frame rate. Does not change the price. 48 and 50 fps allow up to 10 seconds.",
+        "enum": [
+          24,
+          25,
+          48,
+          50
+        ],
+        "default": 24
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video length in seconds: 6-20 at 720p/1080p with 24/25 fps; only 6, 8 or 10 at 1440p or 48/50 fps.",
+        "enum": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "default": 10
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio of the video.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "3:2",
+          "2:3"
+        ],
+        "default": "16:9"
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Optional random seed (0-2147483647). Random if omitted.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true
+  },
+  {
+    "id": "ltx-2.5-pro-text-to-video",
+    "name": "LTX 2.5 Pro Text To Video",
+    "endpoint": "ltx-2.5-pro-text-to-video",
+    "description": "LTX 2.5 Pro Text-to-Video is the higher-fidelity LTX 2.5 tier: video with synchronized native audio from a text prompt at 720p or 1080p, 24-50 fps and 6, 8 or 10 seconds.",
+    "family": "ltx2.5",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt, up to 5000 characters. Describe the scene, action, camera and sound. Text inside quotes is spoken as dialogue. Write 'Shot 1 / Shot 2 ...' for multiple shots.",
+        "examples": [
+          "A cinematic ocean wave crashing onto golden sand at sunrise, seagulls calling, highly detailed photorealistic."
+        ]
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution (short side).",
+        "enum": [
+          "720p",
+          "1080p"
+        ],
+        "default": "1080p"
+      },
+      "fps": {
+        "type": "int",
+        "title": "FPS",
+        "name": "fps",
+        "description": "Frame rate. Does not change the price.",
+        "enum": [
+          24,
+          25,
+          48,
+          50
+        ],
+        "default": 24
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video length in seconds: 6, 8 or 10.",
+        "enum": [
+          6,
+          8,
+          10
+        ],
+        "default": 10
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio of the video.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "3:2",
+          "2:3"
+        ],
+        "default": "16:9"
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Optional random seed (0-2147483647). Random if omitted.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true
+  },
+  {
+    "id": "magi-2-text-to-video",
+    "name": "Magi 2 Text To Video",
+    "endpoint": "magi-2-text-to-video",
+    "description": "Magi 2 Text-to-Video generates 1080p video with synchronized audio (dialogue, sound effects and music) from a text prompt, in 4-30 second clips.",
+    "family": "magi-2",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and desired sound. Put dialogue in quotation marks and identify the speaker.",
+        "examples": [
+          "A lighthouse keeper climbs a spiral staircase with a lantern during a storm, waves crashing against the rocks outside, wind howling, slow tracking shot up the stairs, cinematic lighting."
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio of the generated video.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30). Price is $0.10 per second.",
+        "default": 5,
+        "minValue": 4,
+        "maxValue": 30,
+        "step": 1
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "title": "Generate Audio",
+        "name": "generate_audio",
+        "description": "Generate synchronized audio (dialogue, sound effects, music). Does not change the price.",
+        "default": true
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Random seed (0-2147483647). Leave empty for a random seed.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true
   }
 ];
 
@@ -11523,9 +12556,18 @@ export const getDurationsForModel = (modelId) => {
   const model = getVideoModelById(modelId);
   if (!model) return [5];
   const durInput = model.inputs?.duration;
-  if (durInput && durInput.enum) return durInput.enum;
-  if (durInput) return [durInput.default || 5];
-  return [];
+  if (!durInput) return [];
+  if (durInput.enum) return durInput.enum;
+  if (durInput.minValue !== undefined && durInput.maxValue !== undefined) {
+    const step = durInput.step || 1;
+    const span = (durInput.maxValue - durInput.minValue) / step;
+    if (span >= 0 && span <= 60) {
+      const vals = [];
+      for (let v = durInput.minValue; v <= durInput.maxValue + 1e-9; v += step) vals.push(v);
+      return vals;
+    }
+  }
+  return [durInput.default || 5];
 };
 
 export const getResolutionsForVideoModel = (modelId) => {
@@ -14496,7 +15538,7 @@ export const i2iModels = [
     "imageField": "images_list",
     "hasPrompt": true,
     "promptRequired": true
-  },,
+  },
   {
     "id": "nano-banana-3-edit",
     "name": "Nano Banana 3 Edit",
@@ -16917,6 +17959,321 @@ export const i2iModels = [
     ],
     "imageField": "image_url",
     "hasPrompt": true
+  },
+  {
+    "id": "mai-image-2.7-flash-image-edit",
+    "name": "MAI Image 2.7 Flash Image Edit",
+    "endpoint": "mai-image-2.7-flash-image-edit",
+    "description": "Edit or combine up to 5 reference images with Microsoft MAI Image 2.7 Flash, the faster and lower-cost tier.",
+    "family": "mai-image-2.7",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Edit instruction describing the change (1-32,000 characters). Use several images to combine them into one.",
+        "examples": [
+          "Turn this photo into a warm watercolor illustration while keeping the composition and the people's faces recognisable"
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Image URLs",
+        "name": "images_list",
+        "description": "1-5 public JPEG/PNG/WebP image URLs. One image is edited; two or more are combined. References are used at up to about 1 megapixel.",
+        "examples": [
+          "https://d3adwkbyhxyrtq.cloudfront.net/webassets/videomodels/kling-o3-image-edit-in.jpg"
+        ],
+        "maxItems": 5,
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio (1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16) or a custom WIDTHxHEIGHT such as 2048x2048. Custom sizes need both sides divisible by 16, each at least 768, and at most 4,194,304 total pixels. Leave empty to follow the first reference image's aspect ratio.",
+        "enum": [
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "16:9",
+          "9:16"
+        ]
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "1K is about 1 megapixel, 2K about 4 megapixels. Applies to aspect-ratio sizes only.",
+        "enum": [
+          "1K",
+          "2K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "Use transparent for cut-out assets (needs png or webp output).",
+        "enum": [
+          "opaque",
+          "transparent"
+        ],
+        "default": "opaque"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output image format.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "default": "png"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "images_list"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "imageField": "images_list",
+    "maxImages": 5
+  },
+  {
+    "id": "mai-image-2.7-image-edit",
+    "name": "MAI Image 2.7 Image Edit",
+    "endpoint": "mai-image-2.7-image-edit",
+    "description": "Edit or combine up to 5 reference images with Microsoft MAI Image 2.7 using natural language instructions. Supports 1K/2K or custom sizes and transparent backgrounds.",
+    "family": "mai-image-2.7",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Edit instruction describing the change (1-32,000 characters). Use several images to combine them into one.",
+        "examples": [
+          "Turn this photo into a warm watercolor illustration while keeping the composition and the people's faces recognisable"
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Image URLs",
+        "name": "images_list",
+        "description": "1-5 public JPEG/PNG/WebP image URLs. One image is edited; two or more are combined. References are used at up to about 1 megapixel.",
+        "examples": [
+          "https://d3adwkbyhxyrtq.cloudfront.net/webassets/videomodels/kling-o3-image-edit-in.jpg"
+        ],
+        "maxItems": 5,
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio (1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16) or a custom WIDTHxHEIGHT such as 2048x2048. Custom sizes need both sides divisible by 16, each at least 768, and at most 4,194,304 total pixels. Leave empty to follow the first reference image's aspect ratio.",
+        "enum": [
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "16:9",
+          "9:16"
+        ]
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "1K is about 1 megapixel, 2K about 4 megapixels. Applies to aspect-ratio sizes only.",
+        "enum": [
+          "1K",
+          "2K"
+        ],
+        "default": "1K"
+      },
+      "background": {
+        "type": "string",
+        "title": "Background",
+        "name": "background",
+        "description": "Use transparent for cut-out assets (needs png or webp output).",
+        "enum": [
+          "opaque",
+          "transparent"
+        ],
+        "default": "opaque"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output image format.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "default": "png"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "images_list"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "imageField": "images_list",
+    "maxImages": 5
+  },
+  {
+    "id": "midjourney-blend",
+    "name": "Midjourney Blend",
+    "endpoint": "midjourney-blend",
+    "description": "Blend concepts, colours and styles from 2-4 images into 4 cohesive new Midjourney images in square, portrait or landscape.",
+    "family": "midjourney",
+    "inputs": {
+      "images_list": {
+        "type": "array",
+        "title": "Images",
+        "name": "images_list",
+        "description": "2-4 images to blend.",
+        "examples": [
+          "https://d3adwkbyhxyrtq.cloudfront.net/webassets/videomodels/midjourney-niji1.jpg"
+        ],
+        "maxItems": 4,
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio.",
+        "enum": [
+          "1:1",
+          "2:3",
+          "3:2"
+        ],
+        "default": "1:1"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "images_list"
+    ],
+    "imageField": "images_list",
+    "maxImages": 4
+  },
+  {
+    "id": "midjourney-edit",
+    "name": "Midjourney Edit",
+    "endpoint": "midjourney-edit",
+    "description": "Edit or restyle 1-4 images with a text prompt using Midjourney 8.2, 8.1 or Niji 8. Returns 4 edited images plus a grid.",
+    "family": "midjourney",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the edit to apply (max 4,000 characters).",
+        "examples": [
+          "Transform the table into a warm sunset studio scene, soft amber rim light"
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Images",
+        "name": "images_list",
+        "description": "1-4 input images.",
+        "examples": [
+          "https://d3adwkbyhxyrtq.cloudfront.net/webassets/videomodels/midjourney-niji1.jpg"
+        ],
+        "maxItems": 4,
+        "field": "image"
+      },
+      "version": {
+        "type": "string",
+        "title": "Version",
+        "name": "version",
+        "description": "Midjourney version.",
+        "enum": [
+          "8.2",
+          "8.1",
+          "niji 8"
+        ],
+        "default": "8.2"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio as w:h (1:14 to 14:1; 1:4 to 4:1 with hd).",
+        "default": "1:1",
+        "examples": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "3:2",
+          "2:3",
+          "21:9"
+        ]
+      },
+      "raw": {
+        "type": "boolean",
+        "title": "Raw",
+        "name": "raw",
+        "description": "Raw mode for closer prompt adherence.",
+        "default": false
+      },
+      "stylize": {
+        "type": "int",
+        "title": "Stylize",
+        "name": "stylize",
+        "description": "Stylization strength (0-1000).",
+        "minValue": 0,
+        "maxValue": 1000
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Seed (0-4294967295).",
+        "minValue": 0,
+        "maxValue": 4294967295
+      },
+      "negative_prompt": {
+        "type": "string",
+        "title": "Negative Prompt",
+        "name": "negative_prompt",
+        "description": "Elements to exclude (up to 1,000 characters)."
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "images_list"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true,
+    "imageField": "images_list",
+    "maxImages": 4
   }
 ];
 
@@ -31252,6 +32609,1229 @@ export const i2vModels = [
     "imageField": "images_list",
     "hasPrompt": true,
     "promptRequired": true
+  },
+  {
+    "id": "happywan-image-to-video",
+    "name": "HappyWan Image To Video",
+    "endpoint": "happywan-image-to-video",
+    "description": "HappyWan image to video: animate a first frame, optionally ending on a last frame, with native audio.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "The girl slowly turns toward the camera and smiles as the light shifts from cool to warm."
+        ]
+      },
+      "image_url": {
+        "type": "string",
+        "title": "First Frame",
+        "name": "image_url",
+        "description": "URL of the first-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "last_image": {
+        "type": "string",
+        "title": "Last Frame",
+        "name": "last_image",
+        "description": "Optional URL of the last-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.05/s at 480p, $0.10/s at 720p, $0.20/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "image_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "imageField": "image_url",
+    "lastImageField": "last_image"
+  },
+  {
+    "id": "happywan-prime-image-to-video",
+    "name": "HappyWan Prime Image To Video",
+    "endpoint": "happywan-prime-image-to-video",
+    "description": "HappyWan Prime image to video: animate a first frame, optionally ending on a last frame, with native audio.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "The girl slowly turns toward the camera and smiles as the light shifts from cool to warm."
+        ]
+      },
+      "image_url": {
+        "type": "string",
+        "title": "First Frame",
+        "name": "image_url",
+        "description": "URL of the first-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "last_image": {
+        "type": "string",
+        "title": "Last Frame",
+        "name": "last_image",
+        "description": "Optional URL of the last-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.075/s at 480p, $0.15/s at 720p, $0.30/s at 1080p, $0.55/s at 4K (SDR) and $0.633/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "image_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "imageField": "image_url",
+    "lastImageField": "last_image"
+  },
+  {
+    "id": "happywan-prime-reference-to-video",
+    "name": "HappyWan Prime Reference To Video",
+    "endpoint": "happywan-prime-reference-to-video",
+    "description": "HappyWan Prime reference to video: guide a clip with up to 10 images, 5 videos and 5 audio files, referred to in the prompt as Image1, Video1, Audio1.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the video. Refer to references in array order as Image1, Image2, Video1, Audio1 and so on.",
+        "examples": [
+          "The woman in Image1 walks into the cafe in Image2 and sings along to Audio1, the camera slowly circling her."
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Up to 10 reference images (JPG, PNG, WEBP or BMP).",
+        "maxItems": 10,
+        "field": "image"
+      },
+      "videos_list": {
+        "type": "array",
+        "title": "Reference Videos",
+        "name": "videos_list",
+        "description": "Up to 5 reference videos (MP4 or MOV). Input video seconds are billed.",
+        "maxItems": 5,
+        "field": "video"
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Up to 5 reference audio files (MP3 or WAV).",
+        "maxItems": 5,
+        "field": "audios_list"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16",
+          "UHD",
+          "DCI"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.075/s at 480p, $0.15/s at 720p, $0.30/s at 1080p, $0.55/s at 4K (SDR) and $0.633/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "imageField": "images_list",
+    "maxImages": 10
+  },
+  {
+    "id": "happywan-prime-spicy-image-to-video",
+    "name": "HappyWan Prime Spicy Image To Video",
+    "endpoint": "happywan-prime-spicy-image-to-video",
+    "description": "HappyWan Prime Spicy image to video: animate a first frame, optionally ending on a last frame, with native audio.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "The girl slowly turns toward the camera and smiles as the light shifts from cool to warm."
+        ]
+      },
+      "image_url": {
+        "type": "string",
+        "title": "First Frame",
+        "name": "image_url",
+        "description": "URL of the first-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "last_image": {
+        "type": "string",
+        "title": "Last Frame",
+        "name": "last_image",
+        "description": "Optional URL of the last-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.08625/s at 480p, $0.1725/s at 720p, $0.345/s at 1080p, $0.6325/s at 4K (SDR) and $0.728/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "image_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "imageField": "image_url",
+    "lastImageField": "last_image"
+  },
+  {
+    "id": "happywan-prime-spicy-reference-to-video",
+    "name": "HappyWan Prime Spicy Reference To Video",
+    "endpoint": "happywan-prime-spicy-reference-to-video",
+    "description": "HappyWan Prime Spicy reference to video: guide a clip with up to 10 images, 5 videos and 5 audio files, referred to in the prompt as Image1, Video1, Audio1.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the video. Refer to references in array order as Image1, Image2, Video1, Audio1 and so on.",
+        "examples": [
+          "The woman in Image1 walks into the cafe in Image2 and sings along to Audio1, the camera slowly circling her."
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Up to 10 reference images (JPG, PNG, WEBP or BMP).",
+        "maxItems": 10,
+        "field": "image"
+      },
+      "videos_list": {
+        "type": "array",
+        "title": "Reference Videos",
+        "name": "videos_list",
+        "description": "Up to 5 reference videos (MP4 or MOV). Input video seconds are billed.",
+        "maxItems": 5,
+        "field": "video"
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Up to 5 reference audio files (MP3 or WAV).",
+        "maxItems": 5,
+        "field": "audios_list"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16",
+          "UHD",
+          "DCI"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.08625/s at 480p, $0.1725/s at 720p, $0.345/s at 1080p, $0.6325/s at 4K (SDR) and $0.728/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "imageField": "images_list",
+    "maxImages": 10
+  },
+  {
+    "id": "happywan-reference-to-video",
+    "name": "HappyWan Reference To Video",
+    "endpoint": "happywan-reference-to-video",
+    "description": "HappyWan reference to video: guide a clip with up to 10 images, 5 videos and 5 audio files, referred to in the prompt as Image1, Video1, Audio1.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the video. Refer to references in array order as Image1, Image2, Video1, Audio1 and so on.",
+        "examples": [
+          "The woman in Image1 walks into the cafe in Image2 and sings along to Audio1, the camera slowly circling her."
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Up to 10 reference images (JPG, PNG, WEBP or BMP).",
+        "maxItems": 10,
+        "field": "image"
+      },
+      "videos_list": {
+        "type": "array",
+        "title": "Reference Videos",
+        "name": "videos_list",
+        "description": "Up to 5 reference videos (MP4 or MOV). Input video seconds are billed.",
+        "maxItems": 5,
+        "field": "video"
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Up to 5 reference audio files (MP3 or WAV).",
+        "maxItems": 5,
+        "field": "audios_list"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.05/s at 480p, $0.10/s at 720p, $0.20/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "imageField": "images_list",
+    "maxImages": 10
+  },
+  {
+    "id": "happywan-spicy-image-to-video",
+    "name": "HappyWan Spicy Image To Video",
+    "endpoint": "happywan-spicy-image-to-video",
+    "description": "HappyWan Spicy image to video: animate a first frame, optionally ending on a last frame, with native audio.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and sound.",
+        "examples": [
+          "The girl slowly turns toward the camera and smiles as the light shifts from cool to warm."
+        ]
+      },
+      "image_url": {
+        "type": "string",
+        "title": "First Frame",
+        "name": "image_url",
+        "description": "URL of the first-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "last_image": {
+        "type": "string",
+        "title": "Last Frame",
+        "name": "last_image",
+        "description": "Optional URL of the last-frame image (JPG, PNG, WEBP or BMP).",
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.0575/s at 480p, $0.115/s at 720p, $0.23/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "image_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "imageField": "image_url",
+    "lastImageField": "last_image"
+  },
+  {
+    "id": "happywan-spicy-reference-to-video",
+    "name": "HappyWan Spicy Reference To Video",
+    "endpoint": "happywan-spicy-reference-to-video",
+    "description": "HappyWan Spicy reference to video: guide a clip with up to 10 images, 5 videos and 5 audio files, referred to in the prompt as Image1, Video1, Audio1.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the video. Refer to references in array order as Image1, Image2, Video1, Audio1 and so on.",
+        "examples": [
+          "The woman in Image1 walks into the cafe in Image2 and sings along to Audio1, the camera slowly circling her."
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Up to 10 reference images (JPG, PNG, WEBP or BMP).",
+        "maxItems": 10,
+        "field": "image"
+      },
+      "videos_list": {
+        "type": "array",
+        "title": "Reference Videos",
+        "name": "videos_list",
+        "description": "Up to 5 reference videos (MP4 or MOV). Input video seconds are billed.",
+        "maxItems": 5,
+        "field": "video"
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Up to 5 reference audio files (MP3 or WAV).",
+        "maxItems": 5,
+        "field": "audios_list"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Output aspect ratio. `adaptive` picks the ratio from the inputs and prompt.",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "default": "adaptive"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.0575/s at 480p, $0.115/s at 720p, $0.23/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length in seconds: a whole number from 2 to 45, or -1 to let the model choose (billed on the chosen length). The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "imageField": "images_list",
+    "maxImages": 10
+  },
+  {
+    "id": "ltx-2.5-fast-image-to-video",
+    "name": "LTX 2.5 Fast Image To Video",
+    "endpoint": "ltx-2.5-fast-image-to-video",
+    "description": "LTX 2.5 Fast Image-to-Video animates a first-frame image into video with synchronized native audio, at 720p to 1440p, 24-50 fps and 6-20 seconds.",
+    "family": "ltx2.5",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt, up to 5000 characters. Describe the scene, action, camera and sound. Text inside quotes is spoken as dialogue. Write 'Shot 1 / Shot 2 ...' for multiple shots.",
+        "examples": [
+          "The camera slowly pushes in as the subject turns toward the light and speaks softly, ambient room tone."
+        ]
+      },
+      "image_url": {
+        "type": "string",
+        "title": "Image URL",
+        "name": "image_url",
+        "description": "Public URL of the first-frame image (JPG / PNG / WEBP, up to 10 MB). The output keeps the image's aspect ratio.",
+        "examples": [],
+        "field": "image"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution (short side).",
+        "enum": [
+          "720p",
+          "1080p",
+          "1440p"
+        ],
+        "default": "1080p"
+      },
+      "fps": {
+        "type": "int",
+        "title": "FPS",
+        "name": "fps",
+        "description": "Frame rate. Does not change the price. 48 and 50 fps allow up to 10 seconds.",
+        "enum": [
+          24,
+          25,
+          48,
+          50
+        ],
+        "default": 24
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video length in seconds: 6-20 at 720p/1080p with 24/25 fps; only 6, 8 or 10 at 1440p or 48/50 fps.",
+        "enum": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "default": 10
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Optional random seed (0-2147483647). Random if omitted.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "image_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true,
+    "imageField": "image_url"
+  },
+  {
+    "id": "ltx-2.5-pro-image-to-video",
+    "name": "LTX 2.5 Pro Image To Video",
+    "endpoint": "ltx-2.5-pro-image-to-video",
+    "description": "LTX 2.5 Pro Image-to-Video animates a first-frame image into higher-fidelity video with synchronized native audio at 720p or 1080p, 24-50 fps and 6, 8 or 10 seconds.",
+    "family": "ltx2.5",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt, up to 5000 characters. Describe the scene, action, camera and sound. Text inside quotes is spoken as dialogue. Write 'Shot 1 / Shot 2 ...' for multiple shots.",
+        "examples": [
+          "The camera slowly pushes in as the subject turns toward the light and speaks softly, ambient room tone."
+        ]
+      },
+      "image_url": {
+        "type": "string",
+        "title": "Image URL",
+        "name": "image_url",
+        "description": "Public URL of the first-frame image (JPG / PNG / WEBP, up to 10 MB). The output keeps the image's aspect ratio.",
+        "examples": [],
+        "field": "image"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution (short side).",
+        "enum": [
+          "720p",
+          "1080p"
+        ],
+        "default": "1080p"
+      },
+      "fps": {
+        "type": "int",
+        "title": "FPS",
+        "name": "fps",
+        "description": "Frame rate. Does not change the price.",
+        "enum": [
+          24,
+          25,
+          48,
+          50
+        ],
+        "default": 24
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video length in seconds: 6, 8 or 10.",
+        "enum": [
+          6,
+          8,
+          10
+        ],
+        "default": 10
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Optional random seed (0-2147483647). Random if omitted.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "image_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true,
+    "imageField": "image_url"
+  },
+  {
+    "id": "magi-2-image-to-video",
+    "name": "Magi 2 Image To Video",
+    "endpoint": "magi-2-image-to-video",
+    "description": "Magi 2 Image-to-Video animates a starting image into 1080p video with synchronized audio, with optional last-frame guidance, in 4-30 second clips.",
+    "family": "magi-2",
+    "inputs": {
+      "image_url": {
+        "type": "string",
+        "title": "Image",
+        "name": "image_url",
+        "description": "First-frame image URL.",
+        "examples": [
+          "https://d3adwkbyhxyrtq.cloudfront.net/ai-images/186/712345784292/4a8c5c70-abcc-4920-873e-b0e219986453.jpg"
+        ],
+        "field": "image"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and desired sound. Put dialogue in quotation marks and identify the speaker.",
+        "examples": [
+          "The camera slowly pushes in as the subject turns and speaks, natural movement, ambient sound."
+        ]
+      },
+      "last_image": {
+        "type": "string",
+        "title": "Last Image",
+        "name": "last_image",
+        "description": "Optional image to guide the final frame.",
+        "field": "image"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio of the generated video. If omitted, the closest supported ratio to the starting image is used.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ]
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30). Price is $0.10 per second.",
+        "default": 5,
+        "minValue": 4,
+        "maxValue": 30,
+        "step": 1
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "title": "Generate Audio",
+        "name": "generate_audio",
+        "description": "Generate synchronized audio (dialogue, sound effects, music). Does not change the price.",
+        "default": true
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Random seed (0-2147483647). Leave empty for a random seed.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "image_url",
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true,
+    "imageField": "image_url",
+    "lastImageField": "last_image"
+  },
+  {
+    "id": "magi-2-reference-to-video",
+    "name": "Magi 2 Reference To Video",
+    "endpoint": "magi-2-reference-to-video",
+    "description": "Magi 2 Reference-to-Video generates 1080p video with synchronized audio guided by up to 10 reference images, 5 reference videos and 5 reference audio clips, in 4-30 second clips.",
+    "family": "magi-2",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the scene, action, camera movement and desired sound. Put dialogue in quotation marks and identify the speaker.",
+        "examples": [
+          "The kitten from @image_1 trots down the snowy lantern-lit street from @image_2, leaving tiny paw prints, snowflakes drifting, soft wind chimes and crunching snow."
+        ]
+      },
+      "images_list": {
+        "type": "array",
+        "title": "Reference Images",
+        "name": "images_list",
+        "description": "Reference image URLs. Up to 10 images.",
+        "examples": [],
+        "maxItems": 10,
+        "field": "image"
+      },
+      "videos_list": {
+        "type": "array",
+        "title": "Reference Videos",
+        "name": "videos_list",
+        "description": "Reference video URLs. Up to 5 clips, 2-30 seconds each and 30 seconds combined; longer clips are trimmed.",
+        "examples": [],
+        "maxItems": 5,
+        "field": "video"
+      },
+      "audios_list": {
+        "type": "array",
+        "title": "Reference Audio",
+        "name": "audios_list",
+        "description": "Reference audio URLs. Up to 5 clips, 2-30 seconds each and 30 seconds combined; longer clips are trimmed.",
+        "examples": [],
+        "maxItems": 5,
+        "field": "audios_list"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Aspect ratio of the generated video.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "default": "16:9"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Video duration in whole seconds (4-30). Price is $0.10 per second.",
+        "default": 5,
+        "minValue": 4,
+        "maxValue": 30,
+        "step": 1
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "title": "Generate Audio",
+        "name": "generate_audio",
+        "description": "Generate synchronized audio (dialogue, sound effects, music). Does not change the price.",
+        "default": true
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Random seed (0-2147483647). Leave empty for a random seed.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true,
+    "imageField": "images_list",
+    "maxImages": 10
+  },
+  {
+    "id": "midjourney-video",
+    "name": "Midjourney Video",
+    "endpoint": "midjourney-video",
+    "description": "Animate an image into ~5 second Midjourney video clips (480p or 720p, low or high motion, 1/2/4 clips per request), from a completed Midjourney generation or any first-frame image, with optional end frame.",
+    "family": "midjourney",
+    "inputs": {
+      "request_id": {
+        "type": "string",
+        "title": "Source Request ID",
+        "name": "request_id",
+        "description": "Animate an image from a completed Midjourney generation (use with index), or leave empty and pass image_url."
+      },
+      "index": {
+        "type": "int",
+        "title": "Image Index",
+        "name": "index",
+        "description": "Which of the 4 source images to animate (1-4).",
+        "default": 1,
+        "minValue": 1,
+        "maxValue": 4
+      },
+      "image_url": {
+        "type": "string",
+        "title": "First Frame Image URL",
+        "name": "image_url",
+        "description": "Standalone starting frame (instead of request_id).",
+        "field": "image"
+      },
+      "end_image_url": {
+        "type": "string",
+        "title": "End Frame Image URL",
+        "name": "end_image_url",
+        "description": "Optional ending frame.",
+        "field": "image"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe motion and camera behaviour."
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution.",
+        "enum": [
+          "480p",
+          "720p"
+        ],
+        "default": "480p"
+      },
+      "motion": {
+        "type": "string",
+        "title": "Motion",
+        "name": "motion",
+        "description": "Motion intensity.",
+        "enum": [
+          "low",
+          "high"
+        ],
+        "default": "low"
+      },
+      "batch_size": {
+        "type": "int",
+        "title": "Clips",
+        "name": "batch_size",
+        "description": "Clips generated per request.",
+        "enum": [
+          1,
+          2,
+          4
+        ],
+        "default": 1
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "imageField": "image_url",
+    "lastImageField": "end_image_url"
   }
 ];
 
@@ -37622,6 +40202,522 @@ export const v2vModels = [
     "videoField": "video_url",
     "hasPrompt": true,
     "promptRequired": true
+  },
+  {
+    "id": "happywan-extend",
+    "name": "HappyWan Extend",
+    "endpoint": "happywan-extend",
+    "description": "HappyWan video extend: continue an existing video with new seconds that match its scene and motion.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe how the video continues. Refer to the source as Video1.",
+        "examples": [
+          "Continue the video: the drone keeps flying over the coastline and rises to reveal the whole bay at sunset."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to extend (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.05/s at 480p, $0.10/s at 720p, $0.20/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length of the extension in seconds (2 to 45), or -1 to let the model choose. Source video seconds are billed too. The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "videoField": "video_url"
+  },
+  {
+    "id": "happywan-prime-extend",
+    "name": "HappyWan Prime Extend",
+    "endpoint": "happywan-prime-extend",
+    "description": "HappyWan Prime video extend: continue an existing video with new seconds that match its scene and motion.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe how the video continues. Refer to the source as Video1.",
+        "examples": [
+          "Continue the video: the drone keeps flying over the coastline and rises to reveal the whole bay at sunset."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to extend (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.075/s at 480p, $0.15/s at 720p, $0.30/s at 1080p, $0.55/s at 4K (SDR) and $0.633/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length of the extension in seconds (2 to 45), or -1 to let the model choose. Source video seconds are billed too. The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "videoField": "video_url"
+  },
+  {
+    "id": "happywan-prime-spicy-extend",
+    "name": "HappyWan Prime Spicy Extend",
+    "endpoint": "happywan-prime-spicy-extend",
+    "description": "HappyWan Prime Spicy video extend: continue an existing video with new seconds that match its scene and motion.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe how the video continues. Refer to the source as Video1.",
+        "examples": [
+          "Continue the video: the drone keeps flying over the coastline and rises to reveal the whole bay at sunset."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to extend (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.08625/s at 480p, $0.1725/s at 720p, $0.345/s at 1080p, $0.6325/s at 4K (SDR) and $0.728/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length of the extension in seconds (2 to 45), or -1 to let the model choose. Source video seconds are billed too. The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "videoField": "video_url"
+  },
+  {
+    "id": "happywan-prime-spicy-video-edit",
+    "name": "HappyWan Prime Spicy Video Edit",
+    "endpoint": "happywan-prime-spicy-video-edit",
+    "description": "HappyWan Prime Spicy video edit: change the style, season or objects of an existing video with a text instruction. Output keeps the source length.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the edit. Refer to the source as Video1.",
+        "examples": [
+          "Change the season in the video to winter: snow on the ground and falling snowflakes, keep the people and camera movement the same."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to edit (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.08625/s at 480p, $0.1725/s at 720p, $0.345/s at 1080p, $0.6325/s at 4K (SDR) and $0.728/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "videoField": "video_url"
+  },
+  {
+    "id": "happywan-prime-video-edit",
+    "name": "HappyWan Prime Video Edit",
+    "endpoint": "happywan-prime-video-edit",
+    "description": "HappyWan Prime video edit: change the style, season or objects of an existing video with a text instruction. Output keeps the source length.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the edit. Refer to the source as Video1.",
+        "examples": [
+          "Change the season in the video to winter: snow on the ground and falling snowflakes, keep the people and camera movement the same."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to edit (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.075/s at 480p, $0.15/s at 720p, $0.30/s at 1080p, $0.55/s at 4K (SDR) and $0.633/s at 4K HDR.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4K"
+        ],
+        "default": "720p"
+      },
+      "dynamic_range": {
+        "type": "string",
+        "title": "Dynamic Range",
+        "name": "dynamic_range",
+        "description": "`sdr` (default) or `hdr`. HDR is only available at 4K and outputs 10-bit H.265 MP4.",
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "default": "sdr"
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "videoField": "video_url"
+  },
+  {
+    "id": "happywan-spicy-extend",
+    "name": "HappyWan Spicy Extend",
+    "endpoint": "happywan-spicy-extend",
+    "description": "HappyWan Spicy video extend: continue an existing video with new seconds that match its scene and motion.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe how the video continues. Refer to the source as Video1.",
+        "examples": [
+          "Continue the video: the drone keeps flying over the coastline and rises to reveal the whole bay at sunset."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to extend (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.0575/s at 480p, $0.115/s at 720p, $0.23/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Length of the extension in seconds (2 to 45), or -1 to let the model choose. Source video seconds are billed too. The slider covers 2-45; the API also accepts -1.",
+        "default": 5,
+        "minValue": 2,
+        "maxValue": 45,
+        "step": 1
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "videoField": "video_url"
+  },
+  {
+    "id": "happywan-spicy-video-edit",
+    "name": "HappyWan Spicy Video Edit",
+    "endpoint": "happywan-spicy-video-edit",
+    "description": "HappyWan Spicy video edit: change the style, season or objects of an existing video with a text instruction. Output keeps the source length.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the edit. Refer to the source as Video1.",
+        "examples": [
+          "Change the season in the video to winter: snow on the ground and falling snowflakes, keep the people and camera movement the same."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to edit (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.0575/s at 480p, $0.115/s at 720p, $0.23/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "videoField": "video_url"
+  },
+  {
+    "id": "happywan-video-edit",
+    "name": "HappyWan Video Edit",
+    "endpoint": "happywan-video-edit",
+    "description": "HappyWan video edit: change the style, season or objects of an existing video with a text instruction. Output keeps the source length.",
+    "family": "happywan",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Describe the edit. Refer to the source as Video1.",
+        "examples": [
+          "Change the season in the video to winter: snow on the ground and falling snowflakes, keep the people and camera movement the same."
+        ]
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Source Video",
+        "name": "video_url",
+        "description": "URL of the video to edit (MP4 or MOV).",
+        "field": "video"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution. Billed per second of video: $0.05/s at 480p, $0.10/s at 720p, $0.20/s at 1080p.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "default": "720p"
+      },
+      "audio": {
+        "type": "boolean",
+        "title": "Audio",
+        "name": "audio",
+        "description": "Generate a video with sound. Set false for a silent video.",
+        "default": true
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "videoField": "video_url"
   }
 ];
 
@@ -38068,6 +41164,296 @@ export const lipsyncModels = [
     "imageField": "image_url",
     "hasPrompt": true,
     "category": "image"
+  },
+  {
+    "id": "heygen-avatar-6",
+    "name": "HeyGen Avatar 6",
+    "endpoint": "heygen-avatar-6",
+    "description": "Create lip-synced talking videos at 1080p or 2K with HeyGen Avatar 6 from a photo, an animated character video, or a HeyGen public avatar, driven by 2-60 second audio (or text for public avatars).",
+    "family": "heygen-avatar-6",
+    "inputs": {
+      "images_list": {
+        "type": "array",
+        "title": "Photo",
+        "name": "images_list",
+        "description": "Photo mode: the photo to animate (exactly 1). Reference video mode: optional reference photo of the same character. Do not combine with a public avatar.",
+        "examples": [
+          "https://cdn.muapi.ai/assets/omnihuman-1-5.jpg"
+        ],
+        "maxItems": 1,
+        "field": "image"
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Reference Video",
+        "name": "video_url",
+        "description": "Reference video mode: video of an animated or illustrated character (at least 2 seconds, up to 50 MB). Requires audio_url.",
+        "field": "video"
+      },
+      "avatar": {
+        "type": "string",
+        "title": "Public Avatar",
+        "name": "avatar",
+        "description": "Public avatar mode: name of a HeyGen public avatar, for example \"Abigail Sofa Front\". Matching ignores case and extra spaces.",
+        "examples": [
+          "Abigail Sofa Front"
+        ]
+      },
+      "audio_url": {
+        "type": "string",
+        "title": "Audio URL",
+        "name": "audio_url",
+        "description": "Speech audio, 2 to 60 seconds, up to 15 MB. Required for photo and reference video modes; for a public avatar send either audio_url or text. Video length equals audio length.",
+        "examples": [
+          "https://cdn.muapi.ai/assets/omnihuman-1-5.mp3"
+        ],
+        "field": "audio"
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "name": "text",
+        "description": "Public avatar mode only, in place of audio_url: text the avatar reads aloud (up to 1,000 characters)."
+      },
+      "voice": {
+        "type": "string",
+        "title": "Voice",
+        "name": "voice",
+        "description": "Public avatar mode with text: voice name. Matching ignores case and extra spaces.",
+        "default": "Warm Pro Narrator"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Optional direction for gestures, expression and posture (up to 1,200 characters).",
+        "examples": [
+          "Speak warmly to the camera with subtle hand gestures and a friendly smile."
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Public avatar mode only. In photo and reference video modes the output keeps the input's aspect ratio.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:5",
+          "5:4"
+        ],
+        "default": "16:9"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution.",
+        "enum": [
+          "1080p",
+          "2K"
+        ],
+        "default": "1080p"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "category": "image",
+    "imageField": "images_list",
+    "maxImages": 1
+  },
+  {
+    "id": "heygen-avatar-6-turbo",
+    "name": "HeyGen Avatar 6 Turbo",
+    "endpoint": "heygen-avatar-6-turbo",
+    "description": "HeyGen Avatar 6 Turbo: the faster, lower-cost Avatar 6 for lip-synced talking videos at 1080p or 2K from a photo, an animated character video, or a HeyGen public avatar.",
+    "family": "heygen-avatar-6",
+    "inputs": {
+      "images_list": {
+        "type": "array",
+        "title": "Photo",
+        "name": "images_list",
+        "description": "Photo mode: the photo to animate (exactly 1). Reference video mode: optional reference photo of the same character. Do not combine with a public avatar.",
+        "examples": [
+          "https://cdn.muapi.ai/assets/omnihuman-1-5.jpg"
+        ],
+        "maxItems": 1,
+        "field": "image"
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Reference Video",
+        "name": "video_url",
+        "description": "Reference video mode: video of an animated or illustrated character (at least 2 seconds, up to 50 MB). Requires audio_url.",
+        "field": "video"
+      },
+      "avatar": {
+        "type": "string",
+        "title": "Public Avatar",
+        "name": "avatar",
+        "description": "Public avatar mode: name of a HeyGen public avatar, for example \"Abigail Sofa Front\". Matching ignores case and extra spaces.",
+        "examples": [
+          "Abigail Sofa Front"
+        ]
+      },
+      "audio_url": {
+        "type": "string",
+        "title": "Audio URL",
+        "name": "audio_url",
+        "description": "Speech audio, 2 to 60 seconds, up to 15 MB. Required for photo and reference video modes; for a public avatar send either audio_url or text. Video length equals audio length.",
+        "examples": [
+          "https://cdn.muapi.ai/assets/omnihuman-1-5.mp3"
+        ],
+        "field": "audio"
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "name": "text",
+        "description": "Public avatar mode only, in place of audio_url: text the avatar reads aloud (up to 1,000 characters)."
+      },
+      "voice": {
+        "type": "string",
+        "title": "Voice",
+        "name": "voice",
+        "description": "Public avatar mode with text: voice name. Matching ignores case and extra spaces.",
+        "default": "Warm Pro Narrator"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Optional direction for gestures, expression and posture (up to 1,200 characters).",
+        "examples": [
+          "Speak warmly to the camera with subtle hand gestures and a friendly smile."
+        ]
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "title": "Aspect Ratio",
+        "name": "aspect_ratio",
+        "description": "Public avatar mode only. In photo and reference video modes the output keeps the input's aspect ratio.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:5",
+          "5:4"
+        ],
+        "default": "16:9"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution.",
+        "enum": [
+          "1080p",
+          "2K"
+        ],
+        "default": "1080p"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false,
+    "category": "image",
+    "imageField": "images_list",
+    "maxImages": 1
+  },
+  {
+    "id": "ltx-2.5-fast-audio-to-video",
+    "name": "LTX 2.5 Fast Audio To Video",
+    "endpoint": "ltx-2.5-fast-audio-to-video",
+    "description": "LTX 2.5 Fast Audio-to-Video generates video driven by an input audio track (speech, singing or music), optionally from a first-frame image, with the output length following the audio. Billed on output seconds.",
+    "family": "ltx2.5",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text prompt, up to 5000 characters. Describe the scene, action, camera and sound. Text inside quotes is spoken as dialogue. Write 'Shot 1 / Shot 2 ...' for multiple shots.",
+        "examples": [
+          "A woman speaks warmly to the camera in a sunlit kitchen, natural head movement and blinking."
+        ]
+      },
+      "audio_url": {
+        "type": "string",
+        "title": "Audio URL",
+        "name": "audio_url",
+        "description": "Public URL of the input audio: speech, singing or music (MP3 / WAV / M4A / AAC / OGG / FLAC), at least 2 seconds, up to 50 MB. The output soundtrack is this audio.",
+        "examples": [],
+        "field": "audio"
+      },
+      "image_url": {
+        "type": "string",
+        "title": "Image URL",
+        "name": "image_url",
+        "description": "Optional first-frame image (JPG / PNG / WEBP, up to 10 MB), e.g. a portrait for a talking video. If given, the output keeps its aspect ratio; otherwise the output is 16:9.",
+        "examples": [],
+        "field": "image"
+      },
+      "resolution": {
+        "type": "string",
+        "title": "Resolution",
+        "name": "resolution",
+        "description": "Output resolution (short side).",
+        "enum": [
+          "720p",
+          "1080p",
+          "1440p"
+        ],
+        "default": "1080p"
+      },
+      "fps": {
+        "type": "int",
+        "title": "FPS",
+        "name": "fps",
+        "description": "Frame rate. Does not change the price. 48 and 50 fps allow up to 10 seconds.",
+        "enum": [
+          24,
+          25,
+          48,
+          50
+        ],
+        "default": 24
+      },
+      "duration": {
+        "type": "number",
+        "title": "Duration",
+        "name": "duration",
+        "description": "Optional output length in seconds, cut from the start of the audio (2-20; at most 10 at 1440p or 48/50 fps). Defaults to the audio length.",
+        "minValue": 2,
+        "maxValue": 20,
+        "step": 1
+      },
+      "seed": {
+        "type": "int",
+        "title": "Seed",
+        "name": "seed",
+        "description": "Optional random seed (0-2147483647). Random if omitted.",
+        "minValue": 0,
+        "maxValue": 2147483647
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt",
+      "audio_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true,
+    "hasSeed": true,
+    "category": "image",
+    "imageField": "image_url"
   }
 ];
 
@@ -41467,6 +44853,1127 @@ export const audioModels = [
       "custom_mode"
     ],
     "hasPrompt": true
+  },
+  {
+    "id": "seed-audio-1.5-stem-separation",
+    "name": "Seed Audio 1.5 Stem Separation",
+    "endpoint": "seed-audio-1.5-stem-separation",
+    "description": "Seed Audio 1.5 splits a recording into separate tracks such as speaker voices, sound effects and background music, guided by an optional text prompt. Accepts WAV or MP3 audio from 2 to 360 seconds.",
+    "family": "seed-audio-1.5",
+    "inputs": {
+      "audio_url": {
+        "type": "string",
+        "title": "Audio URL",
+        "name": "audio_url",
+        "description": "Audio to split into stems (wav or mp3, 2-360 seconds, up to 90 MB).",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/qwen3-tts/clone_in.mp3"
+        ],
+        "field": "audio"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Which tracks to separate and how to describe them. Defaults to vocals, sound effects and background music.",
+        "examples": [
+          "Split this audio into separate tracks for vocals, sound effects, and background music."
+        ]
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output audio format.",
+        "enum": [
+          "mp3",
+          "wav",
+          "pcm",
+          "ogg_opus"
+        ],
+        "default": "mp3"
+      },
+      "sample_rate": {
+        "type": "int",
+        "title": "Sample Rate",
+        "name": "sample_rate",
+        "description": "Output sample rate in Hz. Defaults to 44100 (48000 for ogg_opus, the only rate it supports).",
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          44100,
+          48000
+        ]
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "audio_url"
+    ],
+    "hasPrompt": true,
+    "promptRequired": false
+  },
+  {
+    "id": "seed-audio-1.5-text-to-audio",
+    "name": "Seed Audio 1.5 Text To Audio",
+    "endpoint": "seed-audio-1.5-text-to-audio",
+    "description": "Seed Audio 1.5 generates speech, music and sound effects from a single text prompt, optionally guided by up to six reference voices or one reference image. Choose the clip length (1-360 seconds), output format, sample rate, and speech speed, volume and pitch.",
+    "family": "seed-audio-1.5",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Lines to perform plus the speaker, language, emotion, pace, music and sound effects. With several reference audios, state which reference each speaker uses.",
+        "examples": [
+          "A warm, intimate female narrator says in English: \"At the end of the lane stood a bookshop that opened only when it rained.\" Begin with gentle rain and two quiet footsteps, then a small brass doorbell. Soft felt-piano notes enter beneath the final sentence."
+        ]
+      },
+      "duration": {
+        "type": "int",
+        "title": "Duration (seconds)",
+        "name": "duration",
+        "description": "Target length of the audio in seconds (1-360). Billed per second of this value, with a 10-second minimum. The audio length follows the prompt and may differ slightly.",
+        "default": 30,
+        "minValue": 1,
+        "maxValue": 360,
+        "step": 1
+      },
+      "audio_urls": {
+        "type": "array",
+        "title": "Reference Audio URLs",
+        "name": "audio_urls",
+        "description": "Up to 6 reference audio URLs that set the voice timbre or performance. Each clip: wav or mp3, 2-30 seconds, up to 15 MB. State in the prompt which reference each speaker uses, in input order.",
+        "examples": [],
+        "maxItems": 6,
+        "field": "audios_list"
+      },
+      "image_url": {
+        "type": "string",
+        "title": "Reference Image URL",
+        "name": "image_url",
+        "description": "A single reference image (300-6000 px per side, aspect ratio 0.4-2.5, up to 10 MB). Cannot be combined with reference audios.",
+        "examples": [],
+        "field": "image"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output audio format.",
+        "enum": [
+          "mp3",
+          "wav",
+          "pcm",
+          "ogg_opus"
+        ],
+        "default": "mp3"
+      },
+      "sample_rate": {
+        "type": "int",
+        "title": "Sample Rate",
+        "name": "sample_rate",
+        "description": "Output sample rate in Hz. Defaults to 44100 (48000 for ogg_opus, the only rate it supports).",
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          44100,
+          48000
+        ]
+      },
+      "speed": {
+        "type": "number",
+        "title": "Speed",
+        "name": "speed",
+        "description": "Speech speed multiplier (0.5-2). 1 is normal.",
+        "default": 1,
+        "minValue": 0.5,
+        "maxValue": 2
+      },
+      "volume": {
+        "type": "number",
+        "title": "Volume",
+        "name": "volume",
+        "description": "Volume multiplier (0.5-2). 1 is normal.",
+        "default": 1,
+        "minValue": 0.5,
+        "maxValue": 2
+      },
+      "pitch": {
+        "type": "int",
+        "title": "Pitch",
+        "name": "pitch",
+        "description": "Voice pitch shift in semitones (-12 to 12). 0 is normal.",
+        "default": 0,
+        "minValue": -12,
+        "maxValue": 12
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "seed-tts-3.0",
+    "name": "Seed TTS 3.0",
+    "endpoint": "seed-tts-3.0",
+    "description": "Seed TTS 3.0 is ByteDance's text-to-speech model with 520 preset voices, 100+ languages including Cantonese and Chinese dialects, natural-language style instructions, inline audio tags and speed, volume and pitch control. Send up to 10,000 characters and get back an MP3 or Ogg Opus file.",
+    "family": "seed-tts-3",
+    "inputs": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "Text to speak (1-10,000 characters). Audio tags such as [laughs] or [sighs] count toward billed characters.",
+        "examples": [
+          "The lighthouse keeper climbed the last step, set his lantern on the sill, and listened. Somewhere below the cliffs, the tide was whispering a name he had not heard in forty years."
+        ]
+      },
+      "voice_id": {
+        "type": "string",
+        "title": "Voice",
+        "name": "voice_id",
+        "description": "Preset voice. The suffix is the voice's primary language, e.g. stokie_en or lin_zhiya_zh.",
+        "enum": [
+          "owen_en",
+          "mason_en",
+          "zendaya_en",
+          "dylan_en",
+          "kayla_en",
+          "megan_en",
+          "valentino_en",
+          "skye_en",
+          "simba_en",
+          "sharron_en",
+          "ryan_en",
+          "blair_en",
+          "sunny_en",
+          "myra_en",
+          "rory_en",
+          "marcus_en",
+          "elliot_en",
+          "stokie_en",
+          "nora_en",
+          "clark_en",
+          "tom_en",
+          "tim_en",
+          "scarlet_en",
+          "sarah_en",
+          "russell_en",
+          "ronald_en",
+          "rachel_en",
+          "elaine_en",
+          "gavin_en",
+          "colin_en",
+          "natasha_en",
+          "michael_kevin_en",
+          "chip_en",
+          "hank_en",
+          "mel_en",
+          "ivy_en",
+          "lynn_en",
+          "knightley_en",
+          "kevin_en",
+          "kate_en",
+          "josiah_en",
+          "josh_en",
+          "joker_en",
+          "joanne_en",
+          "jimmy_en",
+          "blaze_en",
+          "jenny_en",
+          "jane_en",
+          "jamie_en",
+          "jama_en",
+          "wesley_en",
+          "hayley_en",
+          "beau_en",
+          "gollum_en",
+          "godfather_en",
+          "theo_en",
+          "levi_en",
+          "desmond_en",
+          "felix_en",
+          "holly_en",
+          "alfred_en",
+          "jasper_en",
+          "harrison_en",
+          "lisa_en",
+          "grace_en",
+          "roman_en",
+          "simon_en",
+          "dean_en",
+          "peter_en",
+          "grant_en",
+          "spencer_en",
+          "doris_en",
+          "julian_en",
+          "orion_en",
+          "david_en",
+          "dacey_en",
+          "alfie_en",
+          "callum_en",
+          "john_en",
+          "bob_en",
+          "leo_en",
+          "adrian_en",
+          "zoe_en",
+          "brittney_en",
+          "brad_pitt_en",
+          "bill_en",
+          "jones_en",
+          "margaret_en",
+          "charlotte_en",
+          "reagan_en",
+          "mpho_en",
+          "naomi_en",
+          "allison_en",
+          "alex_en",
+          "alberto_en",
+          "rowan_en",
+          "alice_en",
+          "shannon_en",
+          "daphne_en",
+          "imogen_en",
+          "rupert_en",
+          "nigel_en",
+          "wayne_en",
+          "selina_en",
+          "barnaby_en",
+          "tobias_en",
+          "harriet_en",
+          "elspeth_en",
+          "alistair_en",
+          "declan_en",
+          "pigsy_zh",
+          "zhuang_zhou_zh",
+          "lin_zhiya_zh",
+          "tina_zh",
+          "xiao_xue_zh",
+          "he_xiaoyu_zh",
+          "wu_zetian_zh",
+          "xiao_ya_zh",
+          "chen_wen_zh",
+          "su_wan_zh",
+          "chen_rou_zh",
+          "ah_hu_zh",
+          "maomao_zh",
+          "vivi_xi_zh",
+          "chan_ka_zh",
+          "tuanzi_zh",
+          "lin_zhixin_zh",
+          "yueyue_zh",
+          "xiao_yuan_zh",
+          "taozi_zh",
+          "gu_tian_zh",
+          "xiao_tian_zh",
+          "tang_sanzang_zh",
+          "sun_wukong_zh",
+          "sophie_zh",
+          "shi_lang_zh",
+          "sisi_zh",
+          "ye_an_zh",
+          "zi_xin_zh",
+          "lin_tong_zh",
+          "lin_jiaojiao_zh",
+          "yi_chen_zh",
+          "wen_yu_zh",
+          "su_rou_zh",
+          "chen_qing_zh",
+          "lin_qingxin_zh",
+          "nan_da_zh",
+          "zizi_zh",
+          "qing_cang_zh",
+          "qiao_ling_zh",
+          "granny_chen_zh",
+          "peppa_pig_zh",
+          "jane_foster_zh",
+          "meng_bao_zh",
+          "mizai_zh",
+          "meng_ya_zh",
+          "mei_lin_zh",
+          "yun_zhou_zh",
+          "luban_seven_zh",
+          "liu_fei_zh",
+          "liu_chang_zh",
+          "lin_xiao_zh",
+          "lin_xiaomei_zh",
+          "lin_xiaojun_zh",
+          "lingling_zh",
+          "liang_zai_zh",
+          "mianbao_zh",
+          "xiao_dong_zh",
+          "nuan_yang_zh",
+          "kai_yang_zh",
+          "kai_xin_zh",
+          "kai_le_zh",
+          "ji_xin_zh",
+          "ji_mei_zh",
+          "xiao_ming_zh",
+          "jiao_yin_zh",
+          "li_huo_zh",
+          "gu_jie_zh",
+          "su_yu_zh",
+          "gu_yan_zh",
+          "gao_leng_zh",
+          "chen_jing_zh",
+          "yin_jie_zh",
+          "da_yi_zh",
+          "cancan_zh",
+          "xiao_man_zh",
+          "ling_ling_zh",
+          "wan_jun_zh",
+          "xiao_nan_zh",
+          "ayu_id",
+          "bayu_id",
+          "citra_id",
+          "dewi_id",
+          "rizky_id",
+          "prisma_id",
+          "phulia_id",
+          "kyle_id",
+          "adi_id",
+          "arif_id",
+          "ikbal_id",
+          "han_id",
+          "chloe_id",
+          "lestari_id",
+          "bima_id",
+          "gita_id",
+          "nabila_id",
+          "fajar_id",
+          "hendra_id",
+          "kirana_id",
+          "yudi_id",
+          "sri_id",
+          "sabila_id",
+          "melati_id",
+          "siti_id",
+          "stefani_id",
+          "ratna_id",
+          "mega_id",
+          "annisa_id",
+          "bella_id",
+          "sari_id",
+          "indah_id",
+          "dhara_id",
+          "aditya_id",
+          "hindun_id",
+          "putri_id",
+          "riris_id",
+          "rini_id",
+          "umar_id",
+          "safina_id",
+          "shabrina_id",
+          "shindy_id",
+          "sigit_id",
+          "oca_id",
+          "nia_id",
+          "cesna_id",
+          "ronan_id",
+          "elian_id",
+          "crew_id",
+          "celeste_id",
+          "sylvia_id",
+          "clara_id",
+          "hugo_id",
+          "jude_id",
+          "rocco_id",
+          "tita_id",
+          "vina_id",
+          "vio_id",
+          "yuni_id",
+          "zahra_id",
+          "ilham_id",
+          "andre_id",
+          "lia_id",
+          "farida_id",
+          "wulan_id",
+          "yuli_id",
+          "rosida_id",
+          "fera_id",
+          "krisna_id",
+          "cahaya_id",
+          "wahyuni_id",
+          "kezia_id",
+          "etta_id",
+          "wahyu_id",
+          "kenta_ja",
+          "yusuke_ja",
+          "takumi_ja",
+          "oka_ja",
+          "saki_ja",
+          "keikotagawa_ja",
+          "maika_ja",
+          "erikoh_ja",
+          "nanase_ja",
+          "maeda_ja",
+          "nao_ja",
+          "hiro_ja",
+          "emi_ja",
+          "mana_ja",
+          "keita_ja",
+          "haruka_ja",
+          "shota_ja",
+          "kaori_ja",
+          "mayu_ja",
+          "natsuki_ja",
+          "rina_ja",
+          "yuto_ja",
+          "chiaki_ja",
+          "nana_ja",
+          "moe_ja",
+          "kanon_ja",
+          "yuka_ja",
+          "ryota_ja",
+          "kaito_ja",
+          "yosuke_ja",
+          "sakura_ja",
+          "ami_ja",
+          "hinata_ja",
+          "mei_ja",
+          "nanami_ja",
+          "tomomi_ja",
+          "yuko_ja",
+          "reiko_ja",
+          "miharu_ja",
+          "shirou_ja",
+          "minimi_ja",
+          "ken_ja",
+          "lily_ja",
+          "hana_ja",
+          "aoi_ja",
+          "poppy_ja",
+          "bonnie_ja",
+          "ayumi_ja",
+          "nanri_ja",
+          "jiwoo_ko",
+          "soyeon_ko",
+          "eunji_ko",
+          "minji_ko",
+          "shane_ko",
+          "hyunwoo_ko",
+          "jaeho_ko",
+          "minho_ko",
+          "lim_ko",
+          "kyoung_ko",
+          "kangyoo_ko",
+          "seojin_ko",
+          "jinwoo_ko",
+          "momo_ko",
+          "jay_ko",
+          "in_hwan_ko",
+          "haneul_ko",
+          "nari_ko",
+          "yeonhee_ko",
+          "miae_ko",
+          "amir_ms",
+          "qis_ms",
+          "haziq_ms",
+          "naim_ms",
+          "farah_ms",
+          "nurul_ms",
+          "izzah_ms",
+          "aisyah_ms",
+          "hazeem_ms",
+          "hashim_ms",
+          "ham_ms",
+          "syahira_ms",
+          "aiman_ms",
+          "suraya_ms",
+          "syafiq_ms",
+          "nadia_ms",
+          "imran_ms",
+          "wani_ms",
+          "asira_ms",
+          "shiilla_ms",
+          "hasrul_ms",
+          "malay_ms",
+          "chatri_th",
+          "tess_th",
+          "paran_th",
+          "nopparat_th",
+          "natcha_th",
+          "misa_th",
+          "pim_th",
+          "kanya_th",
+          "elle_th",
+          "duang_th",
+          "csbusaba_th",
+          "cake_th",
+          "phoebe_th",
+          "lydia_th",
+          "mildred_th",
+          "valentina_th",
+          "zara_th",
+          "iris_th",
+          "valeria_th",
+          "angpao_th",
+          "jonathan_fil",
+          "hervie_fil",
+          "ed_fil",
+          "jeamafely_fil",
+          "annika_fil",
+          "wumg_vi",
+          "wu_vi",
+          "ruan_vi",
+          "phuong_vi",
+          "partner_vi",
+          "huy_vi",
+          "linh_vi",
+          "ling_vi",
+          "khanh_vi",
+          "hong_vi",
+          "trang_vi",
+          "ngoc_vi",
+          "duc_vi",
+          "khoa_vi",
+          "sana_ur",
+          "yilmaz_tr",
+          "ananya_te",
+          "kiran_te",
+          "aditi_mr",
+          "hetal_gu",
+          "meera_gu",
+          "sven_de",
+          "sammy_de",
+          "stella_de",
+          "anke_de",
+          "ingrid_de",
+          "annie_de",
+          "jessica_de",
+          "alvaro_es",
+          "romina_es",
+          "nico_es",
+          "mateo_es",
+          "javier_es",
+          "rafa_es",
+          "lucia_es",
+          "mariano_es",
+          "paula_es",
+          "marisol_es",
+          "guillem_es",
+          "francisc_es",
+          "emilio_es",
+          "andres_es",
+          "dani_es",
+          "tomas_es",
+          "gracie_es",
+          "pablo_es",
+          "ignacio_es",
+          "angel_es",
+          "carmen_es",
+          "beatriz_es",
+          "gabriel_es",
+          "rocio_es",
+          "pilar_es",
+          "usseau_fr",
+          "mathieu_fr",
+          "elodie_fr",
+          "antoine_fr",
+          "julien_fr",
+          "maurice_fr",
+          "camille_fr",
+          "simone_fr",
+          "laurent_fr",
+          "remi_fr",
+          "cedric_fr",
+          "luca_it",
+          "matteo_it",
+          "enzo_it",
+          "lorenzo_it",
+          "ksenia_ru",
+          "silas_ru",
+          "pavel_ru",
+          "dmitri_ru",
+          "irinae_ru",
+          "oksana_ru",
+          "yuri_ru",
+          "alina_ru",
+          "irina_ru",
+          "ben_ru",
+          "tamer_ru",
+          "svetlana_ru",
+          "amelia_ru",
+          "grigori_ru",
+          "vadim_ru",
+          "vera_ru",
+          "anton_ru",
+          "amani_sw",
+          "zuri_sw",
+          "neema_sw",
+          "zawadi_sw",
+          "migu_es_mx",
+          "marcelo_es_mx",
+          "leslie_es_mx",
+          "derek_es_mx",
+          "gomez_es_mx",
+          "felipe_es_mx",
+          "renata_es_mx",
+          "freya_es_mx",
+          "rosa_es_mx",
+          "lucy_es_mx",
+          "marcos_es_mx",
+          "diego_es_mx",
+          "irene_es_mx",
+          "cstania_es_mx",
+          "leon_es_mx",
+          "mariana_es_mx",
+          "gustavo_es_mx",
+          "cesar_es_mx",
+          "joaquin_es_mx",
+          "itzel_es_mx",
+          "rosario_es_mx",
+          "samuel_es_mx",
+          "karen_es_mx",
+          "kimberly_es_mx",
+          "mary_es_mx",
+          "nancy_es_mx",
+          "rael_pt_br",
+          "toby_pt_br",
+          "camila_pt_br",
+          "mari_pt_br",
+          "arthur_pt_br",
+          "sofia_pt_br",
+          "emma_pt_br",
+          "lola_pt_br",
+          "elena_pt_br",
+          "diana_pt_br",
+          "miles_pt_br",
+          "vincent_pt_br",
+          "walter_pt_br",
+          "sam_pt_br",
+          "ana_pt_br",
+          "bruna_pt_br",
+          "rafael_pt_br",
+          "thiago_pt_br",
+          "malena_es_ar",
+          "youssef_ar",
+          "rmya_ar",
+          "fatma_ar",
+          "dina_ar",
+          "karim_ar",
+          "yasmin_ar",
+          "rania_ar"
+        ],
+        "default": "stokie_en"
+      },
+      "language_code": {
+        "type": "string",
+        "title": "Language",
+        "name": "language_code",
+        "description": "Language or dialect to read the text in. auto detects it from the text; a dialect code such as zh-CN-x-sichuan also selects the accent.",
+        "enum": [
+          "auto",
+          "af",
+          "am",
+          "ar",
+          "as",
+          "ast",
+          "az",
+          "be",
+          "bg",
+          "bn",
+          "bs",
+          "ca",
+          "ceb",
+          "ckb",
+          "cs",
+          "cy",
+          "da",
+          "de",
+          "el",
+          "en",
+          "en-GB",
+          "es",
+          "es-MX",
+          "et",
+          "fa",
+          "fi",
+          "fil",
+          "fr",
+          "fuv",
+          "gl",
+          "gu",
+          "ha",
+          "he",
+          "hi",
+          "hr",
+          "hu",
+          "hy",
+          "id",
+          "ig",
+          "is",
+          "it",
+          "ja",
+          "jv",
+          "ka",
+          "kam",
+          "kea",
+          "kk",
+          "km",
+          "kn",
+          "ko",
+          "ky",
+          "lb",
+          "lg",
+          "ln",
+          "lo",
+          "lt",
+          "luo",
+          "lv",
+          "mi",
+          "mk",
+          "ml",
+          "mn",
+          "mr",
+          "ms",
+          "mt",
+          "my",
+          "ne",
+          "nl",
+          "no",
+          "nso",
+          "ny",
+          "oc",
+          "ory",
+          "pa",
+          "pl",
+          "ps",
+          "pt",
+          "pt-BR",
+          "ro",
+          "ru",
+          "sd",
+          "sk",
+          "sl",
+          "sn",
+          "sq",
+          "sr",
+          "sv",
+          "sw",
+          "ta",
+          "te",
+          "tg",
+          "th",
+          "tr",
+          "uk",
+          "umb",
+          "ur",
+          "uz",
+          "vi",
+          "wo",
+          "xh",
+          "yo",
+          "yue",
+          "zh",
+          "zh-CN-x-beijing",
+          "zh-CN-x-changsha",
+          "zh-CN-x-dongbei",
+          "zh-CN-x-henan",
+          "zh-CN-x-hubei",
+          "zh-CN-x-kejia",
+          "zh-CN-x-minnan",
+          "zh-CN-x-nanchang",
+          "zh-CN-x-nanjing",
+          "zh-CN-x-shaanxi",
+          "zh-CN-x-shandong",
+          "zh-CN-x-shanghai",
+          "zh-CN-x-sichuan",
+          "zh-CN-x-taiwan",
+          "zh-CN-x-tangshan",
+          "zh-CN-x-tianjin",
+          "zu"
+        ],
+        "default": "auto"
+      },
+      "style_instructions": {
+        "type": "string",
+        "title": "Style Instructions",
+        "name": "style_instructions",
+        "description": "Natural-language direction for tone, emotion and pace (up to 1,000 characters).",
+        "examples": [
+          "Slow, hushed storytelling, like reading a ghost story by candlelight."
+        ]
+      },
+      "speed": {
+        "type": "number",
+        "title": "Speed",
+        "name": "speed",
+        "description": "Speech speed multiplier (0.5-2). 1 is normal.",
+        "default": 1,
+        "minValue": 0.5,
+        "maxValue": 2
+      },
+      "volume": {
+        "type": "number",
+        "title": "Volume",
+        "name": "volume",
+        "description": "Volume multiplier (0.5-2). 1 is normal.",
+        "default": 1,
+        "minValue": 0.5,
+        "maxValue": 2
+      },
+      "pitch": {
+        "type": "int",
+        "title": "Pitch",
+        "name": "pitch",
+        "description": "Pitch shift in semitones (-12 to 12). 0 is normal.",
+        "default": 0,
+        "minValue": -12,
+        "maxValue": 12
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "mp3 (24 kHz) or ogg_opus (48 kHz).",
+        "enum": [
+          "mp3",
+          "ogg_opus"
+        ],
+        "default": "mp3"
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "seed-audio-1.5-video-dubbing",
+    "name": "Seed Audio 1.5 Video Dubbing",
+    "endpoint": "seed-audio-1.5-video-dubbing",
+    "description": "Seed Audio 1.5 generates a replacement audio performance aligned to the lines, cadence and timing of a reference video, from the complete spoken text. Supports voice references and controls for pacing, speech speed, volume and pitch. Accepts MP4 or MOV video from 4 to 360 seconds.",
+    "family": "seed-audio-1.5",
+    "inputs": {
+      "video_url": {
+        "type": "string",
+        "title": "Video URL",
+        "name": "video_url",
+        "description": "Reference video whose lines, cadence and timing the audio follows (mp4 or mov, 4-360 seconds, 12-60 fps, up to 200 MB).",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4"
+        ],
+        "field": "video"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "name": "prompt",
+        "description": "The complete text spoken in the video, plus the voice, emotion and pacing to perform it with.",
+        "examples": [
+          "Re-perform the video's lines in a warm, calm female voice, aligned with the timing of the visuals: 'OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure.'"
+        ]
+      },
+      "audio_urls": {
+        "type": "array",
+        "title": "Reference Audio URLs",
+        "name": "audio_urls",
+        "description": "Up to 6 reference audio URLs that set the voice timbre or performance. Each clip: wav or mp3, 2-30 seconds, up to 15 MB. State in the prompt which reference each speaker uses, in input order.",
+        "examples": [],
+        "maxItems": 6,
+        "field": "audios_list"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output audio format.",
+        "enum": [
+          "mp3",
+          "wav",
+          "pcm",
+          "ogg_opus"
+        ],
+        "default": "mp3"
+      },
+      "sample_rate": {
+        "type": "int",
+        "title": "Sample Rate",
+        "name": "sample_rate",
+        "description": "Output sample rate in Hz. Defaults to 44100 (48000 for ogg_opus, the only rate it supports).",
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          44100,
+          48000
+        ]
+      },
+      "speed": {
+        "type": "number",
+        "title": "Speed",
+        "name": "speed",
+        "description": "Speech speed multiplier (0.5-2). 1 is normal.",
+        "default": 1,
+        "minValue": 0.5,
+        "maxValue": 2
+      },
+      "volume": {
+        "type": "number",
+        "title": "Volume",
+        "name": "volume",
+        "description": "Volume multiplier (0.5-2). 1 is normal.",
+        "default": 1,
+        "minValue": 0.5,
+        "maxValue": 2
+      },
+      "pitch": {
+        "type": "int",
+        "title": "Pitch",
+        "name": "pitch",
+        "description": "Voice pitch shift in semitones (-12 to 12). 0 is normal.",
+        "default": 0,
+        "minValue": -12,
+        "maxValue": 12
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "video_url",
+      "prompt"
+    ],
+    "hasPrompt": true,
+    "promptRequired": true
+  },
+  {
+    "id": "seed-audio-1.5-video-translation",
+    "name": "Seed Audio 1.5 Video Translation",
+    "endpoint": "seed-audio-1.5-video-translation",
+    "description": "Seed Audio 1.5 translates Chinese or English speech in a video into 30 target languages and returns the dubbed video and audio track, plus subtitle files. Supports translation glossaries, your own target-language subtitles and dialogue enhancement. Accepts MP4 or MOV video from 4 to 360 seconds.",
+    "family": "seed-audio-1.5",
+    "inputs": {
+      "video_url": {
+        "type": "string",
+        "title": "Video URL",
+        "name": "video_url",
+        "description": "Source video with Chinese or English speech (mp4 or mov, 4-360 seconds, 12-60 fps, up to 200 MB).",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4"
+        ],
+        "field": "video"
+      },
+      "target_language": {
+        "type": "string",
+        "title": "Target Language",
+        "name": "target_language",
+        "description": "Language to dub the video into.",
+        "enum": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "de",
+          "fr",
+          "pt-BR",
+          "th",
+          "id",
+          "vi",
+          "ms",
+          "fil",
+          "it",
+          "ru",
+          "nl",
+          "pl",
+          "tr",
+          "sv",
+          "es-ES",
+          "es-MX",
+          "ar",
+          "pt-PT",
+          "fi",
+          "da",
+          "no",
+          "cs",
+          "hu",
+          "el",
+          "ro",
+          "hi"
+        ],
+        "default": "es-ES"
+      },
+      "subtitle_url": {
+        "type": "string",
+        "title": "Subtitle URL",
+        "name": "subtitle_url",
+        "description": "Optional UTF-8 SRT file in the target language. When set, machine translation is skipped and the video is dubbed from these subtitles (each segment at most 15 seconds). Cannot be combined with glossaries.",
+        "examples": []
+      },
+      "glossaries": {
+        "type": "array",
+        "title": "Glossaries",
+        "name": "glossaries",
+        "description": "Fixed translations for specific terms. Cannot be combined with subtitle_url.",
+        "maxItems": 100
+      },
+      "dialogue_enhancement": {
+        "type": "string",
+        "title": "Dialogue Enhancement",
+        "name": "dialogue_enhancement",
+        "description": "Dialogue enhancement level applied to the dubbed audio.",
+        "enum": [
+          "off",
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": "off"
+      },
+      "output_format": {
+        "type": "string",
+        "title": "Output Format",
+        "name": "output_format",
+        "description": "Output audio format.",
+        "enum": [
+          "mp3",
+          "wav",
+          "pcm",
+          "ogg_opus"
+        ],
+        "default": "mp3"
+      },
+      "sample_rate": {
+        "type": "int",
+        "title": "Sample Rate",
+        "name": "sample_rate",
+        "description": "Output sample rate in Hz. Defaults to 44100 (48000 for ogg_opus, the only rate it supports).",
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          44100,
+          48000
+        ]
+      }
+    },
+    "badges": [
+      "New"
+    ],
+    "required": [
+      "video_url",
+      "target_language"
+    ],
+    "videoField": "video_url"
   }
 ];
 
